@@ -1,7 +1,7 @@
 package com.zhangke.fread.signal.archive.screens.feeds
 
 import androidx.lifecycle.ViewModel
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.fread.signal.archive.model.SignalArchiveIndex
 import com.zhangke.fread.signal.archive.repo.SignalArchiveHttpException
 import com.zhangke.fread.signal.archive.repo.SignalArchiveRepo

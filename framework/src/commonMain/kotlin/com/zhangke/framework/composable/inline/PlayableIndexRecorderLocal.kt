@@ -5,8 +5,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.zhangke.framework.composable.sensitive.SensitiveLazyColumnState
-import com.zhangke.framework.ktx.isSingle
-import com.zhangke.framework.ktx.second
+import com.zhangke.framework.ext.isSingle
+import com.zhangke.framework.ext.second
 import kotlin.math.max
 
 val LocalPlayableIndexRecorder: ProvidableCompositionLocal<PlayableIndexRecorder?> =

@@ -1,7 +1,7 @@
 package com.zhangke.fread.feeds.pages.home
 
 import androidx.lifecycle.ViewModel
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.framework.nav.Tab
 import com.zhangke.fread.common.account.ActiveAccountsSynchronizer
 import com.zhangke.fread.common.content.FreadContentRepo

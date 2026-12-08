@@ -1,6 +1,6 @@
 package com.zhangke.fread.activitypub.app.internal.screen.content
 
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.framework.lifecycle.SubViewModel
 import com.zhangke.fread.activitypub.app.ActivityPubAccountManager
 import com.zhangke.fread.activitypub.app.internal.content.ActivityPubContent

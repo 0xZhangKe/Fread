@@ -1,6 +1,6 @@
 package com.zhangke.fread.bluesky.internal.screen.content
 
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.framework.lifecycle.SubViewModel
 import com.zhangke.fread.bluesky.internal.account.BlueskyLoggedAccountManager
 import com.zhangke.fread.bluesky.internal.client.BlueskyClientManager

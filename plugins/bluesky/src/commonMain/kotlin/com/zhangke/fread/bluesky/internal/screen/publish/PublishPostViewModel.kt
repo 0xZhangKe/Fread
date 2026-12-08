@@ -11,7 +11,7 @@ import com.zhangke.framework.architect.json.globalJson
 import com.zhangke.framework.composable.LoadableState
 import com.zhangke.framework.composable.TextString
 import com.zhangke.framework.composable.emitTextMessageFromThrowable
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.framework.utils.ContentProviderFile
 import com.zhangke.framework.utils.ExtractUrlFromTextUtils
 import com.zhangke.framework.utils.PlatformUri

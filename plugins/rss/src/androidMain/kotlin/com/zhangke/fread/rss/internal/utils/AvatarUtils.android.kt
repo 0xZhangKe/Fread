@@ -3,7 +3,7 @@ package com.zhangke.fread.rss.internal.utils
 import android.content.Context
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import com.zhangke.framework.ktx.ifNullOrEmpty
+import com.zhangke.framework.ext.ifNullOrEmpty
 import com.zhangke.framework.network.HttpScheme
 import com.zhangke.framework.security.Md5
 import com.zhangke.framework.utils.BitmapUtils

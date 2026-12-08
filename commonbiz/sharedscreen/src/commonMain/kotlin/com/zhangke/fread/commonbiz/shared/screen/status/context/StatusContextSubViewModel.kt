@@ -3,7 +3,7 @@ package com.zhangke.fread.commonbiz.shared.screen.status.context
 import com.zhangke.framework.composable.emitInViewModel
 import com.zhangke.framework.composable.textOf
 import com.zhangke.framework.composable.toTextStringOrNull
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.framework.lifecycle.SubViewModel
 import com.zhangke.fread.common.adapter.StatusUiStateAdapter
 import com.zhangke.fread.common.mixed.MixedStatusRepo

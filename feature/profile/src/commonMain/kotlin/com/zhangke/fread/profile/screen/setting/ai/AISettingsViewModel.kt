@@ -1,7 +1,7 @@
 package com.zhangke.fread.profile.screen.setting.ai
 
 import androidx.lifecycle.ViewModel
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.fread.common.ai.LLMModelConfigsRepo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow

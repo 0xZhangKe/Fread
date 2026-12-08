@@ -1,7 +1,7 @@
 package com.zhangke.fread.screen.main
 
 import androidx.lifecycle.ViewModel
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.fread.common.update.AppReleaseInfo
 import com.zhangke.fread.common.update.AppUpdateManager
 import kotlinx.coroutines.delay

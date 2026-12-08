@@ -1,4 +1,4 @@
-package com.zhangke.framework.ktx
+package com.zhangke.framework.ext
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted

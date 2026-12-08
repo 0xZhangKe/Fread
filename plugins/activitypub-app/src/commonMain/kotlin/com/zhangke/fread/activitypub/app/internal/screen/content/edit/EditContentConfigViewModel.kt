@@ -3,7 +3,7 @@ package com.zhangke.fread.activitypub.app.internal.screen.content.edit
 import androidx.lifecycle.ViewModel
 import com.zhangke.framework.composable.TextString
 import com.zhangke.framework.composable.textOf
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.fread.activitypub.app.internal.content.ActivityPubContent
 import com.zhangke.fread.activitypub.app.internal.usecase.content.ReorderActivityPubTabUseCase
 import com.zhangke.fread.common.content.FreadContentRepo

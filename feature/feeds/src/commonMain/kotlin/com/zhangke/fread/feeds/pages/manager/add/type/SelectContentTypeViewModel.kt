@@ -2,7 +2,7 @@ package com.zhangke.fread.feeds.pages.manager.add.type
 
 import androidx.lifecycle.ViewModel
 import androidx.navigation3.runtime.NavKey
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.fread.common.onboarding.OnboardingComponent
 import com.zhangke.fread.status.StatusProvider
 import com.zhangke.fread.status.model.createActivityPubProtocol

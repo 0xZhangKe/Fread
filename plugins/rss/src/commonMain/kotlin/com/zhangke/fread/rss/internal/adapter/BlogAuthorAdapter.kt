@@ -1,6 +1,6 @@
 package com.zhangke.fread.rss.internal.adapter
 
-import com.zhangke.framework.ktx.ifNullOrEmpty
+import com.zhangke.framework.ext.ifNullOrEmpty
 import com.zhangke.fread.rss.internal.model.RssSource
 import com.zhangke.fread.rss.internal.uri.RssUriInsight
 import com.zhangke.fread.rss.internal.webfinger.RssSourceWebFingerTransformer

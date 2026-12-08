@@ -1,4 +1,4 @@
-package com.zhangke.framework.ktx
+package com.zhangke.framework.ext
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

@@ -6,7 +6,7 @@ import com.zhangke.activitypub.entities.ActivityPubMediaAttachmentEntity
 import com.zhangke.activitypub.entities.ActivityPubQuoteApprovalEntity
 import com.zhangke.activitypub.entities.ActivityPubStatusEntity
 import com.zhangke.framework.date.DateParser
-import com.zhangke.framework.ktx.ifNullOrEmpty
+import com.zhangke.framework.ext.ifNullOrEmpty
 import com.zhangke.framework.utils.WebFinger
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.common.utils.formatDefault

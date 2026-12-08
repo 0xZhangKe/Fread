@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.zhangke.framework.ktx.second
+import com.zhangke.framework.ext.second
 
 @Composable
 internal fun DoubleBlogImageLayout(

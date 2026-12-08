@@ -26,7 +26,7 @@ import androidx.lifecycle.ViewModel
 import androidx.navigation3.runtime.NavKey
 import com.zhangke.framework.composable.ConsumeFlow
 import com.zhangke.framework.composable.currentOrThrow
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.framework.nav.LocalNavBackStack
 import com.zhangke.framework.nav.popIfNotRoot
 import com.zhangke.fread.common.composable.SelectableAccount

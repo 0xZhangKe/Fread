@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.coerceAtMost
-import com.zhangke.framework.ktx.averageDropFirst
+import com.zhangke.framework.ext.averageDropFirst
 
 /**
  * As shown below:

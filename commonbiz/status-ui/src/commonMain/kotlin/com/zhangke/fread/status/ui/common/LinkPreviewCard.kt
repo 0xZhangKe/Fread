@@ -40,7 +40,7 @@ import com.seiko.imageloader.model.ImageRequest
 import com.seiko.imageloader.ui.AutoSizeImage
 import com.zhangke.framework.composable.TextWithIcon
 import com.zhangke.framework.composable.freadPlaceholder
-import com.zhangke.framework.ktx.ifNullOrEmpty
+import com.zhangke.framework.ext.ifNullOrEmpty
 import com.zhangke.framework.utils.LinkPreviewInfo
 import com.zhangke.fread.localization.LocalizedString
 import org.jetbrains.compose.resources.stringResource

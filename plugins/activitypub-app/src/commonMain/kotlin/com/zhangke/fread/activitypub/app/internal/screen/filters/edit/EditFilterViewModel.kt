@@ -7,7 +7,7 @@ import com.zhangke.activitypub.entities.ActivityPubFilterKeywordEntity
 import com.zhangke.framework.composable.TextString
 import com.zhangke.framework.composable.emitTextMessageFromThrowable
 import com.zhangke.framework.date.DateParser
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubClientManager
 import com.zhangke.fread.common.utils.getCurrentTimeMillis
 import com.zhangke.fread.status.model.PlatformLocator

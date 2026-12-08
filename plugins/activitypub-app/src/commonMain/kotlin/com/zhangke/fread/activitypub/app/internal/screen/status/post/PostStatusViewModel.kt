@@ -17,8 +17,8 @@ import com.zhangke.framework.composable.textOf
 import com.zhangke.framework.composable.updateOnSuccess
 import com.zhangke.framework.composable.updateToFailed
 import com.zhangke.framework.coroutines.invokeOnCancel
-import com.zhangke.framework.ktx.ifNullOrEmpty
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.ifNullOrEmpty
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.framework.utils.ContentProviderFile
 import com.zhangke.framework.utils.Locale
 import com.zhangke.framework.utils.PlatformUri
@@ -70,11 +70,11 @@ class PostStatusViewModel(
     private val _uiState = MutableStateFlow(LoadableState.loading<PostStatusUiState>())
     val uiState: StateFlow<LoadableState<PostStatusUiState>> = _uiState.asStateFlow()
 
-    private val _snackMessage = MutableSharedFlow<TextString>()
-    val snackMessage: SharedFlow<TextString> get() = _snackMessage
+    val snackMessage: SharedFlow<TextString>
+        field = MutableSharedFlow<TextString>()
 
-    private val _publishSuccessFlow = MutableSharedFlow<Unit>()
-    val publishSuccessFlow: SharedFlow<Unit> get() = _publishSuccessFlow
+    val publishSuccessFlow: SharedFlow<Unit>
+        field = MutableSharedFlow<Unit>()
 
     private var searchMentionUserJob: Job? = null
 
@@ -104,13 +104,13 @@ class PostStatusViewModel(
                         .onSuccess {
                             _uiState.updateOnSuccess { state -> state.copy(emojiList = it) }
                         }.onFailure {
-                            _snackMessage.emitTextMessageFromThrowable(it)
+                            snackMessage.emitTextMessageFromThrowable(it)
                         }
                     getInstancePostStatusRules(locator)
                         .onSuccess {
                             _uiState.updateOnSuccess { state -> state.copy(rules = it) }
                         }.onFailure {
-                            _snackMessage.emitTextMessageFromThrowable(it)
+                            snackMessage.emitTextMessageFromThrowable(it)
                         }
                     if (screenParams !is PostStatusScreenParams.EditStatusParams) {
                         clientManager.getClient(locator)
@@ -159,6 +159,7 @@ class PostStatusViewModel(
     }
 
     private fun maybeDetectLanguage(text: String) {
+        if (!screenParams.needDetectLanguage) return
         detectLanguageJob?.cancel()
         detectLanguageJob = launchInViewModel {
             val state = _uiState.value.successDataOrNull() ?: return@launchInViewModel
@@ -172,6 +173,16 @@ class PostStatusViewModel(
             }
         }
     }
+
+    private val PostStatusScreenParams.needDetectLanguage: Boolean
+        get() {
+            return when (this) {
+                is PostStatusScreenParams.PostStatusParams -> true
+                is PostStatusScreenParams.ReplyStatusParams -> true
+                is PostStatusScreenParams.EditStatusParams -> false
+                is PostStatusScreenParams.QuoteBlogParams -> true
+            }
+        }
 
     fun onAcceptSuggestedLanguage() {
         val suggestion = _uiState.value.successDataOrNull()?.suggestedLanguage ?: return
@@ -415,17 +426,17 @@ class PostStatusViewModel(
         val account = currentUiState.account
         val attachment = currentUiState.attachment
         if (currentUiState.content.text.isEmpty() && currentUiState.attachment == null) {
-            _snackMessage.emitInViewModel(textOf(LocalizedString.postStatusContentIsEmpty))
+            snackMessage.emitInViewModel(textOf(LocalizedString.postStatusContentIsEmpty))
             return
         }
         if (attachment is PostStatusAttachment.Poll) {
             if (currentUiState.content.text.isEmpty()) {
-                _snackMessage.emitInViewModel(textOf(LocalizedString.postStatusContentIsEmpty))
+                snackMessage.emitInViewModel(textOf(LocalizedString.postStatusContentIsEmpty))
                 return
             }
             for (option in attachment.optionList) {
                 if (option.isEmpty()) {
-                    _snackMessage.emitInViewModel(textOf(LocalizedString.post_status_poll_is_empty))
+                    snackMessage.emitInViewModel(textOf(LocalizedString.post_status_poll_is_empty))
                     return
                 }
             }
@@ -438,14 +449,14 @@ class PostStatusViewModel(
                 editingBlogId = (screenParams as? PostStatusScreenParams.EditStatusParams)?.blog?.id,
             ).onSuccess {
                 _uiState.updateOnSuccess { it.copy(publishing = false) }
-                _publishSuccessFlow.emit(Unit)
+                publishSuccessFlow.emit(Unit)
             }.onFailure { t ->
                 _uiState.updateOnSuccess { it.copy(publishing = false) }
                 val errorMessage = textOf(
                     LocalizedString.postStatusFailed,
                     t.message.ifNullOrEmpty { "unknown error" }.take(180),
                 )
-                _snackMessage.emit(errorMessage)
+                snackMessage.emit(errorMessage)
             }
         }
     }

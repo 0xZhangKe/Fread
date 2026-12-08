@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation3.runtime.NavKey
 import com.zhangke.framework.collections.container
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.fread.common.account.ActiveAccountsSynchronizer
 import com.zhangke.fread.status.StatusProvider
 import com.zhangke.fread.status.account.AccountRefreshResult

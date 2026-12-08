@@ -2,7 +2,7 @@ package com.zhangke.framework.opml
 
 import com.fleeksoft.ksoup.nodes.Node
 import com.fleeksoft.ksoup.parser.XmlTreeBuilder
-import com.zhangke.framework.ktx.ifNullOrEmpty
+import com.zhangke.framework.ext.ifNullOrEmpty
 
 object OpmlParser {
 

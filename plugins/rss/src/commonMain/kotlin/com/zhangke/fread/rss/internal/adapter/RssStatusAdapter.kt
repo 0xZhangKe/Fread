@@ -1,7 +1,7 @@
 package com.zhangke.fread.rss.internal.adapter
 
 import com.zhangke.framework.datetime.Instant
-import com.zhangke.framework.ktx.ifNullOrEmpty
+import com.zhangke.framework.ext.ifNullOrEmpty
 import com.zhangke.fread.common.utils.formatDefault
 import com.zhangke.fread.rss.internal.model.RssChannelItem
 import com.zhangke.fread.rss.internal.model.RssSource

@@ -1,5 +1,9 @@
 package com.zhangke.fread.common.language
 
+import com.zhangke.framework.ext.removeRanges
+import com.zhangke.framework.ext.toIntRang
+import com.zhangke.fread.common.utils.LinkTextUtils
+import com.zhangke.fread.common.utils.MentionTextUtil
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -17,10 +21,19 @@ class DetectPostLanguageUseCase(
         selectedLanguages: Collection<String>,
         dismissedLanguages: Collection<String>,
     ): String? {
-        val trimmed = text.trim()
-        if (trimmed.length < MIN_DETECT_LENGTH) return null
+        if (text.isBlank() || text.none { it.isLetter() }) return null
         delay(DETECT_DEBOUNCE_MS.milliseconds)
-        val detected = languageDetector.detect(trimmed)?.normalizeLanguageTag() ?: return null
+        var normalizedText = text.trim()
+        LinkTextUtils.findLinks(normalizedText)
+            .map { it.toIntRang() }
+            .let { normalizedText = normalizedText.removeRanges(it) }
+        MentionTextUtil.findMentionList(normalizedText)
+            .map { it.toIntRang() }
+            .let { normalizedText = normalizedText.removeRanges(it) }
+        normalizedText = normalizedText.trim()
+        if (normalizedText.length < MIN_DETECT_LENGTH) return null
+        val detected =
+            languageDetector.detect(normalizedText)?.normalizeLanguageTag() ?: return null
         val normalizedSelectedLanguages =
             selectedLanguages.map { it.normalizeLanguageTag() }.toSet()
         val normalizedDismissedLanguages =

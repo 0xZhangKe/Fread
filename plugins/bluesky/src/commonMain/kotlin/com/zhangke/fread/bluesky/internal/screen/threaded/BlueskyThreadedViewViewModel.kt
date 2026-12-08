@@ -7,7 +7,7 @@ import app.bsky.feed.Post
 import app.bsky.feed.PostView
 import app.bsky.feed.ThreadViewPost
 import app.bsky.feed.ThreadViewPostReplieUnion
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.fread.bluesky.internal.client.BlueskyClientManager
 import com.zhangke.fread.bluesky.internal.utils.bskyJson
 import com.zhangke.fread.status.model.PlatformLocator

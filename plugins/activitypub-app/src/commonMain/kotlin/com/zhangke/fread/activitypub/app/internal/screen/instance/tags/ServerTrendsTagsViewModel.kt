@@ -1,7 +1,7 @@
 package com.zhangke.fread.activitypub.app.internal.screen.instance.tags
 
 import androidx.lifecycle.ViewModel
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.framework.network.FormalBaseUrl
 import com.zhangke.fread.activitypub.app.internal.usecase.GetServerTrendTagsUseCase
 import com.zhangke.fread.status.model.PlatformLocator

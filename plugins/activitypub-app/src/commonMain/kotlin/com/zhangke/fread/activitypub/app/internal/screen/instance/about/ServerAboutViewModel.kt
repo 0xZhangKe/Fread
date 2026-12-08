@@ -2,7 +2,7 @@ package com.zhangke.fread.activitypub.app.internal.screen.instance.about
 
 import androidx.lifecycle.ViewModel
 import com.zhangke.activitypub.entities.ActivityPubInstanceEntity
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.framework.network.FormalBaseUrl
 import com.zhangke.fread.activitypub.app.internal.repo.account.ActivityPubLoggedAccountRepo
 import com.zhangke.fread.activitypub.app.internal.usecase.GetInstanceAnnouncementUseCase

@@ -3,7 +3,7 @@ package com.zhangke.fread.explore.screens.search.platform
 import androidx.lifecycle.ViewModel
 import androidx.navigation3.runtime.NavKey
 import com.zhangke.framework.composable.emitInViewModel
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.framework.network.FormalBaseUrl
 import com.zhangke.fread.status.StatusProvider
 import com.zhangke.fread.status.model.PlatformLocator

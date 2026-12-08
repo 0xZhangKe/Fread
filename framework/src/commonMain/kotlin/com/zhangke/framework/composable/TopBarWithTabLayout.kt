@@ -21,7 +21,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
-import com.zhangke.framework.ktx.second
+import com.zhangke.framework.ext.second
 import com.zhangke.framework.utils.pxToDp
 
 @OptIn(ExperimentalMaterial3Api::class)

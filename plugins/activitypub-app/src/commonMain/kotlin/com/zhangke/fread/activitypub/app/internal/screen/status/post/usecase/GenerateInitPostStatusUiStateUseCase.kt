@@ -3,7 +3,7 @@ package com.zhangke.fread.activitypub.app.internal.screen.status.post.usecase
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import com.zhangke.framework.date.DateParser
-import com.zhangke.framework.ktx.ifNullOrEmpty
+import com.zhangke.framework.ext.ifNullOrEmpty
 import com.zhangke.framework.utils.initLocale
 import com.zhangke.fread.activitypub.app.ActivityPubAccountManager
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount

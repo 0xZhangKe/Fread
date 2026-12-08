@@ -2,7 +2,7 @@ package com.zhangke.fread.activitypub.app
 
 import com.zhangke.activitypub.entities.ActivityPubNotificationsEntity
 import com.zhangke.framework.date.DateParser
-import com.zhangke.framework.ktx.ifNullOrEmpty
+import com.zhangke.framework.ext.ifNullOrEmpty
 import com.zhangke.fread.activitypub.app.internal.adapter.ActivityPubAccountEntityAdapter
 import com.zhangke.fread.activitypub.app.internal.adapter.ActivityPubStatusAdapter
 import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubClientManager

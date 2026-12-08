@@ -2,7 +2,7 @@ package com.zhangke.fread.activitypub.app.internal.screen.list
 
 import androidx.lifecycle.ViewModel
 import com.zhangke.framework.composable.TextString
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.fread.activitypub.app.internal.usecase.content.GetUserCreatedListUseCase
 import com.zhangke.fread.status.model.PlatformLocator
 import kotlinx.coroutines.Job

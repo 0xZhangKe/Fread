@@ -2,7 +2,7 @@ package com.zhangke.fread.activitypub.app.internal.screen.add
 
 import androidx.lifecycle.ViewModel
 import com.zhangke.framework.collections.container
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.fread.activitypub.app.internal.adapter.ActivityPubContentAdapter
 import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubOAuthor
 import com.zhangke.fread.activitypub.app.internal.content.ActivityPubContent

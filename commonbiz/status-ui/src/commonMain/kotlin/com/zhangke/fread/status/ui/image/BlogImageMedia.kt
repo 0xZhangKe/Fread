@@ -40,7 +40,7 @@ import com.seiko.imageloader.ui.AutoSizeImage
 import com.zhangke.framework.blurhash.blurhash
 import com.zhangke.framework.composable.rememberTransientModalBottomSheetState
 import com.zhangke.framework.imageloader.executeSafety
-import com.zhangke.framework.ktx.ifNullOrEmpty
+import com.zhangke.framework.ext.ifNullOrEmpty
 import com.zhangke.framework.nav.sharedElement
 import com.zhangke.fread.common.config.LocalFreadConfigManager
 import com.zhangke.fread.common.translate.PostTranslationState

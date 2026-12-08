@@ -3,7 +3,7 @@ package com.zhangke.fread.rss.internal.screen.source
 import androidx.lifecycle.ViewModel
 import com.zhangke.framework.composable.TextString
 import com.zhangke.framework.composable.textOf
-import com.zhangke.framework.ktx.launchInViewModel
+import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.fread.common.utils.formatDefault
 import com.zhangke.fread.rss.internal.repo.RssRepo
 import kotlinx.coroutines.flow.MutableSharedFlow

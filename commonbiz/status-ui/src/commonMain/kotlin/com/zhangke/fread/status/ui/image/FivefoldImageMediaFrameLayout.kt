@@ -11,9 +11,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
-import com.zhangke.framework.ktx.averageDropFirst
-import com.zhangke.framework.ktx.second
-import com.zhangke.framework.ktx.third
+import com.zhangke.framework.ext.averageDropFirst
+import com.zhangke.framework.ext.second
+import com.zhangke.framework.ext.third
 import com.zhangke.framework.utils.pxToDp
 
 @Composable

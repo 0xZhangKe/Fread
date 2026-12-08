@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.toSize
 import com.zhangke.framework.composable.Bounds
-import com.zhangke.framework.ktx.isSingle
+import com.zhangke.framework.ext.isSingle
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 

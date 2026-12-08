@@ -1,6 +1,7 @@
 package com.zhangke.fread.commonbiz.shared.screen.publish
 
 import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -111,7 +112,9 @@ fun PublishPostScaffold(
                         onDismiss = onSuggestedLanguageDismiss,
                     )
                 }
-                bottomPanel()
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    bottomPanel()
+                }
             }
         },
     ) { innerPadding ->

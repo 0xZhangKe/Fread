@@ -3,7 +3,6 @@
 package com.zhangke.framework.date
 
 import com.zhangke.framework.utils.Rfc822InstantParser
-import kotlinx.datetime.Clock
 import kotlinx.datetime.Instant
 import kotlin.time.ExperimentalTime
 
@@ -11,7 +10,7 @@ object DateParser {
 
     @OptIn(ExperimentalTime::class)
     fun parseOrCurrent(datetime: String): com.zhangke.framework.datetime.Instant {
-        val instant = parseAll(datetime) ?: Clock.System.now()
+        val instant = parseAll(datetime) ?: kotlin.time.Clock.System.now()
         return com.zhangke.framework.datetime.Instant(instant)
     }
 

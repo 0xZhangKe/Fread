@@ -2,8 +2,6 @@ package com.zhangke.fread.status.utils
 
 import androidx.compose.runtime.Composable
 import com.zhangke.fread.localization.LocalizedString
-import kotlinx.datetime.Clock
-import kotlinx.datetime.Instant
 import kotlinx.datetime.format
 import kotlinx.datetime.format.DateTimeComponents
 import kotlinx.datetime.format.Padding
@@ -34,8 +32,8 @@ object DateTimeFormatter {
         datetime: Long,
         config: DatetimeFormatConfig,
     ): String {
-        val instant = Instant.fromEpochMilliseconds(datetime)
-        val duration = Clock.System.now() - instant
+        val instant = kotlin.time.Instant.fromEpochMilliseconds(datetime)
+        val duration = kotlin.time.Clock.System.now() - instant
         if (duration > 3.days) {
             // TODO: format with locale
             return instant.format(

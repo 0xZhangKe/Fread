@@ -6,9 +6,9 @@ import com.prof18.rssparser.model.RssItem
 import com.zhangke.framework.date.DateParser
 import com.zhangke.framework.ext.ifNullOrEmpty
 import com.zhangke.fread.common.utils.getCurrentTimeMillis
-import kotlinx.datetime.Instant
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
+import kotlin.time.Instant
 
 fun RssItem.convert(): com.zhangke.fread.rss.internal.rss.RssItem {
     return com.zhangke.fread.rss.internal.rss.RssItem(

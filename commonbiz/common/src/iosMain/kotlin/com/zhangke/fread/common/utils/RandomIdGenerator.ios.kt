@@ -1,6 +1,6 @@
 package com.zhangke.fread.common.utils
 
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 
 actual class RandomIdGenerator {
 

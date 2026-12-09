@@ -149,8 +149,8 @@ fun FreadApp() {
                 )
                 val sceneState = rememberSceneState(
                     entries = entries,
-                    sceneStrategy = remember {
-                        DialogSceneStrategy<NavKey>() then SinglePaneSceneStrategy()
+                    sceneStrategies = remember {
+                        listOf(DialogSceneStrategy(), SinglePaneSceneStrategy())
                     },
                     onBack = onBack,
                 )

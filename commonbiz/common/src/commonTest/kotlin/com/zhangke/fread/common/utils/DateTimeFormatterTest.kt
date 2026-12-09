@@ -2,10 +2,10 @@ package com.zhangke.fread.common.utils
 
 import com.zhangke.fread.status.utils.DateTimeFormatter
 import com.zhangke.fread.status.utils.DatetimeFormatConfig
-import kotlinx.datetime.Clock
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes

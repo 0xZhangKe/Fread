@@ -10,7 +10,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import io.github.kdroidfilter.composemediaplayer.AudioMode
 import io.github.kdroidfilter.composemediaplayer.InitialPlayerState
+import io.github.kdroidfilter.composemediaplayer.InterruptionMode
 import io.github.kdroidfilter.composemediaplayer.VideoPlayerSurface
 import io.github.kdroidfilter.composemediaplayer.rememberVideoPlayerState
 import io.github.kdroidfilter.composemediaplayer.VideoPlayerError as KdVideoPlayerError
@@ -191,7 +193,9 @@ fun rememberVideoPlayerController(
     isLooping: Boolean = true,
     startTimeInSeconds: Float? = null,
 ): VideoPlayerController {
-    val playerState = rememberVideoPlayerState()
+    val playerState = rememberVideoPlayerState(
+        audioMode = AudioMode(interruptionMode = InterruptionMode.MixWithOthers),
+    )
     val controller = remember(playerState) {
         VideoPlayerController(
             state = playerState,

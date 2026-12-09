@@ -10,10 +10,6 @@ data class Instant(val epochMillis: Long) {
         get() = kotlinx.datetime.Instant.fromEpochMilliseconds(epochMillis)
 }
 
-fun Instant(instant: kotlinx.datetime.Instant): Instant {
-    return Instant(instant.toEpochMilliseconds())
-}
-
 fun Instant(instant: kotlin.time.Instant): Instant {
     return Instant(instant.toEpochMilliseconds())
 }

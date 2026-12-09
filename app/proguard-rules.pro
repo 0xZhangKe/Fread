@@ -98,6 +98,11 @@
 
 -keep class com.zhangke.activitypub.entities.** { *; }
 
+# OpenNLP instantiates the factory named in langdetect-183.bin by reflection.
+-keep class opennlp.tools.langdetect.LanguageDetectorFactory {
+    public <init>();
+}
+
 -keepnames class <1>$$serializer { # -keepnames suffices; class is kept when serializer() is kept.
     static <1>$$serializer INSTANCE;
 }

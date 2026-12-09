@@ -15,7 +15,6 @@ import com.zhangke.fread.activitypub.app.internal.adapter.ActivityPubCustomEmoji
 import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubClientManager
 import com.zhangke.fread.activitypub.app.internal.model.UserUriInsights
 import com.zhangke.fread.activitypub.app.internal.uri.UserUriTransformer
-import com.zhangke.fread.activitypub.app.internal.usecase.ActivityPubAccountLogoutUseCase
 import com.zhangke.fread.status.model.PlatformLocator
 import com.zhangke.fread.status.richtext.buildRichText
 import com.zhangke.fread.status.uri.FormalUri
@@ -31,7 +30,6 @@ class UserDetailViewModel(
     private val userUriTransformer: UserUriTransformer,
     private val clientManager: ActivityPubClientManager,
     private val emojiEntityAdapter: ActivityPubCustomEmojiEntityAdapter,
-    private val accountLogout: ActivityPubAccountLogoutUseCase,
     val locator: PlatformLocator,
     val userUri: FormalUri?,
     val webFinger: WebFinger?,
@@ -225,14 +223,12 @@ class UserDetailViewModel(
     }
 
     fun onLogoutClick() {
-        val account = uiState.value.accountUiState?.account ?: return
         val uriInsights = uiState.value.userInsight ?: return
         launchInViewModel {
-            accountLogout(
-                baseUrl = locator.baseUrl,
-                accountUri = uriInsights.uri,
-                userId = account.id,
-            )
+            val loggedAccount = accountManager.getAllLoggedAccount()
+                .firstOrNull { it.uri == uriInsights.uri }
+                ?: return@launchInViewModel
+            accountManager.logout(loggedAccount)
             _finishPageFlow.emit(Unit)
         }
     }

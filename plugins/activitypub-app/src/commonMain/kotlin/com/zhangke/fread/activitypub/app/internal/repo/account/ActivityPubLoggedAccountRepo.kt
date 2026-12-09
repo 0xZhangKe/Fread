@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.map
 
-class ActivityPubLoggedAccountRepo (
+class ActivityPubLoggedAccountRepo(
     private val oldDatabases: ActivityPubDatabases,
     private val accountDatabase: ActivityPubLoggedAccountDatabase,
 ) {
@@ -60,8 +60,8 @@ class ActivityPubLoggedAccountRepo (
     }
 
     suspend fun update(account: ActivityPubLoggedAccount) {
-        val addedTimestamp =
-            accountDao.queryByUri(account.uri.toString())?.addedTimestamp ?: getCurrentTimeMillis()
+        val existAccount = accountDao.queryByUri(account.uri.toString()) ?: return
+        val addedTimestamp = existAccount.addedTimestamp ?: getCurrentTimeMillis()
         val entity = buildAccountEntity(account, addedTimestamp)
         accountDao.insert(entity)
     }

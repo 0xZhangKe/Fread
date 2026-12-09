@@ -38,6 +38,7 @@ class BlueskyLoggedAccountRepo(
     }
 
     suspend fun updateAccount(account: BlueskyLoggedAccount, newAccount: BlueskyLoggedAccount) {
+        if (dao.queryByUri(account.uri.toString()) == null) return
         if (account.did != newAccount.did) {
             // maybe did will change?
             deleteByUri(account.uri.toString())

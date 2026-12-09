@@ -84,6 +84,8 @@ kotlin {
                 implementation(libs.androidx.browser)
 
                 implementation(libs.multiplatformsettings.datastore)
+
+                implementation(libs.unified.push)
             }
         }
         iosMain {

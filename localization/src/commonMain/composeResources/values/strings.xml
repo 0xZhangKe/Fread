@@ -161,7 +161,7 @@
     <string name="profile_setting_open_source_desc">Open Source Licenses of Dependencies Used in This Project</string>
     <string name="profile_setting_open_source_feedback">Give us feedback</string>
     <string name="profile_setting_open_source_feedback_desc">Join the Telegram group or through other methods</string>
-    <string name="profile_setting_open_source_feedback_telegram">oin the Telegram group</string>
+    <string name="profile_setting_open_source_feedback_telegram">Join the Telegram group</string>
     <string name="profile_setting_open_source_feedback_github">Create GitHub issue</string>
     <string name="profile_setting_open_source_feedback_email">Send email</string>
     <string name="profile_setting_language_title">Display Language</string>
@@ -257,6 +257,8 @@
     <string name="setting_group_appearance_subtitle">Theme, display and Home style settings</string>
     <string name="setting_group_behavior">Behavior</string>
     <string name="setting_group_behavior_subtitle">Content display and interaction behavior settings</string>
+    <string name="setting_group_push">Push notification settings</string>
+    <string name="setting_group_push_subtitle">Turn push notifications on or off and choose channels and notification types</string>
     <string name="setting_group_ai">AI feature settings</string>
     <string name="ai_generated_label">AI-generated:</string>
     <string name="setting_group_ai_subtitle">Currently used to generate image alt text when posting</string>

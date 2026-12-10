@@ -17,7 +17,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -67,7 +66,6 @@ import org.jetbrains.compose.resources.stringResource
 @Serializable
 object SelectContentTypeScreenNavKey : NavKey
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SelectContentTypeScreen(viewModel: SelectContentTypeViewModel) {
     val backStack = LocalNavBackStack.currentOrThrow
@@ -94,7 +92,6 @@ fun SelectContentTypeScreen(viewModel: SelectContentTypeViewModel) {
                         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
                         verticalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
-
                         ContentTypeCard(
                             modifier = Modifier.padding(top = 22.dp).fillMaxWidth(),
                             cardColor = mastodonCardColor,

@@ -254,6 +254,8 @@
     <string name="setting_group_appearance_subtitle">テーマ、表示、ホーム画面スタイルの設定</string>
     <string name="setting_group_behavior">動作</string>
     <string name="setting_group_behavior_subtitle">コンテンツ表示と操作動作の設定</string>
+    <string name="setting_group_push">プッシュ通知設定</string>
+    <string name="setting_group_push_subtitle">プッシュ通知のオン・オフ、チャンネル、通知の種類を設定</string>
     <string name="setting_group_ai">AI 機能設定</string>
     <string name="ai_generated_label">AI 生成：</string>
     <string name="setting_group_ai_subtitle">現在、投稿時に画像の代替テキストを生成するために使用します</string>

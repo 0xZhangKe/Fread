@@ -254,6 +254,8 @@
     <string name="setting_group_appearance_subtitle">主題、顯示與首頁樣式設定</string>
     <string name="setting_group_behavior">行為</string>
     <string name="setting_group_behavior_subtitle">內容顯示與互動行為設定</string>
+    <string name="setting_group_push">推播設定</string>
+    <string name="setting_group_push_subtitle">管理推播開關、管道和通知類型</string>
     <string name="setting_group_ai">AI 功能設定</string>
     <string name="ai_generated_label">AI 生成：</string>
     <string name="setting_group_ai_subtitle">目前用於發文時生成圖片的替代文字</string>

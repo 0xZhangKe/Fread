@@ -254,6 +254,8 @@
     <string name="setting_group_appearance_subtitle">Einstellungen für Design, Anzeige und Startseitenstil</string>
     <string name="setting_group_behavior">Verhalten</string>
     <string name="setting_group_behavior_subtitle">Einstellungen für Inhaltsanzeige und Interaktionsverhalten</string>
+    <string name="setting_group_push">Einstellungen für Push-Benachrichtigungen</string>
+    <string name="setting_group_push_subtitle">Push-Benachrichtigungen ein- oder ausschalten und Kanäle und Benachrichtigungstypen auswählen</string>
     <string name="setting_group_ai">KI-Funktionseinstellungen</string>
     <string name="ai_generated_label">KI-generiert:</string>
     <string name="setting_group_ai_subtitle">Derzeit zum Erstellen von Bild-Alt-Text beim Veröffentlichen verwendet</string>

@@ -16,14 +16,16 @@ import com.zhangke.fread.profile.screen.setting.ai.AISettingsNavKey
 import com.zhangke.fread.profile.screen.setting.ai.AISettingsScreen
 import com.zhangke.fread.profile.screen.setting.ai.alttext.AltTextSettingsNavKey
 import com.zhangke.fread.profile.screen.setting.ai.alttext.AltTextSettingsScreen
-import com.zhangke.fread.profile.screen.setting.translate.TranslateSettingNavKey
-import com.zhangke.fread.profile.screen.setting.translate.TranslateSettingScreen
 import com.zhangke.fread.profile.screen.setting.appearance.AppearanceSettingsNavKey
 import com.zhangke.fread.profile.screen.setting.appearance.AppearanceSettingsScreen
 import com.zhangke.fread.profile.screen.setting.behavior.BehaviorSettingsNavKey
 import com.zhangke.fread.profile.screen.setting.behavior.BehaviorSettingsScreen
 import com.zhangke.fread.profile.screen.setting.llm.LLmConfigNavKey
 import com.zhangke.fread.profile.screen.setting.llm.LLmConfigScreen
+import com.zhangke.fread.profile.screen.setting.push.PushSettingNavKey
+import com.zhangke.fread.profile.screen.setting.push.PushSettingScreen
+import com.zhangke.fread.profile.screen.setting.translate.TranslateSettingNavKey
+import com.zhangke.fread.profile.screen.setting.translate.TranslateSettingScreen
 import kotlinx.serialization.modules.PolymorphicModuleBuilder
 import kotlinx.serialization.modules.subclass
 import org.koin.compose.viewmodel.koinViewModel
@@ -63,6 +65,7 @@ class ProfileNavEntryProvider : NavEntryProvider {
         entry<TranslateSettingNavKey> {
             TranslateSettingScreen()
         }
+        entry<PushSettingNavKey> { PushSettingScreen() }
     }
 
     override fun PolymorphicModuleBuilder<NavKey>.polymorph() {

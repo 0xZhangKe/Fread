@@ -8,13 +8,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Chat
 import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.SmartToy
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.ViewTimeline
 import androidx.compose.material.icons.outlined.Coffee
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.SmartToy
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -41,9 +41,10 @@ import com.zhangke.fread.profile.screen.donate.DonateScreenNavKey
 import com.zhangke.fread.profile.screen.opensource.OpenSourceScreenNavKey
 import com.zhangke.fread.profile.screen.setting.about.AboutScreenNavKey
 import com.zhangke.fread.profile.screen.setting.ai.AISettingsNavKey
-import com.zhangke.fread.profile.screen.setting.translate.TranslateSettingNavKey
 import com.zhangke.fread.profile.screen.setting.appearance.AppearanceSettingsNavKey
 import com.zhangke.fread.profile.screen.setting.behavior.BehaviorSettingsNavKey
+import com.zhangke.fread.profile.screen.setting.push.PushSettingNavKey
+import com.zhangke.fread.profile.screen.setting.translate.TranslateSettingNavKey
 import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
@@ -106,6 +107,7 @@ private fun SettingContent(
     onAiSettingsClick: () -> Unit,
     onTranslateConfigClick: () -> Unit,
 ) {
+    val backStack = LocalNavBackStack.currentOrThrow
     Scaffold(
         topBar = {
             Toolbar(
@@ -120,7 +122,7 @@ private fun SettingContent(
                 .verticalScroll(rememberScrollState()),
         ) {
             SettingItem(
-                icon = Icons.Default.Palette,
+                icon = Icons.Outlined.Palette,
                 title = stringResource(LocalizedString.setting_group_appearance),
                 subtitle = stringResource(LocalizedString.setting_group_appearance_subtitle),
                 onClick = onAppearanceClick,
@@ -138,7 +140,13 @@ private fun SettingContent(
                 onClick = onTranslateConfigClick,
             )
             SettingItem(
-                icon = Icons.Default.SmartToy,
+                icon = Icons.Outlined.Notifications,
+                title = stringResource(LocalizedString.setting_group_push),
+                subtitle = stringResource(LocalizedString.setting_group_push_subtitle),
+                onClick = { backStack.add(PushSettingNavKey) },
+            )
+            SettingItem(
+                icon = Icons.Outlined.SmartToy,
                 title = stringResource(LocalizedString.setting_group_ai),
                 subtitle = stringResource(LocalizedString.setting_group_ai_subtitle),
                 onClick = onAiSettingsClick,

@@ -254,6 +254,8 @@
     <string name="setting_group_appearance_subtitle">Ajustes de tema, visualización y estilo de Inicio</string>
     <string name="setting_group_behavior">Comportamiento</string>
     <string name="setting_group_behavior_subtitle">Ajustes de visualización de contenido y comportamiento de interacción</string>
+    <string name="setting_group_push">Ajustes de notificaciones push</string>
+    <string name="setting_group_push_subtitle">Activa o desactiva las notificaciones push y elige los canales y tipos de notificación</string>
     <string name="setting_group_ai">Ajustes de funciones de IA</string>
     <string name="ai_generated_label">Generado por IA:</string>
     <string name="setting_group_ai_subtitle">Actualmente se usa para generar texto alternativo de imágenes al publicar</string>

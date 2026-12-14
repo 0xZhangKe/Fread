@@ -10,6 +10,7 @@
     <string name="duration_week">неделя</string>
     <string name="cancel">Отмена</string>
     <string name="ok">Да</string>
+    <string name="got_it">Понятно</string>
     <string name="close">Закрыть</string>
     <string name="open">Открыть</string>
     <string name="off">Выкл.</string>
@@ -260,6 +261,17 @@
     <string name="setting_group_behavior_subtitle">Настройки отображения контента и поведения взаимодействия</string>
     <string name="setting_group_push">Настройки push-уведомлений</string>
     <string name="setting_group_push_subtitle">Включайте или отключайте push-уведомления, выбирайте каналы и типы уведомлений</string>
+    <string name="setting_item_push_channel_title">Выберите канал push-уведомлений</string>
+    <string name="setting_push_disable_confirm">Отключить push-уведомления?</string>
+    <string name="setting_push_disable_confirm_message">После отключения вы больше не будете получать push-уведомления.</string>
+    <string name="setting_push_switch_to_fcm_confirm">Перейти на Firebase Cloud Messaging для получения push-уведомлений?</string>
+    <string name="setting_push_switch_to_unified_push_confirm">Перейти на Unified Push для получения push-уведомлений?</string>
+    <string name="setting_push_disable_button">Отключить</string>
+    <string name="setting_push_switch_button">Переключить</string>
+    <string name="setting_push_fcm_unavailable_title">FCM временно недоступен</string>
+    <string name="setting_push_fcm_unavailable_message">Чтобы получать push-уведомления через Firebase Cloud Messaging, установите версию приложения из Google Play.</string>
+    <string name="setting_push_unified_push_unavailable_title">Unified Push временно недоступен</string>
+    <string name="setting_push_unified_push_unavailable_message">На этом устройстве не найден доступный сервис UnifiedPush. Установите и настройте приложение для доставки push-уведомлений с поддержкой UnifiedPush, затем повторите попытку.</string>
     <string name="setting_group_ai">Настройки функций ИИ</string>
     <string name="ai_generated_label">Создано ИИ:</string>
     <string name="setting_group_ai_subtitle">Сейчас используется для создания альтернативного текста изображений при публикации</string>

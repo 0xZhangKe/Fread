@@ -2,6 +2,7 @@ package com.zhangke.fread.activitypub.app.internal.screen.push
 
 import androidx.lifecycle.ViewModel
 import com.zhangke.framework.ext.launchInViewModel
+import com.zhangke.framework.utils.appContext
 import com.zhangke.fread.activitypub.app.ActivityPubAccountManager
 import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushManager
 import com.zhangke.fread.common.push.PushChannelType
@@ -24,11 +25,19 @@ class PushSettingViewModel(
         }
         launchInViewModel {
             val channel = pushManager.getCurrentChannel()
-            uiState.update { it.copy(selectChannelType = channel) }
+            val unifiedPushAvailable = pushManager.isUnifiedPushAvailable(appContext)
+            val fcmAvailable = pushManager.isFcmAvailable(appContext)
+            uiState.update {
+                it.copy(
+                    selectChannelType = channel,
+                    fcmAvailable = fcmAvailable,
+                    unifiedPushAvailable = unifiedPushAvailable,
+                )
+            }
         }
     }
 
-    fun onPushChannelSelect(channel: PushChannelType?){
-
+    fun onPushChannelSelect(channel: PushChannelType?) {
+        uiState.update { it.copy(selectChannelType = channel) }
     }
 }

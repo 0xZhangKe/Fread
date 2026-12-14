@@ -10,6 +10,7 @@
     <string name="duration_week">semana</string>
     <string name="cancel">Cancelar</string>
     <string name="ok">Sim</string>
+    <string name="got_it">Entendido</string>
     <string name="close">Fechar</string>
     <string name="open">Abrir</string>
     <string name="off">Desativado</string>
@@ -260,6 +261,17 @@
     <string name="setting_group_behavior_subtitle">Configurações de exibição de conteúdo e comportamento de interação</string>
     <string name="setting_group_push">Definições de notificações push</string>
     <string name="setting_group_push_subtitle">Ativar ou desativar as notificações push e escolher os canais e os tipos de notificação</string>
+    <string name="setting_item_push_channel_title">Escolher um canal de notificações push</string>
+    <string name="setting_push_disable_confirm">Desativar as notificações push?</string>
+    <string name="setting_push_disable_confirm_message">Se as desativar, deixará de receber notificações push.</string>
+    <string name="setting_push_switch_to_fcm_confirm">Mudar para Firebase Cloud Messaging para receber notificações push?</string>
+    <string name="setting_push_switch_to_unified_push_confirm">Mudar para Unified Push para receber notificações push?</string>
+    <string name="setting_push_disable_button">Desativar</string>
+    <string name="setting_push_switch_button">Mudar</string>
+    <string name="setting_push_fcm_unavailable_title">FCM indisponível de momento</string>
+    <string name="setting_push_fcm_unavailable_message">Para receber notificações push através do Firebase Cloud Messaging, instale a versão da aplicação disponível no Google Play.</string>
+    <string name="setting_push_unified_push_unavailable_title">Unified Push indisponível de momento</string>
+    <string name="setting_push_unified_push_unavailable_message">Não foi detetado nenhum serviço UnifiedPush disponível neste dispositivo. Instale e configure uma aplicação de notificações push compatível com UnifiedPush e tente novamente.</string>
     <string name="setting_group_ai">Definições de funcionalidades de IA</string>
     <string name="ai_generated_label">Gerado por IA:</string>
     <string name="setting_group_ai_subtitle">Atualmente usado para gerar texto alternativo de imagens ao publicar</string>

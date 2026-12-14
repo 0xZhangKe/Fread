@@ -1,5 +1,6 @@
 package com.zhangke.fread.activitypub.app.internal.push
 
+import android.content.Context
 import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubClientManager
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.common.push.PushChannel
@@ -30,11 +31,19 @@ class ActivityPubPushManager(
         return Result.success(Unit)
     }
 
+    fun isUnifiedPushAvailable(context: Context): Boolean{
+        return getUnifiedChannel().isAvailable(context)
+    }
+
+    fun isFcmAvailable(context: Context): Boolean{
+        return getFcmChannel()?.isAvailable(context) == true
+    }
+
     private fun getUnifiedChannel(): PushChannel {
         return UnifiedPushChannel()
     }
 
-    private fun getFCMChannel(): PushChannel? {
+    private fun getFcmChannel(): PushChannel? {
         return KRouter.getServices<PushChannel>().firstOrNull { it.type == PushChannelType.FCM }
     }
 }

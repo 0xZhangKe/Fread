@@ -23,7 +23,7 @@ fun <T> SingleSelectButtonGroup(
     selectedOption: T,
     onOptionSelected: (T) -> Unit,
     modifier: Modifier = Modifier,
-    buttonSize: ToggleButtonSize = ToggleButtonDefaults.size,
+    selectedItemWeight: Float = 1.1F,
     showCheckmark: Boolean = true,
     label: @Composable (T) -> Unit,
 ) {
@@ -37,13 +37,14 @@ fun <T> SingleSelectButtonGroup(
             ToggleButton(
                 checked = selected,
                 onCheckedChange = { checked -> if (checked) onOptionSelected(option) },
-                modifier = Modifier.weight(1f).semantics { role = Role.RadioButton },
-                buttonSize = buttonSize,
+                modifier = Modifier.weight(if (selected) selectedItemWeight else 1f)
+                    .semantics { role = Role.RadioButton },
+                buttonSize = ToggleButtonSize.Small,
                 icon = if (selected && showCheckmark) {
                     { Icon(Icons.Filled.Check, contentDescription = null) }
                 } else null,
                 shapes = when {
-                    options.size == 1 -> ToggleButtonDefaults.shapesFor(buttonSize)
+                    options.size == 1 -> ToggleButtonDefaults.shapesFor(ToggleButtonSize.Small)
                     index == 0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
                     index == options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
                     else -> ButtonGroupDefaults.connectedMiddleButtonShapes()

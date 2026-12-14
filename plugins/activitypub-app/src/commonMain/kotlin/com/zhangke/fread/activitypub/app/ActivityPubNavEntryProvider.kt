@@ -179,7 +179,9 @@ class ActivityPubNavEntryProvider : NavEntryProvider {
         entry<HiddenKeywordScreenNavKey> {
             HiddenKeywordScreen(it.addedKeywords)
         }
-        entry<ActivityPubPushSettingNavKey> { platformProfileNavEntryProvider.getPushSettingScreen() }
+        entry<ActivityPubPushSettingNavKey> {
+            platformProfileNavEntryProvider.getPushSettingScreen()()
+        }
     }
 
     override fun PolymorphicModuleBuilder<NavKey>.polymorph() {

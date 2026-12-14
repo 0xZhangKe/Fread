@@ -10,6 +10,7 @@
     <string name="duration_week">週</string>
     <string name="cancel">キャンセル</string>
     <string name="ok">OK</string>
+    <string name="got_it">わかりました</string>
     <string name="close">閉じる</string>
     <string name="open">開く</string>
     <string name="off">オフ</string>
@@ -260,6 +261,17 @@
     <string name="setting_group_behavior_subtitle">コンテンツ表示と操作動作の設定</string>
     <string name="setting_group_push">プッシュ通知設定</string>
     <string name="setting_group_push_subtitle">プッシュ通知のオン・オフ、チャンネル、通知の種類を設定</string>
+    <string name="setting_item_push_channel_title">プッシュ通知のチャンネルを選択</string>
+    <string name="setting_push_disable_confirm">プッシュ通知をオフにしますか？</string>
+    <string name="setting_push_disable_confirm_message">オフにすると、プッシュ通知が一切届かなくなります。</string>
+    <string name="setting_push_switch_to_fcm_confirm">プッシュ通知のチャンネルを Firebase Cloud Messaging に切り替えますか？</string>
+    <string name="setting_push_switch_to_unified_push_confirm">プッシュ通知のチャンネルを Unified Push に切り替えますか？</string>
+    <string name="setting_push_disable_button">オフにする</string>
+    <string name="setting_push_switch_button">切り替える</string>
+    <string name="setting_push_fcm_unavailable_title">現在 FCM は利用できません</string>
+    <string name="setting_push_fcm_unavailable_message">Firebase Cloud Messaging でプッシュ通知を受け取るには、Google Play 版のアプリをインストールしてください。</string>
+    <string name="setting_push_unified_push_unavailable_title">現在 Unified Push は利用できません</string>
+    <string name="setting_push_unified_push_unavailable_message">この端末で利用可能な UnifiedPush サービスが見つかりませんでした。UnifiedPush に対応したプッシュ通知サービスのアプリをインストールして設定してから、もう一度お試しください。</string>
     <string name="setting_group_ai">AI 機能設定</string>
     <string name="ai_generated_label">AI 生成：</string>
     <string name="setting_group_ai_subtitle">現在、投稿時に画像の代替テキストを生成するために使用します</string>

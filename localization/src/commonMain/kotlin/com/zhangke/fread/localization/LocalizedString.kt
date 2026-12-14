@@ -17,6 +17,7 @@ object LocalizedString {
     val durationWeek = localizedString.duration_week
     val cancel = localizedString.cancel
     val ok = localizedString.ok
+    val gotIt = localizedString.got_it
     val close = localizedString.close
     val open = localizedString.open
     val off = localizedString.off
@@ -673,6 +674,17 @@ object LocalizedString {
     val setting_group_behavior_subtitle = localizedString.setting_group_behavior_subtitle
     val setting_group_push = localizedString.setting_group_push
     val setting_group_push_subtitle = localizedString.setting_group_push_subtitle
+    val setting_item_push_channel_title = localizedString.setting_item_push_channel_title
+    val setting_push_disable_confirm = localizedString.setting_push_disable_confirm
+    val setting_push_disable_confirm_message = localizedString.setting_push_disable_confirm_message
+    val setting_push_switch_to_fcm_confirm = localizedString.setting_push_switch_to_fcm_confirm
+    val setting_push_switch_to_unified_push_confirm = localizedString.setting_push_switch_to_unified_push_confirm
+    val setting_push_disable_button = localizedString.setting_push_disable_button
+    val setting_push_switch_button = localizedString.setting_push_switch_button
+    val setting_push_fcm_unavailable_title = localizedString.setting_push_fcm_unavailable_title
+    val setting_push_fcm_unavailable_message = localizedString.setting_push_fcm_unavailable_message
+    val setting_push_unified_push_unavailable_title = localizedString.setting_push_unified_push_unavailable_title
+    val setting_push_unified_push_unavailable_message = localizedString.setting_push_unified_push_unavailable_message
     val setting_group_ai = localizedString.setting_group_ai
     val setting_group_ai_subtitle = localizedString.setting_group_ai_subtitle
     val setting_item_home_tab_next_title = localizedString.setting_item_home_tab_next_title

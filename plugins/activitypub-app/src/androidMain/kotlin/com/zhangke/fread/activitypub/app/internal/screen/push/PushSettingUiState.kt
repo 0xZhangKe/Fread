@@ -9,4 +9,6 @@ data class PushSettingUiState(
     val selectChannelType: PushChannelType? = null,
     val accountList: List<ActivityPubLoggedAccount> = emptyList(),
     val pageLoadingState: LoadState = LoadState.Idle,
+    val fcmAvailable: Boolean = false,
+    val unifiedPushAvailable: Boolean = false,
 )

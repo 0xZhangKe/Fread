@@ -10,6 +10,7 @@
     <string name="duration_week">周</string>
     <string name="cancel">取消</string>
     <string name="ok">确定</string>
+    <string name="got_it">知道了</string>
     <string name="close">关闭</string>
     <string name="open">打开</string>
     <string name="off">关闭</string>
@@ -260,6 +261,17 @@
     <string name="setting_group_behavior_subtitle">内容展示与交互行为设置</string>
     <string name="setting_group_push">推送设置</string>
     <string name="setting_group_push_subtitle">管理推送开关、渠道和通知类型</string>
+    <string name="setting_item_push_channel_title">选择推送渠道</string>
+    <string name="setting_push_disable_confirm">确定要关闭推送通知吗？</string>
+    <string name="setting_push_disable_confirm_message">关闭后你将不会收到任何推送通知</string>
+    <string name="setting_push_switch_to_fcm_confirm">确定要将推送渠道切换至 Firebase Cloud Messaging 吗？</string>
+    <string name="setting_push_switch_to_unified_push_confirm">确定要将推送渠道切换至 Unified Push 吗？</string>
+    <string name="setting_push_disable_button">关闭</string>
+    <string name="setting_push_switch_button">切换</string>
+    <string name="setting_push_fcm_unavailable_title">FCM 暂不可用</string>
+    <string name="setting_push_fcm_unavailable_message">要使用 Firebase Cloud Messaging 推送需要安装 Google Play 渠道的安装包。</string>
+    <string name="setting_push_unified_push_unavailable_title">Unified Push 暂不可用</string>
+    <string name="setting_push_unified_push_unavailable_message">当前设备未检测到可用的 UnifiedPush 推送服务。请先安装并配置支持 UnifiedPush 的推送服务应用，然后重试。</string>
     <string name="setting_group_ai">AI 功能设置</string>
     <string name="ai_generated_label">AI 生成：</string>
     <string name="setting_group_ai_subtitle">目前用于在发帖时生成图片的替代文本</string>

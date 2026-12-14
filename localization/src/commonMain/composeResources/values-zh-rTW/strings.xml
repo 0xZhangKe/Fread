@@ -10,6 +10,7 @@
     <string name="duration_week">週</string>
     <string name="cancel">取消</string>
     <string name="ok">確定</string>
+    <string name="got_it">知道了</string>
     <string name="close">關閉</string>
     <string name="open">開啟</string>
     <string name="off">關閉</string>
@@ -260,6 +261,17 @@
     <string name="setting_group_behavior_subtitle">內容顯示與互動行為設定</string>
     <string name="setting_group_push">推播設定</string>
     <string name="setting_group_push_subtitle">管理推播開關、管道和通知類型</string>
+    <string name="setting_item_push_channel_title">選擇推播管道</string>
+    <string name="setting_push_disable_confirm">確定要關閉推播通知嗎？</string>
+    <string name="setting_push_disable_confirm_message">關閉後，你將不會收到任何推播通知</string>
+    <string name="setting_push_switch_to_fcm_confirm">確定要將推播管道切換為 Firebase Cloud Messaging 嗎？</string>
+    <string name="setting_push_switch_to_unified_push_confirm">確定要將推播管道切換為 Unified Push 嗎？</string>
+    <string name="setting_push_disable_button">關閉</string>
+    <string name="setting_push_switch_button">切換</string>
+    <string name="setting_push_fcm_unavailable_title">FCM 暫時無法使用</string>
+    <string name="setting_push_fcm_unavailable_message">如要透過 Firebase Cloud Messaging 接收推播通知，請安裝 Google Play 版本的應用程式。</string>
+    <string name="setting_push_unified_push_unavailable_title">Unified Push 暫時無法使用</string>
+    <string name="setting_push_unified_push_unavailable_message">這部裝置未偵測到可用的 UnifiedPush 推播服務。請先安裝並設定支援 UnifiedPush 的推播服務應用程式，然後再試一次。</string>
     <string name="setting_group_ai">AI 功能設定</string>
     <string name="ai_generated_label">AI 生成：</string>
     <string name="setting_group_ai_subtitle">目前用於發文時生成圖片的替代文字</string>

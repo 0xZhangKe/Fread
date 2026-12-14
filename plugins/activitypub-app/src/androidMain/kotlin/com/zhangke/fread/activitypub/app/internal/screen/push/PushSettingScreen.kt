@@ -1,6 +1,5 @@
 package com.zhangke.fread.activitypub.app.internal.screen.push
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,13 +11,16 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
@@ -84,16 +86,35 @@ private fun PushChannelSelector(
     uiState: PushSettingUiState,
     onPushChannelSelect: (PushChannelType?) -> Unit,
 ) {
+    var showingDialogType: PushSettingDialogType? by remember { mutableStateOf(null) }
+    if (showingDialogType != null){
+        PushSettingChannelDialog(
+            onCloseRequest = { showingDialogType = null },
+            type = showingDialogType!!,
+            onConfirmClick = {
+                when (showingDialogType) {
+                    PushSettingDialogType.Close -> onPushChannelSelect(null)
+                    PushSettingDialogType.SwitchToFcm -> onPushChannelSelect(PushChannelType.FCM)
+                    PushSettingDialogType.SwitchToUnifiedPush -> onPushChannelSelect(PushChannelType.UNIFIED)
+                    else -> {}
+                }
+                showingDialogType = null
+            },
+        )
+    }
     Column(
         modifier = modifier.padding(start = 16.dp, end = 16.dp),
     ) {
         Text(
             modifier = Modifier,
-            fontSize = 12.sp,
-            text = "Select Push Channel",
+            fontSize = 14.sp,
+            text = stringResource(LocalizedString.setting_item_push_channel_title),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val offText = stringResource(LocalizedString.off)
@@ -109,23 +130,50 @@ private fun PushChannelSelector(
                 modifier = Modifier,
                 options = options,
                 selectedOption = selectedOption,
+                showCheckmark = false,
                 label = { option ->
+                    val selected = option == selectedOption
                     Row(
+                        modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
                     ) {
-                        val icon = getChannelIcon(options.toType(option))
-                        Image(
-                            modifier = Modifier.size(18.dp),
-                            painter = icon,
-                            contentDescription = null,
-                        )
+                        if (selected) {
+                            Icon(
+                                modifier = Modifier
+                                    .padding(end = 8.dp)
+                                    .size(16.dp),
+                                painter = getChannelIcon(options.toType(option)),
+                                contentDescription = null,
+                            )
+                        }
                         Text(
+                            modifier = Modifier,
                             text = option,
+                            fontSize = 14.sp,
                         )
                     }
                 },
                 onOptionSelected = {
-                    onPushChannelSelect(options.toType(it))
+                    val type = options.toType(it)
+                    when (type) {
+                        null -> showingDialogType = PushSettingDialogType.Close
+                        PushChannelType.FCM -> {
+                            if (uiState.fcmAvailable) {
+                                showingDialogType = PushSettingDialogType.SwitchToFcm
+                            } else {
+                                showingDialogType = PushSettingDialogType.FcmNotAvailable
+                            }
+                        }
+
+                        PushChannelType.UNIFIED -> {
+                            if (uiState.unifiedPushAvailable) {
+                                showingDialogType = PushSettingDialogType.SwitchToUnifiedPush
+                            } else {
+                                showingDialogType = PushSettingDialogType.UnifiedPushNotAvailable
+                            }
+                        }
+                    }
                 },
             )
         }

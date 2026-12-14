@@ -1,0 +1,23 @@
+package com.zhangke.fread.activitypub.app.internal.db.push
+
+import androidx.room.Database
+import androidx.room.RoomDatabase
+
+private const val DB_VERSION = 1
+
+@Database(
+    entities = [PushSettingEntity::class, PushEndpointEntity::class],
+    version = DB_VERSION,
+    exportSchema = false,
+)
+abstract class PushSettingDatabases : RoomDatabase() {
+
+    abstract fun getSettingDao(): PushSettingDao
+
+    abstract fun getEndpointDao(): PushEndpointDao
+
+    companion object {
+
+        const val DB_NAME = "MastodonPushConfig.db"
+    }
+}

@@ -33,6 +33,7 @@ import com.zhangke.framework.nav.popIfNotRoot
 import com.zhangke.fread.common.handler.LocalTextHandler
 import com.zhangke.fread.common.language.LanguageSettingItem
 import com.zhangke.fread.common.language.LocalActivityLanguageHelper
+import com.zhangke.fread.common.push.ActivityPubPushSettingNavKey
 import com.zhangke.fread.feature.profile.Res
 import com.zhangke.fread.feature.profile.ic_code
 import com.zhangke.fread.feature.profile.ic_ratting
@@ -43,7 +44,6 @@ import com.zhangke.fread.profile.screen.setting.about.AboutScreenNavKey
 import com.zhangke.fread.profile.screen.setting.ai.AISettingsNavKey
 import com.zhangke.fread.profile.screen.setting.appearance.AppearanceSettingsNavKey
 import com.zhangke.fread.profile.screen.setting.behavior.BehaviorSettingsNavKey
-import com.zhangke.fread.profile.screen.setting.push.PushSettingNavKey
 import com.zhangke.fread.profile.screen.setting.translate.TranslateSettingNavKey
 import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.stringResource
@@ -139,12 +139,14 @@ private fun SettingContent(
                 subtitle = stringResource(LocalizedString.translation_settings_use_ai_title),
                 onClick = onTranslateConfigClick,
             )
-            SettingItem(
-                icon = Icons.Outlined.Notifications,
-                title = stringResource(LocalizedString.setting_group_push),
-                subtitle = stringResource(LocalizedString.setting_group_push_subtitle),
-                onClick = { backStack.add(PushSettingNavKey) },
-            )
+            if (uiState.showPushSettingPage) {
+                SettingItem(
+                    icon = Icons.Outlined.Notifications,
+                    title = stringResource(LocalizedString.setting_group_push),
+                    subtitle = stringResource(LocalizedString.setting_group_push_subtitle),
+                    onClick = { backStack.add(ActivityPubPushSettingNavKey) },
+                )
+            }
             SettingItem(
                 icon = Icons.Outlined.SmartToy,
                 title = stringResource(LocalizedString.setting_group_ai),

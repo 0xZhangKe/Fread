@@ -10,6 +10,10 @@
     <string name="duration_week">week</string>
     <string name="cancel">Cancel</string>
     <string name="ok">Yes</string>
+    <string name="close">Close</string>
+    <string name="open">Open</string>
+    <string name="off">Off</string>
+    <string name="on">On</string>
     <string name="show_full_text">Show full text</string>
     <string name="collapse">Collapse</string>
     <string name="empty">This space is empty～</string>

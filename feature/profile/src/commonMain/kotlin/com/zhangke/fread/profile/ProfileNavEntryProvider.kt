@@ -22,8 +22,6 @@ import com.zhangke.fread.profile.screen.setting.behavior.BehaviorSettingsNavKey
 import com.zhangke.fread.profile.screen.setting.behavior.BehaviorSettingsScreen
 import com.zhangke.fread.profile.screen.setting.llm.LLmConfigNavKey
 import com.zhangke.fread.profile.screen.setting.llm.LLmConfigScreen
-import com.zhangke.fread.profile.screen.setting.push.PushSettingNavKey
-import com.zhangke.fread.profile.screen.setting.push.PushSettingScreen
 import com.zhangke.fread.profile.screen.setting.translate.TranslateSettingNavKey
 import com.zhangke.fread.profile.screen.setting.translate.TranslateSettingScreen
 import kotlinx.serialization.modules.PolymorphicModuleBuilder
@@ -65,7 +63,6 @@ class ProfileNavEntryProvider : NavEntryProvider {
         entry<TranslateSettingNavKey> {
             TranslateSettingScreen()
         }
-        entry<PushSettingNavKey> { PushSettingScreen() }
     }
 
     override fun PolymorphicModuleBuilder<NavKey>.polymorph() {

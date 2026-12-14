@@ -9,6 +9,7 @@ kotlinx-datetime = "0.8.0"
 arrow = "2.1.2"
 
 compose-multiplatform = "1.13.0"
+material3 = "1.13.0-beta01"
 
 androidxCore = "1.19.1"
 androidxFragment = "1.8.9"
@@ -128,6 +129,8 @@ androidx-media3-decoder = { group = "androidx.media3", name = "media3-decoder", 
 androidx-media3-datasource = { group = "androidx.media3", name = "media3-datasource", version.ref = "androidx.media3" }
 androidx-media3-common = { group = "androidx.media3", name = "media3-common", version.ref = "androidx.media3" }
 androidx-media3-hls = { group = "androidx.media3", name = "media3-exoplayer-hls", version.ref = "androidx.media3" }
+
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "material3" }
 
 lifecycle-viewmodel-nav3 = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "lifecycleViewmodelNav3" }
 androidx-nav3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "nav3Core" }

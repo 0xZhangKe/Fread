@@ -20,6 +20,7 @@ kotlin {
                 api(project(path = ":localization"))
 
                 implementation(compose.components.resources)
+                implementation(libs.compose.material3)
 
                 implementation(libs.compose.jb.backhandler)
 

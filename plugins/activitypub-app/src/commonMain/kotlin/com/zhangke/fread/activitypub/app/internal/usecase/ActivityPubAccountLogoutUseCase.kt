@@ -3,13 +3,13 @@ package com.zhangke.fread.activitypub.app.internal.usecase
 import com.zhangke.framework.network.FormalBaseUrl
 import com.zhangke.fread.activitypub.app.internal.auth.LoggedAccountProvider
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
-import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushManager
+import com.zhangke.fread.activitypub.app.internal.push.OldVersionActivityPubPushManager
 import com.zhangke.fread.activitypub.app.internal.repo.account.ActivityPubLoggedAccountRepo
 import com.zhangke.fread.status.model.PlatformLocator
 import com.zhangke.fread.status.uri.FormalUri
 
 class ActivityPubAccountLogoutUseCase (
-    private val activityPubPushManager: ActivityPubPushManager,
+    private val activityPubPushManager: OldVersionActivityPubPushManager,
     private val accountRepo: ActivityPubLoggedAccountRepo,
     private val loggedAccountProvider: LoggedAccountProvider,
 ) {

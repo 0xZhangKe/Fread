@@ -20,6 +20,7 @@ kotlin {
                 implementation(project(":commonbiz:status-ui"))
 
                 implementation(compose.components.resources)
+                implementation(libs.compose.material3)
 
                 implementation(libs.jetbrains.lifecycle.viewmodel)
 

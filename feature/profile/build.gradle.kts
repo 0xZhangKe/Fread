@@ -18,6 +18,8 @@ kotlin {
                 implementation(project(":commonbiz:sharedscreen"))
                 implementation(project(":commonbiz:status-ui"))
 
+                implementation(libs.compose.material3)
+
                 implementation(compose.components.resources)
 
                 implementation(libs.arrow.core)

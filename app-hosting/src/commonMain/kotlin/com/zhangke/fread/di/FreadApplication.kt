@@ -8,7 +8,7 @@ import com.zhangke.fread.commonbiz.shared.sharedScreenModule
 import com.zhangke.fread.explore.di.exploreModule
 import com.zhangke.fread.feature.message.di.notificationsModule
 import com.zhangke.fread.feeds.di.feedsModule
-import com.zhangke.fread.profile.di.profileModule
+import com.zhangke.fread.profile.profileModule
 import com.zhangke.fread.rss.rssModule
 import com.zhangke.fread.signal.archive.signalArchiveModule
 import com.zhangke.fread.status.statusProviderModel
@@ -34,7 +34,6 @@ object FreadApplication {
                 blueskyModule,
                 rssModule,
                 signalArchiveModule,
-                profileModule,
                 exploreModule,
                 notificationsModule,
                 feedsModule,

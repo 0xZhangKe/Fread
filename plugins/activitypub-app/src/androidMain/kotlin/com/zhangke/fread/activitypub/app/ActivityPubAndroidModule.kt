@@ -3,18 +3,26 @@ package com.zhangke.fread.activitypub.app
 import androidx.room.Room
 import com.zhangke.fread.activitypub.app.internal.db.ActivityPubDatabases
 import com.zhangke.fread.activitypub.app.internal.db.ActivityPubLoggedAccountDatabase
+import com.zhangke.fread.activitypub.app.internal.db.push.PushSettingDatabases
 import com.zhangke.fread.activitypub.app.internal.db.status.ActivityPubStatusDatabases
 import com.zhangke.fread.activitypub.app.internal.db.status.ActivityPubStatusReadStateDatabases
 import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushManager
+import com.zhangke.fread.activitypub.app.internal.push.OldVersionActivityPubPushManager
 import com.zhangke.fread.activitypub.app.internal.push.PushInfoDatabase
 import com.zhangke.fread.activitypub.app.internal.push.PushInfoRepo
+import com.zhangke.fread.activitypub.app.internal.push.PushSettingRepo
 import com.zhangke.fread.activitypub.app.internal.push.notification.PushNotificationManager
+import com.zhangke.fread.activitypub.app.internal.screen.push.PushSettingViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
+import org.koin.core.module.dsl.viewModelOf
 
 actual fun Module.createPlatformModule() {
+
+    viewModelOf(::PushSettingViewModel)
+
     single<ActivityPubDatabases> {
         Room.databaseBuilder(
             androidContext(),
@@ -51,7 +59,16 @@ actual fun Module.createPlatformModule() {
             PushInfoDatabase.DB_NAME,
         ).build()
     }
+    single<PushSettingDatabases> {
+        Room.databaseBuilder(
+            androidContext(),
+            PushSettingDatabases::class.java,
+            PushSettingDatabases.DB_NAME,
+        ).build()
+    }
+    singleOf(::ActivityPubPushManager)
+    singleOf(::PushSettingRepo)
     singleOf(::PushInfoRepo)
     factoryOf(::PushNotificationManager)
-    factoryOf(::ActivityPubPushManager)
+    factoryOf(::OldVersionActivityPubPushManager)
 }

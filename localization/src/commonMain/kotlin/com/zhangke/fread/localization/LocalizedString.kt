@@ -17,6 +17,10 @@ object LocalizedString {
     val durationWeek = localizedString.duration_week
     val cancel = localizedString.cancel
     val ok = localizedString.ok
+    val close = localizedString.close
+    val open = localizedString.open
+    val off = localizedString.off
+    val on = localizedString.on
     val showFullText = localizedString.show_full_text
     val collapse = localizedString.collapse
     val empty = localizedString.empty

@@ -6,7 +6,7 @@ import com.zhangke.fread.activitypub.app.internal.db.ActivityPubDatabases
 import com.zhangke.fread.activitypub.app.internal.db.ActivityPubLoggedAccountDatabase
 import com.zhangke.fread.activitypub.app.internal.db.status.ActivityPubStatusDatabases
 import com.zhangke.fread.activitypub.app.internal.db.status.ActivityPubStatusReadStateDatabases
-import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushManager
+import com.zhangke.fread.activitypub.app.internal.push.OldVersionActivityPubPushManager
 import com.zhangke.fread.common.documentDirectory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -48,7 +48,7 @@ actual fun Module.createPlatformModule() {
             .build()
     }
 
-    factoryOf(::ActivityPubPushManager)
+    factoryOf(::OldVersionActivityPubPushManager)
 }
 
 private fun getDBFilePath(dbName: String): String {

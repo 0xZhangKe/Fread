@@ -4,6 +4,8 @@ import com.zhangke.fread.activitypub.app.internal.db.push.PushEndpointDao
 import com.zhangke.fread.activitypub.app.internal.db.push.PushEndpointEntity
 import com.zhangke.fread.activitypub.app.internal.db.push.PushSettingDao
 import com.zhangke.fread.activitypub.app.internal.db.push.PushSettingDatabases
+import com.zhangke.fread.activitypub.app.internal.db.push.PushSettingEntity
+import com.zhangke.fread.activitypub.app.internal.model.PushSettings
 import com.zhangke.fread.common.config.LocalConfigManager
 import com.zhangke.fread.common.push.PushChannelType
 
@@ -15,30 +17,33 @@ class PushSettingRepo(
     companion object {
 
         private const val KEY_SELECTED_PUSH_CHANNEL = "selected_push_channel"
-        private const val KEY_SAVED_ENDPOINT = "saved_endpoint"
 
     }
+
+    private val settingDao: PushSettingDao = pushSettingDatabases.getSettingDao()
+
+    private val pushEndpointDao: PushEndpointDao = pushSettingDatabases.getEndpointDao()
 
     suspend fun getSelectedChannelType(): PushChannelType? {
         val selectedChannel = configManager.getString(KEY_SELECTED_PUSH_CHANNEL)
         return PushChannelType.entries.find { it.name == selectedChannel }
     }
 
+    suspend fun getPushSetting(accountId: String): PushSettings? {
+        return settingDao.queryPushConfigById(accountId)?.pushSettings
+    }
+
+    suspend fun updatePushSetting(accountId: String, pushSettings: PushSettings) {
+        settingDao.insert(PushSettingEntity(userId = accountId, pushSettings = pushSettings))
+    }
+
+    suspend fun deletePushSetting(accountId: String) {
+        settingDao.deleteByUserId(accountId)
+    }
+
     suspend fun updateChannelType(selectedChannel: PushChannelType) {
         configManager.putString(KEY_SELECTED_PUSH_CHANNEL, selectedChannel.name)
     }
-
-    suspend fun getSavedEndpoint(): String? {
-        return configManager.getString(KEY_SAVED_ENDPOINT)
-    }
-
-    suspend fun saveEndpoint(endpoint: String) {
-        configManager.putString(KEY_SAVED_ENDPOINT, endpoint)
-    }
-
-    private val settingDao: PushSettingDao = pushSettingDatabases.getSettingDao()
-
-    private val pushEndpointDao: PushEndpointDao = pushSettingDatabases.getEndpointDao()
 
     suspend fun getEndpoint(accountId: String): String? {
         return pushEndpointDao.queryPushConfigById(accountId)?.endpoint

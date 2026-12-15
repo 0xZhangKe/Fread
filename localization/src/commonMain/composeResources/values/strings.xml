@@ -24,6 +24,8 @@
     <string name="unknown_error">Unknown Error</string>
     <string name="network_error">Network Error</string>
     <string name="resource_not_found">Resource Not Found</string>
+    <string name="account_info_partial_load_failed">Some accounts are hidden because their details could not be loaded.</string>
+    <string name="no_available_account_logged_in">No eligible accounts are signed in</string>
     <string name="mixed_content_subtitle_1">Mixed Content ·</string>
     <string name="mixed_content_subtitle_2">Sources</string>
     <string name="date_time_ago">&#160;ago</string>

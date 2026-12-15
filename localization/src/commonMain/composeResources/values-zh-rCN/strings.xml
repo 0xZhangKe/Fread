@@ -24,6 +24,8 @@
     <string name="unknown_error">未知错误</string>
     <string name="network_error">网络错误</string>
     <string name="resource_not_found">资源未找到</string>
+    <string name="account_info_partial_load_failed">部分账户信息获取失败，已过滤显示。</string>
+    <string name="no_available_account_logged_in">未登录任何可用账号</string>
     <string name="mixed_content_subtitle_1">混合内容 ·</string>
     <string name="mixed_content_subtitle_2">条订阅源</string>
     <string name="date_time_ago">前</string>

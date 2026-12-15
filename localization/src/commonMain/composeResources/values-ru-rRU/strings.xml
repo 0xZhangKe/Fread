@@ -24,6 +24,8 @@
     <string name="unknown_error">Неизвестная ошибка</string>
     <string name="network_error">Ошибка сети</string>
     <string name="resource_not_found">Ресурс не найден</string>
+    <string name="account_info_partial_load_failed">Некоторые аккаунты скрыты, так как не удалось загрузить их данные.</string>
+    <string name="no_available_account_logged_in">Вы не вошли ни в один подходящий аккаунт</string>
     <string name="mixed_content_subtitle_1">Смешанный контент ·</string>
     <string name="mixed_content_subtitle_2">Источники</string>
     <string name="date_time_ago">&#160;назад</string>

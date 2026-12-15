@@ -24,6 +24,8 @@
     <string name="unknown_error">Unbekannter Fehler</string>
     <string name="network_error">Netzwerkfehler</string>
     <string name="resource_not_found">Ressource nicht gefunden</string>
+    <string name="account_info_partial_load_failed">Einige Konten werden ausgeblendet, weil ihre Daten nicht geladen werden konnten.</string>
+    <string name="no_available_account_logged_in">Du bist mit keinem geeigneten Konto angemeldet</string>
     <string name="mixed_content_subtitle_1">Gemischte Inhalte ·</string>
     <string name="mixed_content_subtitle_2">Quellen</string>
     <string name="date_time_ago">&#160;vor</string>

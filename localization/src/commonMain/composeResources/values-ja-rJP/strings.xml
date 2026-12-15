@@ -24,6 +24,8 @@
     <string name="unknown_error">不明なエラー</string>
     <string name="network_error">ネットワークエラー</string>
     <string name="resource_not_found">リソースが見つかりません</string>
+    <string name="account_info_partial_load_failed">一部のアカウントの情報を取得できなかったため、該当するアカウントを非表示にしました。</string>
+    <string name="no_available_account_logged_in">利用可能なアカウントでログインしていません</string>
     <string name="mixed_content_subtitle_1">ミックスコンテンツ ·</string>
     <string name="mixed_content_subtitle_2">件のフィード</string>
     <string name="date_time_ago">前</string>

@@ -24,6 +24,8 @@
     <string name="unknown_error">Error desconocido</string>
     <string name="network_error">Error de red</string>
     <string name="resource_not_found">Recurso no encontrado</string>
+    <string name="account_info_partial_load_failed">Se han ocultado algunas cuentas porque no se han podido cargar sus datos.</string>
+    <string name="no_available_account_logged_in">No has iniciado sesión en ninguna cuenta compatible</string>
     <string name="mixed_content_subtitle_1">Contenido mixto ·</string>
     <string name="mixed_content_subtitle_2">Fuentes</string>
     <string name="date_time_ago">&#160;hace</string>

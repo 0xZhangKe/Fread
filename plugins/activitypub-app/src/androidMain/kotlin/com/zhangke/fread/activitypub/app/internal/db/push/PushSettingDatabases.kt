@@ -2,6 +2,7 @@ package com.zhangke.fread.activitypub.app.internal.db.push
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
 
 private const val DB_VERSION = 1
 
@@ -10,6 +11,7 @@ private const val DB_VERSION = 1
     version = DB_VERSION,
     exportSchema = false,
 )
+@TypeConverters(PushSettingsConverter::class)
 abstract class PushSettingDatabases : RoomDatabase() {
 
     abstract fun getSettingDao(): PushSettingDao

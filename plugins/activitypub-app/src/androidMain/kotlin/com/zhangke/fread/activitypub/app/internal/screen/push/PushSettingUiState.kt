@@ -15,6 +15,14 @@ data class PushSettingUiState(
 
 data class PushAccountSettingUiState(
     val account: ActivityPubLoggedAccount,
-    val pushSettings: PushSettings,
-    val enabledPush: Boolean,
+    val pushSettingsState: PushAccountSettingState,
 )
+
+sealed interface PushAccountSettingState {
+
+    data object TurnOff : PushAccountSettingState
+
+    data class TurnOn(
+        val pushSettings: PushSettings,
+    ) : PushAccountSettingState
+}

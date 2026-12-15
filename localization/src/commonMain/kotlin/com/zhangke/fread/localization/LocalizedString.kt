@@ -31,6 +31,8 @@ object LocalizedString {
     val unknownError = localizedString.unknown_error
     val networkError = localizedString.network_error
     val resourceNotFound = localizedString.resource_not_found
+    val accountInfoPartialLoadFailed = localizedString.account_info_partial_load_failed
+    val noAvailableAccountLoggedIn = localizedString.no_available_account_logged_in
     val imageSaving = localizedString.image_saving
     val imageSaveSuccess = localizedString.image_save_success
     val imageSaveFailed = localizedString.image_save_failed

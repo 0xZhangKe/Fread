@@ -1,8 +1,10 @@
 package com.zhangke.fread.activitypub.app.internal.model
 
+import com.zhangke.activitypub.entities.ActivityPubInstanceEntity
 import com.zhangke.activitypub.entities.WebPushSubscriptionEntity
-import com.zhangke.fread.activitypub.app.internal.db.ActivityPubInstanceInfoEntity
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class PushSettings(
     val mention: Boolean,
     val favourite: Boolean,
@@ -24,6 +26,7 @@ data class PushSettings(
     val adminReport: Boolean,
 ) {
 
+    @Serializable
     enum class Policy {
         All,
         Followed,
@@ -35,10 +38,9 @@ data class PushSettings(
 
         fun build(
             account: ActivityPubLoggedAccount,
-            instant: ActivityPubInstanceInfoEntity,
+            instance: ActivityPubInstanceEntity,
             subscription: WebPushSubscriptionEntity,
         ): PushSettings {
-            val instance = instant.instanceEntity
             val version = Regex("""^[vV]?(\d+)\.(\d+)""").find(instance.version.trim())?.groupValues
             val major = version?.get(1)?.toIntOrNull() ?: 0
             val minor = version?.get(2)?.toIntOrNull() ?: 0

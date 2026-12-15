@@ -1,8 +1,11 @@
 package com.zhangke.fread.activitypub.app.internal.model
 
+import androidx.compose.runtime.Composable
 import com.zhangke.activitypub.entities.ActivityPubInstanceEntity
 import com.zhangke.activitypub.entities.WebPushSubscriptionEntity
+import com.zhangke.fread.localization.LocalizedString
 import kotlinx.serialization.Serializable
+import org.jetbrains.compose.resources.stringResource
 
 @Serializable
 data class PushSettings(
@@ -26,12 +29,58 @@ data class PushSettings(
     val adminReport: Boolean,
 ) {
 
+    @Composable
+    fun enabledTypesName(): List<String> {
+        val names = mutableListOf<String>()
+        if (mention) names.add(stringResource(LocalizedString.notificationsTabMention))
+        if (favourite) names.add(stringResource(LocalizedString.statusUiLikes))
+        if (reblog) names.add(stringResource(LocalizedString.setting_push_type_reblog))
+        if (follow) names.add(stringResource(LocalizedString.setting_push_type_follow))
+        if (followRequest) names.add(stringResource(LocalizedString.setting_push_type_follow_request))
+        if (poll) names.add(stringResource(LocalizedString.setting_push_type_poll))
+        if (status) names.add(stringResource(LocalizedString.setting_push_type_status))
+        if (updateAvailable && update) names.add(stringResource(LocalizedString.setting_push_policy_update))
+        if (quoteAvailable && quote) names.add(stringResource(LocalizedString.setting_push_policy_quote))
+        if (quotedUpdateAvailable && quotedUpdate) names.add(stringResource(LocalizedString.setting_push_policy_quoted_update))
+        if (adminAvailable && adminSignUp) names.add(stringResource(LocalizedString.setting_push_policy_admin_sign_up))
+        if (adminAvailable && adminReport) names.add(stringResource(LocalizedString.setting_push_policy_admin_report))
+        return names
+    }
+
+    @Composable
+    fun disabledTypesName(): List<String> {
+        val names = mutableListOf<String>()
+        if (!mention) names.add(stringResource(LocalizedString.notificationsTabMention))
+        if (!favourite) names.add(stringResource(LocalizedString.statusUiLikes))
+        if (!reblog) names.add(stringResource(LocalizedString.setting_push_type_reblog))
+        if (!follow) names.add(stringResource(LocalizedString.setting_push_type_follow))
+        if (!followRequest) names.add(stringResource(LocalizedString.setting_push_type_follow_request))
+        if (!poll) names.add(stringResource(LocalizedString.setting_push_type_poll))
+        if (!status) names.add(stringResource(LocalizedString.setting_push_type_status))
+        if (updateAvailable && !update) names.add(stringResource(LocalizedString.setting_push_policy_update))
+        if (quoteAvailable && !quote) names.add(stringResource(LocalizedString.setting_push_policy_quote))
+        if (quotedUpdateAvailable && !quotedUpdate) names.add(stringResource(LocalizedString.setting_push_policy_quoted_update))
+        if (adminAvailable && !adminSignUp) names.add(stringResource(LocalizedString.setting_push_policy_admin_sign_up))
+        if (adminAvailable && !adminReport) names.add(stringResource(LocalizedString.setting_push_policy_admin_report))
+        return names
+    }
+
     @Serializable
     enum class Policy {
         All,
         Followed,
         Follower,
-        None,
+        None;
+
+        @Composable
+        fun displayName(): String {
+            return when (this) {
+                All -> stringResource(LocalizedString.setting_push_policy_all)
+                Followed -> stringResource(LocalizedString.sharedPublishInteractionDialogFollowing)
+                Follower -> stringResource(LocalizedString.sharedPublishInteractionDialogFollower)
+                None -> stringResource(LocalizedString.setting_push_policy_none)
+            }
+        }
     }
 
     companion object {

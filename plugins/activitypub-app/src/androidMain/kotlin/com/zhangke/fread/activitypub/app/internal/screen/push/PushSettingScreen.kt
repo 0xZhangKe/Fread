@@ -4,17 +4,22 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.NotificationsOff
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -42,6 +47,8 @@ import com.zhangke.framework.composable.rememberSnackbarHostState
 import com.zhangke.framework.composable.textString
 import com.zhangke.framework.nav.LocalNavBackStack
 import com.zhangke.framework.utils.LoadState
+import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
+import com.zhangke.fread.activitypub.app.internal.model.PushSettings
 import com.zhangke.fread.common.push.PushChannelType
 import com.zhangke.fread.commonbiz.Res
 import com.zhangke.fread.commonbiz.fcm_logo
@@ -270,37 +277,165 @@ private fun PushSettingAccount(
     Card(
         modifier = modifier,
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 8.dp, top = 8.dp, end = 8.dp, bottom = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        Column(
+            modifier = Modifier.fillMaxWidth(),
         ) {
-            BlogAuthorAvatar(
-                modifier = Modifier.size(36.dp),
-                imageUrl = account.avatar,
+            PushSettingAccountHeader(
+                modifier = Modifier.fillMaxWidth(),
+                accountSettings = accountSettings,
             )
-            Column(
-                modifier = Modifier
-                    .weight(1F)
-                    .padding(start = 8.dp),
-            ) {
-                FreadRichText(
-                    modifier = Modifier,
-                    maxLines = 1,
-                    lineHeight = 16.sp,
-                    fontSize = 14.sp,
-                    overflow = TextOverflow.Ellipsis,
-                    richText = account.humanizedName,
-                )
-                Text(
-                    modifier = Modifier.padding(top = 2.dp),
-                    text = account.prettyHandle,
-                    fontSize = 12.sp,
-                    lineHeight = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            when (val settingsState = accountSettings.pushSettingsState) {
+                is PushAccountSettingState.TurnOff -> {
+                    TurnOffSettingContent(
+                        modifier = Modifier.fillMaxWidth(),
+                        accountSettings = accountSettings,
+                    )
+                }
+
+                is PushAccountSettingState.TurnOn -> {
+                    TurnOnSettingContent(
+                        modifier = Modifier.fillMaxWidth(),
+                        account = accountSettings.account,
+                        settings = settingsState.pushSettings,
+                    )
+                }
             }
         }
     }
+}
+
+@Composable
+private fun PushSettingAccountHeader(
+    modifier: Modifier,
+    accountSettings: PushAccountSettingUiState,
+) {
+    Row(
+        modifier = modifier.padding(start = 16.dp, top = 8.dp, end = 8.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        BlogAuthorAvatar(
+            modifier = Modifier.size(32.dp),
+            imageUrl = accountSettings.account.avatar,
+        )
+        Column(
+            modifier = Modifier
+                .weight(1F)
+                .padding(horizontal = 8.dp),
+        ) {
+            FreadRichText(
+                modifier = Modifier.weight(weight = 1F, fill = false),
+                richText = accountSettings.account.humanizedName,
+                fontSize = 14.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                modifier = Modifier.padding(top = 4.dp),
+                text = accountSettings.account.prettyHandle,
+                fontSize = 12.sp,
+                lineHeight = 12.sp,
+            )
+        }
+        IconButton(
+            modifier = Modifier,
+            onClick = {
+
+            },
+            colors = IconButtonDefaults.iconButtonColors(
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            ),
+        ) {
+            Icon(
+                modifier = Modifier.size(18.dp),
+                imageVector = Icons.Outlined.Settings,
+                contentDescription = stringResource(LocalizedString.settings),
+            )
+        }
+    }
+}
+
+@Composable
+private fun TurnOffSettingContent(
+    modifier: Modifier,
+    accountSettings: PushAccountSettingUiState,
+) {
+    Column(
+        modifier = modifier.padding(horizontal = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Row(
+            modifier = Modifier.padding(top = 24.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                modifier = Modifier.size(16.dp),
+                imageVector = Icons.Outlined.NotificationsOff,
+                contentDescription = null,
+            )
+            Text(
+                modifier = Modifier.padding(start = 4.dp),
+                text = stringResource(LocalizedString.setting_push_account_disabled_title),
+            )
+        }
+        Text(
+            modifier = Modifier.padding(top = 8.dp, bottom = 24.dp),
+            text = stringResource(LocalizedString.setting_push_account_disabled_message),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun TurnOnSettingContent(
+    modifier: Modifier,
+    account: ActivityPubLoggedAccount,
+    settings: PushSettings,
+) {
+    Column(
+        modifier = modifier.padding(horizontal = 16.dp),
+    ) {
+        if (settings.policyAvailable) {
+            PushSettingsSection(
+                title = stringResource(LocalizedString.setting_push_policy_title),
+                items = listOf(
+                    settings.policy.displayName()
+                ),
+            )
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        PushSettingsSection(
+            title = stringResource(LocalizedString.setting_push_enabled_types),
+            items = settings.enabledTypesName(),
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        PushSettingsSection(
+            title = stringResource(LocalizedString.setting_push_ignored_types),
+            items = settings.disabledTypesName(),
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+    }
+}
+
+@Composable
+private fun PushSettingsSection(
+    title: String,
+    items: List<String>,
+) {
+    Text(
+        modifier = Modifier,
+        fontSize = 12.sp,
+        text = title,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+
+    Text(
+        modifier = Modifier.padding(top = 4.dp),
+        fontSize = 14.sp,
+        text = if (items.isEmpty()) {
+            stringResource(LocalizedString.none)
+        } else {
+            items.joinToString(separator = " · ")
+        },
+    )
 }

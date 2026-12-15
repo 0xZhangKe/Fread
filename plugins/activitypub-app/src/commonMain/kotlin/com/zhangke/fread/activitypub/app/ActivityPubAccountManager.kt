@@ -86,7 +86,7 @@ class ActivityPubAccountManager(
                 PlatformLocator(accountUri = loggedAccount.uri, baseUrl = loggedAccount.baseUrl)
             val client = clientManager.getClient(locator)
             val result = client.accountRepo
-                .getAccount(loggedAccount.userId)
+                .getCredentialAccount()
                 .mapCatching {
                     val newAccount = accountAdapter.createFromAccount(
                         platform = loggedAccount.platform,

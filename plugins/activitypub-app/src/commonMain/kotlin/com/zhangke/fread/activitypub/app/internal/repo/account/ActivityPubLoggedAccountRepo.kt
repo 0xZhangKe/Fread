@@ -6,7 +6,6 @@ import com.zhangke.fread.activitypub.app.internal.db.ActivityPubLoggedAccountDat
 import com.zhangke.fread.activitypub.app.internal.db.ActivityPubLoggedAccountEntity
 import com.zhangke.fread.activitypub.app.internal.db.old.OldActivityPubLoggerAccountDao
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
-import com.zhangke.fread.common.utils.getCurrentTimeMillis
 import com.zhangke.fread.status.uri.FormalUri
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -54,15 +53,25 @@ class ActivityPubLoggedAccountRepo(
         account: ActivityPubLoggedAccount,
         addedTimestamp: Long,
     ) {
-        val entity = buildAccountEntity(account, addedTimestamp)
+        val fixedAccount = accountDao.queryByUri(account.uri.toString())?.account?.role
+            ?.takeIf { account.role == null }
+            ?.let { account.copy(role = it) }
+            ?: account
+        val entity = buildAccountEntity(fixedAccount, addedTimestamp)
         accountDao.insert(entity)
-        _onNewAccountFlow.emit(account)
+        _onNewAccountFlow.emit(fixedAccount)
     }
 
     suspend fun update(account: ActivityPubLoggedAccount) {
         val existAccount = accountDao.queryByUri(account.uri.toString()) ?: return
-        val addedTimestamp = existAccount.addedTimestamp ?: getCurrentTimeMillis()
-        val entity = buildAccountEntity(account, addedTimestamp)
+        val existRole = existAccount.account.role
+        val fixedAccount = if (account.role == null && existRole != null) {
+            account.copy(role = existRole)
+        } else {
+            account
+        }
+        val addedTimestamp = existAccount.addedTimestamp
+        val entity = buildAccountEntity(fixedAccount, addedTimestamp)
         accountDao.insert(entity)
     }
 

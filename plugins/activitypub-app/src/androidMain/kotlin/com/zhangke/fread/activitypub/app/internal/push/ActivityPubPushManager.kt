@@ -25,9 +25,9 @@ class ActivityPubPushManager(
     suspend fun updatePushConfig(
         account: ActivityPubLoggedAccount,
     ): Result<Unit> {
-//        clientManager.getClient(account.locator)
-//            .pushRepo
-//            .subscribePush()
+        clientManager.getClient(account.locator)
+            .pushRepo
+            .subscribePush()
         return Result.success(Unit)
     }
 

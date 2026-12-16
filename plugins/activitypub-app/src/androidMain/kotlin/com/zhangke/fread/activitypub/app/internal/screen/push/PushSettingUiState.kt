@@ -4,6 +4,7 @@ import com.zhangke.framework.utils.LoadState
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.activitypub.app.internal.model.PushSettings
 import com.zhangke.fread.common.push.PushChannelType
+import kotlinx.serialization.Serializable
 
 data class PushSettingUiState(
     val selectChannelType: PushChannelType? = null,
@@ -18,10 +19,13 @@ data class PushAccountSettingUiState(
     val pushSettingsState: PushAccountSettingState,
 )
 
+@Serializable
 sealed interface PushAccountSettingState {
 
+    @Serializable
     data object TurnOff : PushAccountSettingState
 
+    @Serializable
     data class TurnOn(
         val pushSettings: PushSettings,
     ) : PushAccountSettingState

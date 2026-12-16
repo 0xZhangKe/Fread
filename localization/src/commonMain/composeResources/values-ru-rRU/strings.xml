@@ -265,11 +265,15 @@
     <string name="setting_group_push">Настройки push-уведомлений</string>
     <string name="setting_group_push_subtitle">Включайте или отключайте push-уведомления, выбирайте каналы и типы уведомлений</string>
     <string name="setting_item_push_channel_title">Выберите канал push-уведомлений</string>
+    <string name="setting_push_account_title">Push-уведомления для аккаунта</string>
+    <string name="setting_push_account_enable">Включить push-уведомления</string>
+    <string name="setting_push_account_enable_subtitle">Включает или отключает все уведомления для этого аккаунта</string>
     <string name="setting_push_account_disabled_title">Push-уведомления отключены</string>
     <string name="setting_push_account_disabled_message">Вы больше не будете получать push-уведомления для этого аккаунта.</string>
     <string name="setting_push_policy_title">От кого получать уведомления</string>
     <string name="setting_push_policy_all">От всех</string>
     <string name="setting_push_policy_none">Ни от кого</string>
+    <string name="setting_push_notification_types">Типы уведомлений</string>
     <string name="setting_push_enabled_types">Включённые уведомления</string>
     <string name="setting_push_ignored_types">Отключённые уведомления</string>
     <string name="setting_push_type_reblog">Репосты</string>

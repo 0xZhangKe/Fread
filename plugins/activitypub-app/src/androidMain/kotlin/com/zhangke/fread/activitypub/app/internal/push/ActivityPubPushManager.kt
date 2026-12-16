@@ -74,6 +74,26 @@ class ActivityPubPushManager(
             }
     }
 
+    suspend fun buildPushSettings(account: ActivityPubLoggedAccount): Result<PushSettings> {
+        val instanceInfoResult = clientManager.getClient(account.locator).instanceRepo
+            .getInstanceInformation()
+        if (instanceInfoResult.isFailure) {
+            return Result.failure(instanceInfoResult.exceptionOrThrow())
+        }
+        val instanceInfo = instanceInfoResult.getOrThrow()
+        return clientManager.getClient(account.locator)
+            .pushRepo
+            .getSubscription()
+            .recoverCatching { t -> if (t is ActivityPubHttpException.NotFoundException) null else throw t }
+            .map {
+                PushSettings.build(
+                    account = account,
+                    instance = instanceInfo,
+                    subscription = it
+                )
+            }
+    }
+
     private fun getUnifiedChannel(): PushChannel {
         return UnifiedPushChannel()
     }

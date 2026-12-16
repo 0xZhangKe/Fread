@@ -678,11 +678,15 @@ object LocalizedString {
     val setting_group_push = localizedString.setting_group_push
     val setting_group_push_subtitle = localizedString.setting_group_push_subtitle
     val setting_item_push_channel_title = localizedString.setting_item_push_channel_title
+    val setting_push_account_title = localizedString.setting_push_account_title
+    val setting_push_account_enable = localizedString.setting_push_account_enable
+    val setting_push_account_enable_subtitle = localizedString.setting_push_account_enable_subtitle
     val setting_push_account_disabled_title = localizedString.setting_push_account_disabled_title
     val setting_push_account_disabled_message = localizedString.setting_push_account_disabled_message
     val setting_push_policy_title = localizedString.setting_push_policy_title
     val setting_push_policy_all = localizedString.setting_push_policy_all
     val setting_push_policy_none = localizedString.setting_push_policy_none
+    val setting_push_notification_types = localizedString.setting_push_notification_types
     val setting_push_enabled_types = localizedString.setting_push_enabled_types
     val setting_push_ignored_types = localizedString.setting_push_ignored_types
     val setting_push_type_reblog = localizedString.setting_push_type_reblog

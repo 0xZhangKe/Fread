@@ -265,11 +265,15 @@
     <string name="setting_group_push">Ajustes de notificaciones push</string>
     <string name="setting_group_push_subtitle">Activa o desactiva las notificaciones push y elige los canales y tipos de notificación</string>
     <string name="setting_item_push_channel_title">Elige un canal de notificaciones push</string>
+    <string name="setting_push_account_title">Notificaciones push de la cuenta</string>
+    <string name="setting_push_account_enable">Activar las notificaciones push</string>
+    <string name="setting_push_account_enable_subtitle">Activa o desactiva todas las notificaciones de esta cuenta</string>
     <string name="setting_push_account_disabled_title">Notificaciones push desactivadas</string>
     <string name="setting_push_account_disabled_message">No recibirás ninguna notificación push de esta cuenta.</string>
     <string name="setting_push_policy_title">Notificaciones de</string>
     <string name="setting_push_policy_all">Todos</string>
     <string name="setting_push_policy_none">Nadie</string>
+    <string name="setting_push_notification_types">Tipos de notificación</string>
     <string name="setting_push_enabled_types">Notificaciones que recibirás</string>
     <string name="setting_push_ignored_types">Notificaciones que no recibirás</string>
     <string name="setting_push_type_reblog">Impulsos</string>

@@ -265,11 +265,15 @@
     <string name="setting_group_push">プッシュ通知設定</string>
     <string name="setting_group_push_subtitle">プッシュ通知のオン・オフ、チャンネル、通知の種類を設定</string>
     <string name="setting_item_push_channel_title">プッシュ通知のチャンネルを選択</string>
+    <string name="setting_push_account_title">アカウントのプッシュ通知設定</string>
+    <string name="setting_push_account_enable">プッシュ通知を受け取る</string>
+    <string name="setting_push_account_enable_subtitle">このアカウントのすべての通知を一括でオン・オフします</string>
     <string name="setting_push_account_disabled_title">プッシュ通知はオフです</string>
     <string name="setting_push_account_disabled_message">このアカウントのプッシュ通知は一切届きません。</string>
     <string name="setting_push_policy_title">通知を受け取る相手</string>
     <string name="setting_push_policy_all">すべてのユーザー</string>
     <string name="setting_push_policy_none">誰からも受け取らない</string>
+    <string name="setting_push_notification_types">通知の種類</string>
     <string name="setting_push_enabled_types">受け取る通知の種類</string>
     <string name="setting_push_ignored_types">受け取らない通知の種類</string>
     <string name="setting_push_type_reblog">ブースト</string>

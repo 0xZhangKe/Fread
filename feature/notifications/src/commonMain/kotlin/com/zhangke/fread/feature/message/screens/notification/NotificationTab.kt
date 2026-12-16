@@ -151,7 +151,7 @@ class NotificationTab(
                         ) { index, notification ->
                             val backgroundColor by animateColorAsState(
                                 if (notification.unreadState) {
-                                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2F)
+                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.1F)
                                 } else {
                                     Color.Transparent
                                 }

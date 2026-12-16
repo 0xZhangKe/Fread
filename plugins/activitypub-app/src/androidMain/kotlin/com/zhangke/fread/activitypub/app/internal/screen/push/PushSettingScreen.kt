@@ -47,15 +47,15 @@ import com.zhangke.framework.composable.rememberSnackbarHostState
 import com.zhangke.framework.composable.textString
 import com.zhangke.framework.nav.LocalNavBackStack
 import com.zhangke.framework.utils.LoadState
+import com.zhangke.fread.activitypub.app.internal.composable.SimpleAccountInfoBar
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.activitypub.app.internal.model.PushSettings
+import com.zhangke.fread.activitypub.app.internal.screen.push.setting.PushAccountSettingsScreenKey
 import com.zhangke.fread.common.push.PushChannelType
 import com.zhangke.fread.commonbiz.Res
 import com.zhangke.fread.commonbiz.fcm_logo
 import com.zhangke.fread.commonbiz.unified_push_logo
 import com.zhangke.fread.localization.LocalizedString
-import com.zhangke.fread.status.ui.BlogAuthorAvatar
-import com.zhangke.fread.status.ui.richtext.FreadRichText
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -142,6 +142,14 @@ fun PushSettingScreen() {
                                 .fillMaxWidth()
                                 .padding(horizontal = 16.dp),
                             accountSettings = account,
+                            onAccountSettingsClick = {
+                                backStack.add(
+                                    PushAccountSettingsScreenKey(
+                                        accountUri = it.account.uri,
+                                        pushSettingsState = it.pushSettingsState,
+                                    )
+                                )
+                            },
                         )
                     }
                 }
@@ -273,6 +281,7 @@ private fun List<String>.toType(option: String): PushChannelType? {
 private fun PushSettingAccount(
     modifier: Modifier,
     accountSettings: PushAccountSettingUiState,
+    onAccountSettingsClick: (PushAccountSettingUiState) -> Unit,
 ) {
     Card(
         modifier = modifier,
@@ -283,13 +292,11 @@ private fun PushSettingAccount(
             PushSettingAccountHeader(
                 modifier = Modifier.fillMaxWidth(),
                 accountSettings = accountSettings,
+                onAccountSettingsClick = onAccountSettingsClick,
             )
             when (val settingsState = accountSettings.pushSettingsState) {
                 is PushAccountSettingState.TurnOff -> {
-                    TurnOffSettingContent(
-                        modifier = Modifier.fillMaxWidth(),
-                        accountSettings = accountSettings,
-                    )
+                    TurnOffSettingContent(modifier = Modifier.fillMaxWidth())
                 }
 
                 is PushAccountSettingState.TurnOn -> {
@@ -308,58 +315,32 @@ private fun PushSettingAccount(
 private fun PushSettingAccountHeader(
     modifier: Modifier,
     accountSettings: PushAccountSettingUiState,
+    onAccountSettingsClick: (PushAccountSettingUiState) -> Unit,
 ) {
-    Row(
+    SimpleAccountInfoBar(
         modifier = modifier.padding(start = 16.dp, top = 8.dp, end = 8.dp, bottom = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        BlogAuthorAvatar(
-            modifier = Modifier.size(32.dp),
-            imageUrl = accountSettings.account.avatar,
-        )
-        Column(
-            modifier = Modifier
-                .weight(1F)
-                .padding(horizontal = 8.dp),
-        ) {
-            FreadRichText(
-                modifier = Modifier.weight(weight = 1F, fill = false),
-                richText = accountSettings.account.humanizedName,
-                fontSize = 14.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                modifier = Modifier.padding(top = 4.dp),
-                text = accountSettings.account.prettyHandle,
-                fontSize = 12.sp,
-                lineHeight = 12.sp,
-            )
-        }
-        IconButton(
-            modifier = Modifier,
-            onClick = {
-
-            },
-            colors = IconButtonDefaults.iconButtonColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            ),
-        ) {
-            Icon(
-                modifier = Modifier.size(18.dp),
-                imageVector = Icons.Outlined.Settings,
-                contentDescription = stringResource(LocalizedString.settings),
-            )
-        }
-    }
+        account = accountSettings.account,
+        action = {
+            IconButton(
+                modifier = Modifier,
+                onClick = { onAccountSettingsClick(accountSettings) },
+                colors = IconButtonDefaults.iconButtonColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                ),
+            ) {
+                Icon(
+                    modifier = Modifier.size(18.dp),
+                    imageVector = Icons.Outlined.Settings,
+                    contentDescription = stringResource(LocalizedString.settings),
+                )
+            }
+        },
+    )
 }
 
 @Composable
-private fun TurnOffSettingContent(
-    modifier: Modifier,
-    accountSettings: PushAccountSettingUiState,
-) {
+private fun TurnOffSettingContent(modifier: Modifier) {
     Column(
         modifier = modifier.padding(horizontal = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

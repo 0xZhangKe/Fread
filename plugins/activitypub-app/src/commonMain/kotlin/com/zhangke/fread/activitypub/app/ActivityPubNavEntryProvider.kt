@@ -1,6 +1,5 @@
 package com.zhangke.fread.activitypub.app
 
-import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.zhangke.framework.nav.NavEntryProvider
@@ -44,7 +43,6 @@ import com.zhangke.fread.activitypub.app.internal.screen.user.status.StatusListS
 import com.zhangke.fread.activitypub.app.internal.screen.user.status.StatusListScreenKey
 import com.zhangke.fread.activitypub.app.internal.screen.user.tags.TagListScreen
 import com.zhangke.fread.activitypub.app.internal.screen.user.tags.TagListScreenKey
-import com.zhangke.fread.common.push.ActivityPubPushSettingNavKey
 import com.zhangke.fread.status.uri.FormalUri
 import kotlinx.serialization.modules.PolymorphicModuleBuilder
 import kotlinx.serialization.modules.subclass
@@ -56,6 +54,9 @@ class ActivityPubNavEntryProvider : NavEntryProvider {
     private val platformProfileNavEntryProvider = PlatformProfileNavEntryProvider()
 
     override fun EntryProviderScope<NavKey>.build() {
+        with(platformProfileNavEntryProvider) {
+            build()
+        }
         entry<SelectPlatformScreenKey> {
             SelectPlatformScreen(koinViewModel())
         }
@@ -179,12 +180,12 @@ class ActivityPubNavEntryProvider : NavEntryProvider {
         entry<HiddenKeywordScreenNavKey> {
             HiddenKeywordScreen(it.addedKeywords)
         }
-        entry<ActivityPubPushSettingNavKey> {
-            platformProfileNavEntryProvider.getPushSettingScreen()()
-        }
     }
 
     override fun PolymorphicModuleBuilder<NavKey>.polymorph() {
+        with(platformProfileNavEntryProvider) {
+            polymorph()
+        }
         subclass(SelectPlatformScreenKey::class)
         subclass(AddActivityPubContentScreenKey::class)
         subclass(PostStatusScreenKey::class)
@@ -204,11 +205,11 @@ class ActivityPubNavEntryProvider : NavEntryProvider {
         subclass(EditAccountInfoScreenNavKey::class)
         subclass(SearchStatusScreenNavKey::class)
         subclass(HiddenKeywordScreenNavKey::class)
-        subclass(ActivityPubPushSettingNavKey::class)
     }
 }
 
-expect class PlatformProfileNavEntryProvider() {
+expect class PlatformProfileNavEntryProvider() : NavEntryProvider {
 
-    fun getPushSettingScreen(): @Composable () -> Unit
+    override fun EntryProviderScope<NavKey>.build()
+    override fun PolymorphicModuleBuilder<NavKey>.polymorph()
 }

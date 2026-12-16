@@ -265,11 +265,15 @@
     <string name="setting_group_push">推播設定</string>
     <string name="setting_group_push_subtitle">管理推播開關、管道和通知類型</string>
     <string name="setting_item_push_channel_title">選擇推播管道</string>
+    <string name="setting_push_account_title">帳號推播設定</string>
+    <string name="setting_push_account_enable">接收推播通知</string>
+    <string name="setting_push_account_enable_subtitle">目前帳號的通知總開關</string>
     <string name="setting_push_account_disabled_title">推播通知已關閉</string>
     <string name="setting_push_account_disabled_message">您將不會收到此帳號的任何推播通知</string>
     <string name="setting_push_policy_title">接收範圍</string>
     <string name="setting_push_policy_all">所有人</string>
     <string name="setting_push_policy_none">無</string>
+    <string name="setting_push_notification_types">通知類型</string>
     <string name="setting_push_enabled_types">接收的通知類型</string>
     <string name="setting_push_ignored_types">忽略的通知類型</string>
     <string name="setting_push_type_reblog">轉發</string>

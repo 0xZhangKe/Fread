@@ -265,11 +265,15 @@
     <string name="setting_group_push">Einstellungen für Push-Benachrichtigungen</string>
     <string name="setting_group_push_subtitle">Push-Benachrichtigungen ein- oder ausschalten und Kanäle und Benachrichtigungstypen auswählen</string>
     <string name="setting_item_push_channel_title">Push-Kanal auswählen</string>
+    <string name="setting_push_account_title">Push-Benachrichtigungen für dieses Konto</string>
+    <string name="setting_push_account_enable">Push-Benachrichtigungen aktivieren</string>
+    <string name="setting_push_account_enable_subtitle">Schaltet alle Benachrichtigungen für dieses Konto ein oder aus</string>
     <string name="setting_push_account_disabled_title">Push-Benachrichtigungen sind deaktiviert</string>
     <string name="setting_push_account_disabled_message">Du erhältst für dieses Konto keine Push-Benachrichtigungen mehr.</string>
     <string name="setting_push_policy_title">Benachrichtigungen von</string>
     <string name="setting_push_policy_all">Allen</string>
     <string name="setting_push_policy_none">Niemandem</string>
+    <string name="setting_push_notification_types">Benachrichtigungstypen</string>
     <string name="setting_push_enabled_types">Aktivierte Benachrichtigungen</string>
     <string name="setting_push_ignored_types">Deaktivierte Benachrichtigungen</string>
     <string name="setting_push_type_reblog">Boosts</string>

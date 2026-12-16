@@ -13,15 +13,25 @@ import com.zhangke.fread.activitypub.app.internal.push.PushInfoRepo
 import com.zhangke.fread.activitypub.app.internal.push.PushSettingRepo
 import com.zhangke.fread.activitypub.app.internal.push.notification.PushNotificationManager
 import com.zhangke.fread.activitypub.app.internal.screen.push.PushSettingViewModel
+import com.zhangke.fread.activitypub.app.internal.screen.push.setting.PushAccountSettingsViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
+import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 
 actual fun Module.createPlatformModule() {
 
     viewModelOf(::PushSettingViewModel)
+    viewModel { parameters ->
+        PushAccountSettingsViewModel(
+            accountManager = get(),
+            pushManager = get(),
+            accountUri = parameters[0],
+            pushSettingsState = parameters[1],
+        )
+    }
 
     single<ActivityPubDatabases> {
         Room.databaseBuilder(

@@ -1,0 +1,259 @@
+package com.zhangke.fread.activitypub.app.internal.screen.push.setting
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.navigation3.runtime.NavKey
+import com.zhangke.framework.composable.ConsumeFlow
+import com.zhangke.framework.composable.Toolbar
+import com.zhangke.framework.composable.textString
+import com.zhangke.framework.nav.LocalNavBackStack
+import com.zhangke.framework.utils.LoadState
+import com.zhangke.fread.activitypub.app.internal.composable.SimpleAccountInfoBar
+import com.zhangke.fread.activitypub.app.internal.model.PushSettings
+import com.zhangke.fread.activitypub.app.internal.screen.push.PushAccountSettingState
+import com.zhangke.fread.localization.LocalizedString
+import com.zhangke.fread.status.uri.FormalUri
+import kotlinx.serialization.Serializable
+import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
+
+@Serializable
+data class PushAccountSettingsScreenKey(
+    val accountUri: FormalUri,
+    val pushSettingsState: PushAccountSettingState,
+) : NavKey
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun PushAccountSettingsScreen(navKey: PushAccountSettingsScreenKey) {
+    val viewModel: PushAccountSettingsViewModel = koinViewModel {
+        parametersOf(navKey.accountUri, navKey.pushSettingsState)
+    }
+    val backStack = LocalNavBackStack.current!!
+    val uiState by viewModel.uiState.collectAsState()
+    ConsumeFlow(viewModel.finishPageFlow) { backStack.removeLastOrNull() }
+    Scaffold(
+        topBar = {
+            Toolbar(
+                title = stringResource(LocalizedString.setting_push_account_title),
+                onBackClick = {
+                    backStack.removeLastOrNull()
+                },
+            )
+        },
+        containerColor = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) { innerPaddings ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(innerPaddings),
+        ) {
+            val account = uiState.account ?: return@Column
+            SimpleAccountInfoBar(
+                modifier = Modifier.padding(
+                    start = 16.dp,
+                    top = 8.dp,
+                    end = 8.dp,
+                    bottom = 8.dp,
+                ),
+                account = account,
+            )
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp, top = 16.dp, end = 8.dp, bottom = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .weight(1F)
+                            .padding(end = 8.dp)
+                    ) {
+                        Text(
+                            text = stringResource(LocalizedString.setting_push_account_enable),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        Text(
+                            modifier = Modifier.padding(top = 2.dp),
+                            text = stringResource(LocalizedString.setting_push_account_enable_subtitle),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = uiState.pushSettingsState is PushAccountSettingState.TurnOn,
+                        onCheckedChange = { isChecked ->
+                            viewModel.onPushToggle(isChecked)
+                        },
+                    )
+                }
+            }
+            when (uiState.pushSettingLoadState) {
+                is LoadState.Loading -> {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(32.dp),
+                    ) {
+                        LoadingIndicator(modifier = Modifier.align(Alignment.Center))
+                    }
+                }
+
+                is LoadState.Failed -> {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(32.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(
+                            modifier = Modifier,
+                            text = (uiState.pushSettingLoadState as LoadState.Failed).message
+                                ?.let { textString(it) }
+                                ?: stringResource(LocalizedString.unknownError),
+                        )
+                        Button(
+                            modifier = Modifier.padding(top = 16.dp),
+                            onClick = viewModel::onPushSettingsRetryClick,
+                        ) {
+                            Text(
+                                text = stringResource(LocalizedString.retry),
+                            )
+                        }
+                    }
+                }
+
+                is LoadState.Idle -> {
+                    when (val pushSettingsState = uiState.pushSettingsState) {
+                        is PushAccountSettingState.TurnOff -> {}
+
+                        is PushAccountSettingState.TurnOn -> {
+                            PushSettingsTurnOnContent(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 8.dp),
+                                pushSettings = pushSettingsState.pushSettings,
+                                onCheckedChange = viewModel::onPushSettingsChange,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PushSettingsTurnOnContent(
+    modifier: Modifier = Modifier,
+    pushSettings: PushSettings,
+    onCheckedChange: ((PushSettings) -> PushSettings) -> Unit,
+) {
+    Column(modifier = modifier) {
+        Text(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            text = stringResource(LocalizedString.setting_push_notification_types),
+            style = MaterialTheme.typography.titleSmall,
+        )
+        SwitchableRow(pushSettings.mentionLabelName, pushSettings.mention) { checked ->
+            onCheckedChange { it.copy(mention = checked) }
+        }
+        SwitchableRow(pushSettings.favouriteLabelName, pushSettings.favourite) { checked ->
+            onCheckedChange { it.copy(favourite = checked) }
+        }
+        SwitchableRow(pushSettings.reblogLabelName, pushSettings.reblog) { checked ->
+            onCheckedChange { it.copy(reblog = checked) }
+        }
+        SwitchableRow(pushSettings.followLabelName, pushSettings.follow) { checked ->
+            onCheckedChange { it.copy(follow = checked) }
+        }
+        SwitchableRow(pushSettings.followRequestLabelName, pushSettings.followRequest) { checked ->
+            onCheckedChange { it.copy(followRequest = checked) }
+        }
+        SwitchableRow(pushSettings.pollLabelName, pushSettings.poll) { checked ->
+            onCheckedChange { it.copy(poll = checked) }
+        }
+        SwitchableRow(pushSettings.statusLabelName, pushSettings.status) { checked ->
+            onCheckedChange { it.copy(status = checked) }
+        }
+        if (pushSettings.updateAvailable) {
+            SwitchableRow(pushSettings.updateLabelName, pushSettings.update) { checked ->
+                onCheckedChange { it.copy(update = checked) }
+            }
+        }
+        if (pushSettings.quoteAvailable) {
+            SwitchableRow(pushSettings.quoteLabelName, pushSettings.quote) { checked ->
+                onCheckedChange { it.copy(quote = checked) }
+            }
+        }
+        if (pushSettings.quotedUpdateAvailable) {
+            SwitchableRow(
+                pushSettings.quotedUpdateLabelName,
+                pushSettings.quotedUpdate
+            ) { checked ->
+                onCheckedChange { it.copy(quotedUpdate = checked) }
+            }
+        }
+        if (pushSettings.adminAvailable) {
+            SwitchableRow(pushSettings.adminSignUpLabelName, pushSettings.adminSignUp) { checked ->
+                onCheckedChange { it.copy(adminSignUp = checked) }
+            }
+            SwitchableRow(pushSettings.adminReportLabelName, pushSettings.adminReport) { checked ->
+                onCheckedChange { it.copy(adminReport = checked) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SwitchableRow(
+    title: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, top = 8.dp, end = 8.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            modifier = Modifier
+                .weight(1F)
+                .padding(end = 8.dp),
+            text = title,
+        )
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+        )
+    }
+}

@@ -31,7 +31,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -237,12 +236,12 @@ private fun FeedsDetail(
         val pinBtnColors = if (feeds.pinned) {
             ButtonDefaults.textButtonColors(
                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = Color.White,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
             )
         } else {
             ButtonDefaults.textButtonColors(
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = Color.White,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
             )
         }
         TextButton(

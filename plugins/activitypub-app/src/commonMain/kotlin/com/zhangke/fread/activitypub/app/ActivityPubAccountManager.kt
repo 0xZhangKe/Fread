@@ -80,6 +80,10 @@ class ActivityPubAccountManager(
         return accountRepo.observeAccount(accountUri.toString())
     }
 
+    suspend fun getAccount(accountUri: FormalUri): ActivityPubLoggedAccount? {
+        return accountRepo.queryByUri(accountUri.toString())
+    }
+
     override suspend fun refreshAllAccountInfo(): List<AccountRefreshResult> {
         return accountRepo.queryAll().map { loggedAccount ->
             val locator =

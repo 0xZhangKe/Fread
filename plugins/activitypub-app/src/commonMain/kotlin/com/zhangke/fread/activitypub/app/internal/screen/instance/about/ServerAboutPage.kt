@@ -182,7 +182,6 @@ class ServerAboutTab(
                 text = "${index + 1}.",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black,
             )
 
             Text(

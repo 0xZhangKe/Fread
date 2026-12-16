@@ -29,39 +29,75 @@ data class PushSettings(
     val adminReport: Boolean,
 ) {
 
+    val mentionLabelName: String
+        @Composable get() = stringResource(LocalizedString.notificationsTabMention)
+
+    val favouriteLabelName: String
+        @Composable get() = stringResource(LocalizedString.statusUiLikes)
+
+    val reblogLabelName: String
+        @Composable get() = stringResource(LocalizedString.setting_push_type_reblog)
+
+    val followLabelName: String
+        @Composable get() = stringResource(LocalizedString.setting_push_type_follow)
+
+    val followRequestLabelName: String
+        @Composable get() = stringResource(LocalizedString.setting_push_type_follow_request)
+
+    val pollLabelName: String
+        @Composable get() = stringResource(LocalizedString.setting_push_type_poll)
+
+    val statusLabelName: String
+        @Composable get() = stringResource(LocalizedString.setting_push_type_status)
+
+    val updateLabelName: String
+        @Composable get() = stringResource(LocalizedString.setting_push_policy_update)
+
+    val quoteLabelName: String
+        @Composable get() = stringResource(LocalizedString.setting_push_policy_quote)
+
+    val quotedUpdateLabelName: String
+        @Composable get() = stringResource(LocalizedString.setting_push_policy_quoted_update)
+
+    val adminSignUpLabelName: String
+        @Composable get() = stringResource(LocalizedString.setting_push_policy_admin_sign_up)
+
+    val adminReportLabelName: String
+        @Composable get() = stringResource(LocalizedString.setting_push_policy_admin_report)
+
     @Composable
     fun enabledTypesName(): List<String> {
         val names = mutableListOf<String>()
-        if (mention) names.add(stringResource(LocalizedString.notificationsTabMention))
-        if (favourite) names.add(stringResource(LocalizedString.statusUiLikes))
-        if (reblog) names.add(stringResource(LocalizedString.setting_push_type_reblog))
-        if (follow) names.add(stringResource(LocalizedString.setting_push_type_follow))
-        if (followRequest) names.add(stringResource(LocalizedString.setting_push_type_follow_request))
-        if (poll) names.add(stringResource(LocalizedString.setting_push_type_poll))
-        if (status) names.add(stringResource(LocalizedString.setting_push_type_status))
-        if (updateAvailable && update) names.add(stringResource(LocalizedString.setting_push_policy_update))
-        if (quoteAvailable && quote) names.add(stringResource(LocalizedString.setting_push_policy_quote))
-        if (quotedUpdateAvailable && quotedUpdate) names.add(stringResource(LocalizedString.setting_push_policy_quoted_update))
-        if (adminAvailable && adminSignUp) names.add(stringResource(LocalizedString.setting_push_policy_admin_sign_up))
-        if (adminAvailable && adminReport) names.add(stringResource(LocalizedString.setting_push_policy_admin_report))
+        if (mention) names.add(mentionLabelName)
+        if (favourite) names.add(favouriteLabelName)
+        if (reblog) names.add(reblogLabelName)
+        if (follow) names.add(followLabelName)
+        if (followRequest) names.add(followRequestLabelName)
+        if (poll) names.add(pollLabelName)
+        if (status) names.add(statusLabelName)
+        if (updateAvailable && update) names.add(updateLabelName)
+        if (quoteAvailable && quote) names.add(quoteLabelName)
+        if (quotedUpdateAvailable && quotedUpdate) names.add(quotedUpdateLabelName)
+        if (adminAvailable && adminSignUp) names.add(adminSignUpLabelName)
+        if (adminAvailable && adminReport) names.add(adminReportLabelName)
         return names
     }
 
     @Composable
     fun disabledTypesName(): List<String> {
         val names = mutableListOf<String>()
-        if (!mention) names.add(stringResource(LocalizedString.notificationsTabMention))
-        if (!favourite) names.add(stringResource(LocalizedString.statusUiLikes))
-        if (!reblog) names.add(stringResource(LocalizedString.setting_push_type_reblog))
-        if (!follow) names.add(stringResource(LocalizedString.setting_push_type_follow))
-        if (!followRequest) names.add(stringResource(LocalizedString.setting_push_type_follow_request))
-        if (!poll) names.add(stringResource(LocalizedString.setting_push_type_poll))
-        if (!status) names.add(stringResource(LocalizedString.setting_push_type_status))
-        if (updateAvailable && !update) names.add(stringResource(LocalizedString.setting_push_policy_update))
-        if (quoteAvailable && !quote) names.add(stringResource(LocalizedString.setting_push_policy_quote))
-        if (quotedUpdateAvailable && !quotedUpdate) names.add(stringResource(LocalizedString.setting_push_policy_quoted_update))
-        if (adminAvailable && !adminSignUp) names.add(stringResource(LocalizedString.setting_push_policy_admin_sign_up))
-        if (adminAvailable && !adminReport) names.add(stringResource(LocalizedString.setting_push_policy_admin_report))
+        if (!mention) names.add(mentionLabelName)
+        if (!favourite) names.add(favouriteLabelName)
+        if (!reblog) names.add(reblogLabelName)
+        if (!follow) names.add(followLabelName)
+        if (!followRequest) names.add(followRequestLabelName)
+        if (!poll) names.add(pollLabelName)
+        if (!status) names.add(statusLabelName)
+        if (updateAvailable && !update) names.add(updateLabelName)
+        if (quoteAvailable && !quote) names.add(quoteLabelName)
+        if (quotedUpdateAvailable && !quotedUpdate) names.add(quotedUpdateLabelName)
+        if (adminAvailable && !adminSignUp) names.add(adminSignUpLabelName)
+        if (adminAvailable && !adminReport) names.add(adminReportLabelName)
         return names
     }
 
@@ -81,6 +117,13 @@ data class PushSettings(
                 None -> stringResource(LocalizedString.setting_push_policy_none)
             }
         }
+
+        companion object {
+
+            fun fromApiName(name: String): Policy {
+                return entries.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: All
+            }
+        }
     }
 
     companion object {
@@ -88,7 +131,7 @@ data class PushSettings(
         fun build(
             account: ActivityPubLoggedAccount,
             instance: ActivityPubInstanceEntity,
-            subscription: WebPushSubscriptionEntity,
+            subscription: WebPushSubscriptionEntity?,
         ): PushSettings {
             val version = Regex("""^[vV]?(\d+)\.(\d+)""").find(instance.version.trim())?.groupValues
             val major = version?.get(1)?.toIntOrNull() ?: 0
@@ -101,30 +144,28 @@ data class PushSettings(
             val manageUsers = 1uL shl 10
             val adminPermissions = administrator or manageReports or manageUsers
 
-            val alerts = subscription.alerts
-            val policy = Policy.entries.firstOrNull {
-                it.name.equals(subscription.policy, ignoreCase = true)
-            } ?: Policy.All
+            val alerts = subscription?.alerts
+            val policy = subscription?.policy?.let { Policy.fromApiName(it) } ?: Policy.All
 
             return PushSettings(
-                mention = alerts.mention,
-                favourite = alerts.favourite,
-                reblog = alerts.reblog,
-                follow = alerts.follow,
-                followRequest = alerts.followRequest,
-                poll = alerts.poll,
-                status = alerts.status,
+                mention = alerts?.mention ?: true,
+                favourite = alerts?.favourite ?: true,
+                reblog = alerts?.reblog ?: true,
+                follow = alerts?.follow ?: true,
+                followRequest = alerts?.followRequest ?: true,
+                poll = alerts?.poll ?: true,
+                status = alerts?.status ?: true,
                 updateAvailable = major >= 4,
-                update = alerts.update,
+                update = alerts?.update ?: true,
                 policyAvailable = major >= 4 || (major == 3 && minor >= 4),
                 policy = policy,
                 quoteAvailable = supportsQuotes,
-                quote = alerts.quote,
+                quote = alerts?.quote ?: true,
                 quotedUpdateAvailable = supportsQuotes,
-                quotedUpdate = alerts.quotedUpdate,
+                quotedUpdate = alerts?.quotedUpdate ?: true,
                 adminAvailable = major >= 4 && (permissions and adminPermissions) != 0uL,
-                adminSignUp = alerts.adminSignUp,
-                adminReport = alerts.adminReport,
+                adminSignUp = alerts?.adminSignUp ?: true,
+                adminReport = alerts?.adminReport ?: true,
             )
         }
     }

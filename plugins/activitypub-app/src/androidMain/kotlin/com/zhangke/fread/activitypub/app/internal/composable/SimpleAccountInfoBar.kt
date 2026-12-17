@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,7 +27,7 @@ fun SimpleAccountInfoBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         BlogAuthorAvatar(
-            modifier = Modifier.size(32.dp),
+            modifier = Modifier.size(36.dp),
             imageUrl = account.avatar,
         )
         Column(
@@ -37,15 +38,16 @@ fun SimpleAccountInfoBar(
             FreadRichText(
                 modifier = Modifier,
                 richText = account.humanizedName,
-                fontSize = 14.sp,
+                fontSize = 16.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 modifier = Modifier.padding(top = 4.dp),
                 text = account.prettyHandle,
-                fontSize = 12.sp,
-                lineHeight = 12.sp,
+                fontSize = 14.sp,
+                lineHeight = 14.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         action?.invoke()

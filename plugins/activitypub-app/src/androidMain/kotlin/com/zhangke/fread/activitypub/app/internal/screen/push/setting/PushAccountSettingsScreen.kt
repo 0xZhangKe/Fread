@@ -72,48 +72,47 @@ fun PushAccountSettingsScreen(navKey: PushAccountSettingsScreenKey) {
                 .padding(innerPaddings),
         ) {
             val account = uiState.account ?: return@Column
-            SimpleAccountInfoBar(
-                modifier = Modifier.padding(
-                    start = 16.dp,
-                    top = 8.dp,
-                    end = 8.dp,
-                    bottom = 8.dp,
-                ),
-                account = account,
-            )
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                    .padding(horizontal = 16.dp, vertical = 16.dp),
             ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 16.dp, top = 16.dp, end = 8.dp, bottom = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Column(
+                    SimpleAccountInfoBar(
+                        modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp),
+                        account = account,
+                    )
+                    Row(
                         modifier = Modifier
-                            .weight(1F)
-                            .padding(end = 8.dp)
+                            .fillMaxWidth()
+                            .padding(start = 16.dp, top = 16.dp, end = 8.dp, bottom = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(
-                            text = stringResource(LocalizedString.setting_push_account_enable),
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        Text(
-                            modifier = Modifier.padding(top = 2.dp),
-                            text = stringResource(LocalizedString.setting_push_account_enable_subtitle),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        Column(
+                            modifier = Modifier
+                                .weight(1F)
+                                .padding(end = 8.dp),
+                        ) {
+                            Text(
+                                text = stringResource(LocalizedString.setting_push_account_enable),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                            Text(
+                                modifier = Modifier.padding(top = 2.dp),
+                                text = stringResource(LocalizedString.setting_push_account_enable_subtitle),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Switch(
+                            checked = uiState.pushSettingsState is PushAccountSettingState.TurnOn,
+                            onCheckedChange = { isChecked ->
+                                viewModel.onPushToggle(isChecked)
+                            },
                         )
                     }
-                    Switch(
-                        checked = uiState.pushSettingsState is PushAccountSettingState.TurnOn,
-                        onCheckedChange = { isChecked ->
-                            viewModel.onPushToggle(isChecked)
-                        },
-                    )
                 }
             }
             when (uiState.pushSettingLoadState) {
@@ -157,9 +156,7 @@ fun PushAccountSettingsScreen(navKey: PushAccountSettingsScreenKey) {
 
                         is PushAccountSettingState.TurnOn -> {
                             PushSettingsTurnOnContent(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(top = 8.dp),
+                                modifier = Modifier.fillMaxWidth(),
                                 pushSettings = pushSettingsState.pushSettings,
                                 onCheckedChange = viewModel::onPushSettingsChange,
                             )
@@ -181,7 +178,7 @@ private fun PushSettingsTurnOnContent(
         Text(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             text = stringResource(LocalizedString.setting_push_notification_types),
-            style = MaterialTheme.typography.titleSmall,
+            style = MaterialTheme.typography.titleMedium,
         )
         SwitchableRow(pushSettings.mentionLabelName, pushSettings.mention) { checked ->
             onCheckedChange { it.copy(mention = checked) }
@@ -242,7 +239,7 @@ private fun SwitchableRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, top = 8.dp, end = 8.dp, bottom = 8.dp),
+            .padding(start = 16.dp, top = 8.dp, end = 24.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

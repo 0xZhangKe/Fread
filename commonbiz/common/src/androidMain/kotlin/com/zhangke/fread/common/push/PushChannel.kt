@@ -8,7 +8,11 @@ interface PushChannel {
 
     fun isAvailable(context: Context): Boolean
 
-    fun requestEndpoint(instance: String): Result<Unit>
+    fun requestEndpoint(
+        instance: String,
+        encodedAccountId: String,
+        deviceId: String,
+    ): Result<Unit>
 
     suspend fun unregister(instance: String): Result<Unit>
 }

@@ -164,6 +164,7 @@ val activityPubModule = module {
     factoryOf(::VotePollUseCase)
     factoryOf(::GenerateInitPostStatusUiStateUseCase)
     factoryOf(::PublishPostUseCase)
+
     viewModelOf(::EditAccountInfoViewModel)
     viewModelOf(::AddActivityPubContentViewModel)
     viewModelOf(::SelectPlatformViewModel)

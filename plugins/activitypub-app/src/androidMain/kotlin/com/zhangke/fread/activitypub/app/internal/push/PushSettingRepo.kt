@@ -15,9 +15,7 @@ class PushSettingRepo(
 ) {
 
     companion object {
-
         private const val KEY_SELECTED_PUSH_CHANNEL = "selected_push_channel"
-
     }
 
     private val settingDao: PushSettingDao = pushSettingDatabases.getSettingDao()
@@ -29,20 +27,28 @@ class PushSettingRepo(
         return PushChannelType.entries.find { it.name == selectedChannel }
     }
 
-    suspend fun getPushSetting(accountId: String): PushSettings? {
-        return settingDao.queryPushConfigById(accountId)?.pushSettings
-    }
-
-    suspend fun updatePushSetting(accountId: String, pushSettings: PushSettings) {
-        settingDao.insert(PushSettingEntity(userId = accountId, pushSettings = pushSettings))
-    }
-
-    suspend fun deletePushSetting(accountId: String) {
-        settingDao.deleteByUserId(accountId)
-    }
-
-    suspend fun updateChannelType(selectedChannel: PushChannelType) {
+    suspend fun updateChannelType(selectedChannel: PushChannelType?) {
+        if (selectedChannel == null) {
+            configManager.removeKey(KEY_SELECTED_PUSH_CHANNEL)
+            return
+        }
         configManager.putString(KEY_SELECTED_PUSH_CHANNEL, selectedChannel.name)
+    }
+
+    suspend fun getPushSetting(accountUri: String): PushSettings? {
+        return settingDao.queryPushConfigByUri(accountUri)?.pushSettings
+    }
+
+    suspend fun updatePushSetting(accountUri: String, pushSettings: PushSettings?) {
+        if (pushSettings == null) {
+            settingDao.deleteByUserUri(accountUri)
+            return
+        }
+        settingDao.insert(PushSettingEntity(userUri = accountUri, pushSettings = pushSettings))
+    }
+
+    suspend fun deletePushSetting(accountUri: String) {
+        settingDao.deleteByUserUri(accountUri)
     }
 
     suspend fun getEndpoint(accountId: String): String? {

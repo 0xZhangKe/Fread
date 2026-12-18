@@ -17,7 +17,7 @@ private const val TABLE_NAME = "push_settings"
  */
 @Entity(tableName = TABLE_NAME)
 data class PushSettingEntity(
-    @PrimaryKey val userId: String,
+    @PrimaryKey val userUri: String,
     val pushSettings: PushSettings,
 )
 
@@ -27,12 +27,12 @@ interface PushSettingDao {
     @Query("SELECT * FROM $TABLE_NAME")
     suspend fun queryAllConfigs(): List<PushSettingEntity>
 
-    @Query("SELECT * FROM $TABLE_NAME WHERE userId = :userId")
-    suspend fun queryPushConfigById(userId: String): PushSettingEntity?
+    @Query("SELECT * FROM $TABLE_NAME WHERE userUri = :userUri")
+    suspend fun queryPushConfigByUri(userUri: String): PushSettingEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(entity: PushSettingEntity)
 
-    @Query("DELETE FROM $TABLE_NAME WHERE userId = :userId")
-    suspend fun deleteByUserId(userId: String)
+    @Query("DELETE FROM $TABLE_NAME WHERE userUri = :userUri")
+    suspend fun deleteByUserUri(userUri: String)
 }

@@ -6,11 +6,12 @@ import com.zhangke.activitypub.entities.ActivityPubTokenEntity
 import com.zhangke.framework.network.FormalBaseUrl
 import com.zhangke.framework.utils.WebFinger
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
+import com.zhangke.fread.activitypub.app.internal.model.ActivityPubRole
 import com.zhangke.fread.activitypub.app.internal.uri.UserUriTransformer
 import com.zhangke.fread.analytics.reportToLogger
 import com.zhangke.fread.status.platform.BlogPlatform
 
-class ActivityPubLoggedAccountAdapter (
+class ActivityPubLoggedAccountAdapter(
     private val instanceAdapter: ActivityPubInstanceAdapter,
     private val userUriTransformer: UserUriTransformer,
     private val emojiEntityAdapter: ActivityPubCustomEmojiEntityAdapter,
@@ -49,6 +50,7 @@ class ActivityPubLoggedAccountAdapter (
             banner = account.header,
             note = account.note,
             bot = account.bot,
+            role = account.role?.let(ActivityPubRole::fromRole),
             followersCount = account.followersCount.toLong(),
             followingCount = account.followingCount.toLong(),
             statusesCount = account.statusesCount.toLong(),

@@ -8,7 +8,7 @@ import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubOAuthor
 import com.zhangke.fread.activitypub.app.internal.auth.LoggedAccountProvider
 import com.zhangke.fread.activitypub.app.internal.content.ActivityPubContent
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
-import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushManager
+import com.zhangke.fread.activitypub.app.internal.push.OldVersionActivityPubPushManager
 import com.zhangke.fread.activitypub.app.internal.repo.account.ActivityPubLoggedAccountRepo
 import com.zhangke.fread.activitypub.app.internal.uri.UserUriTransformer
 import com.zhangke.fread.activitypub.app.internal.usecase.ActivityPubAccountLogoutUseCase
@@ -42,7 +42,7 @@ class ActivityPubAccountManager(
     private val accountRepo: ActivityPubLoggedAccountRepo,
     private val userUriTransformer: UserUriTransformer,
     private val accountAdapter: ActivityPubLoggedAccountAdapter,
-    private val activityPubPushManager: ActivityPubPushManager,
+    private val activityPubPushManager: OldVersionActivityPubPushManager,
     private val applicationCoroutineScope: ApplicationCoroutineScope,
     private val accountEntityAdapter: ActivityPubAccountEntityAdapter,
     private val accountLogout: ActivityPubAccountLogoutUseCase,
@@ -80,13 +80,17 @@ class ActivityPubAccountManager(
         return accountRepo.observeAccount(accountUri.toString())
     }
 
+    suspend fun getAccount(accountUri: FormalUri): ActivityPubLoggedAccount? {
+        return accountRepo.queryByUri(accountUri.toString())
+    }
+
     override suspend fun refreshAllAccountInfo(): List<AccountRefreshResult> {
         return accountRepo.queryAll().map { loggedAccount ->
             val locator =
                 PlatformLocator(accountUri = loggedAccount.uri, baseUrl = loggedAccount.baseUrl)
             val client = clientManager.getClient(locator)
             val result = client.accountRepo
-                .getAccount(loggedAccount.userId)
+                .getCredentialAccount()
                 .mapCatching {
                     val newAccount = accountAdapter.createFromAccount(
                         platform = loggedAccount.platform,

@@ -204,7 +204,7 @@ private fun InstanceModLine(
                         .padding(horizontal = 6.dp),
                     text = "MOD",
                     fontSize = 10.sp,
-                    color = MaterialTheme.colorScheme.onPrimary,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
 
                 AutoSizeImage(

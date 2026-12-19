@@ -9,6 +9,7 @@ kotlinx-datetime = "0.8.0"
 arrow = "2.1.2"
 
 compose-multiplatform = "1.13.0"
+material3 = "1.13.0-beta01"
 
 androidxCore = "1.19.1"
 androidxFragment = "1.8.9"
@@ -66,7 +67,7 @@ goolgePlayReview = "2.0.2"
 goolgePlayReviewKtx = "2.0.1"
 
 bluesky = "0.3.4"
-activity-pub-client = "1.0.0"
+activity-pub-client = "1.1.2"
 opennlp = "2.1.0"
 opennlp-models = "1.3.0"
 
@@ -74,6 +75,8 @@ haze = "1.7.2"
 compose-media-player = "0.11.4"
 
 koogVersion = "1.2.0"
+
+unifiedPush = "3.3.6"
 
 [bundles]
 androidx-fragment = ["androidx.fragment", "androidx.fragment.ktx"]
@@ -126,6 +129,8 @@ androidx-media3-decoder = { group = "androidx.media3", name = "media3-decoder", 
 androidx-media3-datasource = { group = "androidx.media3", name = "media3-datasource", version.ref = "androidx.media3" }
 androidx-media3-common = { group = "androidx.media3", name = "media3-common", version.ref = "androidx.media3" }
 androidx-media3-hls = { group = "androidx.media3", name = "media3-exoplayer-hls", version.ref = "androidx.media3" }
+
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "material3" }
 
 lifecycle-viewmodel-nav3 = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "lifecycleViewmodelNav3" }
 androidx-nav3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "nav3Core" }
@@ -229,6 +234,8 @@ koog-client-anthropic = { group = "ai.koog", name = "prompt-executor-anthropic-c
 koog-client-http-ktor = { group = "ai.koog", name = "http-client-ktor", version.ref = "koogVersion" }
 koog-client-ollama = { group = "ai.koog", name = "prompt-executor-ollama-client", version.ref = "koogVersion" }
 koog-client-openai = { group = "ai.koog", name = "prompt-executor-openai-client", version.ref = "koogVersion" }
+
+unified-push = { group="org.unifiedpush.android", name="connector", version.ref = "unifiedPush" }
 
 [plugins]
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

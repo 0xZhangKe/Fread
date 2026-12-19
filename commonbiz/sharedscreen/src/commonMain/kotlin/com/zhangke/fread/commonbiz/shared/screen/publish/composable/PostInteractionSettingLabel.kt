@@ -219,7 +219,7 @@ fun InteractionOption(
     selected: Boolean,
 ) {
     val backgroundColor = if (selected) {
-        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3F)
+        MaterialTheme.colorScheme.primary.copy(alpha = 0.1F)
     } else {
         MaterialTheme.colorScheme.surfaceContainer
     }

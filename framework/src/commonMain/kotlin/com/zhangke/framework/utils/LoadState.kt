@@ -12,4 +12,13 @@ sealed interface LoadState {
     data object Loading : LoadState
 
     data class Failed(val message: TextString?) : LoadState
+
+    companion object {
+
+        fun idle() = Idle
+
+        fun loading() = Loading
+
+        fun failed(message: TextString?) = Failed(message)
+    }
 }

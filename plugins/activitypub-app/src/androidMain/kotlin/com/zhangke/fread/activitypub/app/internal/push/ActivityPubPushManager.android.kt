@@ -11,7 +11,7 @@ import com.zhangke.krouter.KRouter
 import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
 
-actual class ActivityPubPushManager (
+actual class OldVersionActivityPubPushManager(
     private val freadConfigManager: FreadConfigManager,
     private val clientManager: ActivityPubClientManager,
     private val pushInfoRepo: PushInfoRepo,
@@ -21,7 +21,6 @@ actual class ActivityPubPushManager (
         KRouter.getServices<IPushManager>().firstOrNull()
     }
 
-    @OptIn(ExperimentalEncodingApi::class)
     actual suspend fun subscribe(locator: PlatformLocator, accountId: String) {
         Log.d("PushManager", "subscribe for ${locator.accountUri}, $accountId")
         val pushManager = pushManager ?: return

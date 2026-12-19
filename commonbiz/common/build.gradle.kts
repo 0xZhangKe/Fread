@@ -28,6 +28,7 @@ kotlin {
                 implementation(project(path = ":bizframework:status-provider"))
 
                 implementation(compose.components.resources)
+                implementation(libs.compose.material3)
 
                 implementation(libs.arrow.core)
 
@@ -84,6 +85,8 @@ kotlin {
                 implementation(libs.androidx.browser)
 
                 implementation(libs.multiplatformsettings.datastore)
+
+                implementation(libs.unified.push)
             }
         }
         iosMain {

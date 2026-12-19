@@ -51,7 +51,12 @@ import org.koin.core.parameter.parametersOf
 
 class ActivityPubNavEntryProvider : NavEntryProvider {
 
+    private val platformProfileNavEntryProvider = PlatformProfileNavEntryProvider()
+
     override fun EntryProviderScope<NavKey>.build() {
+        with(platformProfileNavEntryProvider) {
+            build()
+        }
         entry<SelectPlatformScreenKey> {
             SelectPlatformScreen(koinViewModel())
         }
@@ -178,6 +183,9 @@ class ActivityPubNavEntryProvider : NavEntryProvider {
     }
 
     override fun PolymorphicModuleBuilder<NavKey>.polymorph() {
+        with(platformProfileNavEntryProvider) {
+            polymorph()
+        }
         subclass(SelectPlatformScreenKey::class)
         subclass(AddActivityPubContentScreenKey::class)
         subclass(PostStatusScreenKey::class)
@@ -198,4 +206,10 @@ class ActivityPubNavEntryProvider : NavEntryProvider {
         subclass(SearchStatusScreenNavKey::class)
         subclass(HiddenKeywordScreenNavKey::class)
     }
+}
+
+expect class PlatformProfileNavEntryProvider() : NavEntryProvider {
+
+    override fun EntryProviderScope<NavKey>.build()
+    override fun PolymorphicModuleBuilder<NavKey>.polymorph()
 }

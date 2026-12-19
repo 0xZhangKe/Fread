@@ -3,11 +3,9 @@ package com.zhangke.framework.composable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.Card
 import androidx.compose.material3.LocalContentColor
@@ -21,9 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.zhangke.framework.ext.ifNullOrEmpty
@@ -103,7 +99,7 @@ fun FreadDialog(
     header: (@Composable () -> Unit)? = null,
     content: (@Composable () -> Unit)? = null,
     titleContentColor: Color = MaterialTheme.colorScheme.onSurface,
-    textContentColor: Color = MaterialTheme.colorScheme.onSurface,
+    textContentColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     negativeButton: (@Composable () -> Unit)? = null,
     positiveButton: (@Composable () -> Unit)? = null,
 ) {
@@ -121,21 +117,16 @@ fun FreadDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .wrapContentHeight()
-                    .padding(start = 24.dp, top = 16.dp, end = 20.dp, bottom = 8.dp)
+                    .padding(start = 24.dp, top = 24.dp, end = 24.dp, bottom = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 if (header != null) {
                     ProvideContentColorTextStyle(
                         contentColor = titleContentColor,
-                        textStyle = MaterialTheme.typography.titleMedium
-                            .copy(
-                                fontSize = 18.sp,
-                                fontWeight = FontWeight.SemiBold,
-                            ),
+                        textStyle = MaterialTheme.typography.titleLarge,
                     ) {
                         Box(
-                            Modifier
-                                .align(Alignment.CenterHorizontally)
-                                .fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth(),
                             contentAlignment = Alignment.CenterStart,
                         ) {
                             header()
@@ -143,32 +134,26 @@ fun FreadDialog(
                     }
                 }
                 if (content != null) {
-                    val textStyle = MaterialTheme.typography.bodyMedium
                     ProvideContentColorTextStyle(
                         contentColor = textContentColor,
-                        textStyle = textStyle
+                        textStyle = MaterialTheme.typography.bodyMedium,
                     ) {
                         Box(
-                            Modifier
-                                .fillMaxWidth()
-                                .padding(top = 12.dp)
-                                .align(Alignment.Start),
+                            modifier = Modifier.fillMaxWidth(),
                             contentAlignment = Alignment.CenterStart,
                         ) {
                             content()
                         }
                     }
                 }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    negativeButton?.invoke()
-                    if (positiveButton != null) {
-                        Spacer(modifier = Modifier.size(width = 8.dp, height = 1.dp))
-                        positiveButton()
+                if (negativeButton != null || positiveButton != null) {
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                        itemVerticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        negativeButton?.invoke()
+                        positiveButton?.invoke()
                     }
                 }
             }

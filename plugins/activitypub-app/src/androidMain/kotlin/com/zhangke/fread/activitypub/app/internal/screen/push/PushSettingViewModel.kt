@@ -1,0 +1,109 @@
+package com.zhangke.fread.activitypub.app.internal.screen.push
+
+import androidx.lifecycle.ViewModel
+import com.zhangke.framework.composable.TextString
+import com.zhangke.framework.composable.textOf
+import com.zhangke.framework.ext.launchInViewModel
+import com.zhangke.framework.utils.LoadState
+import com.zhangke.framework.utils.appContext
+import com.zhangke.framework.utils.exceptionOrThrow
+import com.zhangke.fread.activitypub.app.ActivityPubAccountManager
+import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
+import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushManager
+import com.zhangke.fread.common.push.PushChannelType
+import com.zhangke.fread.localization.LocalizedString
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+
+class PushSettingViewModel(
+    private val accountManager: ActivityPubAccountManager,
+    private val pushManager: ActivityPubPushManager,
+) : ViewModel() {
+
+    val uiState: StateFlow<PushSettingUiState>
+        field = MutableStateFlow(PushSettingUiState())
+
+    val snackbarMessage: SharedFlow<TextString>
+        field = MutableSharedFlow<TextString>()
+
+    init {
+        loadAccountPushSettings()
+        launchInViewModel {
+            val channel = pushManager.getCurrentChannel()
+            val fcmAvailable = pushManager.isFcmAvailable(appContext)
+            uiState.update {
+                it.copy(
+                    selectChannelType = channel,
+                    fcmAvailable = fcmAvailable,
+                )
+            }
+        }
+    }
+
+    fun onRefresh() {
+        if (uiState.value.pageLoadingState is LoadState.Loading) return
+        loadAccountPushSettings()
+    }
+
+    private fun loadAccountPushSettings() {
+        uiState.update { it.copy(pageLoadingState = LoadState.loading()) }
+        launchInViewModel {
+            val allAccounts = accountManager.getAllLoggedAccount()
+            val allResults = allAccounts.map {
+                async { getAccountPushSettings(it) }
+            }.awaitAll()
+            if (allResults.any { it.isFailure }) {
+                if (allResults.none { it.isSuccess }) {
+                    val message = allResults.first { it.isFailure }.exceptionOrThrow()
+                        .message?.let(::textOf)
+                    uiState.update { it.copy(pageLoadingState = LoadState.failed(message)) }
+                    return@launchInViewModel
+                }
+                snackbarMessage.emit(textOf(LocalizedString.accountInfoPartialLoadFailed))
+            }
+            val allSettings = allResults.mapNotNull { it.getOrNull() }
+            uiState.update {
+                it.copy(accountList = allSettings, pageLoadingState = LoadState.idle())
+            }
+        }
+    }
+
+    fun onPushChannelSelect(channel: PushChannelType?) {
+        launchInViewModel {
+            uiState.update { it.copy(pageLoadingDialogVisible = true) }
+            pushManager.updatePushChannel(channel)
+                .onSuccess {
+                    uiState.update {
+                        it.copy(
+                            selectChannelType = channel,
+                            pageLoadingDialogVisible = false,
+                        )
+                    }
+                }.onFailure { t ->
+                    t.message?.let {
+                        snackbarMessage.emit(textOf(it))
+                    }
+                    uiState.update { it.copy(pageLoadingDialogVisible = false) }
+                }
+        }
+    }
+
+    private suspend fun getAccountPushSettings(account: ActivityPubLoggedAccount): Result<PushAccountSettingUiState> {
+        return pushManager.getPushSettings(account)
+            .map { pushSettings ->
+                PushAccountSettingUiState(
+                    account = account,
+                    pushSettingsState = if (pushSettings == null) {
+                        PushAccountSettingState.TurnOff
+                    } else {
+                        PushAccountSettingState.TurnOn(pushSettings)
+                    },
+                )
+            }
+    }
+}

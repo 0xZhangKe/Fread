@@ -25,6 +25,7 @@ import com.zhangke.fread.common.mixed.MixedStatusRepo
 import com.zhangke.fread.common.notification.NotificationUnreadCounter
 import com.zhangke.fread.common.onboarding.OnboardingComponent
 import com.zhangke.fread.common.publish.PublishPostManager
+import com.zhangke.fread.common.repo.FreadPushRepo
 import com.zhangke.fread.common.repo.LinkPreviewCardRepo
 import com.zhangke.fread.common.review.FreadReviewManager
 import com.zhangke.fread.common.startup.FeedsRepoModuleStartup
@@ -64,6 +65,7 @@ val commonModule = module {
     singleOf(::LanguageDetector).onClose { it?.close() }
     singleOf(::PostTranslator)
 
+    factoryOf(::FreadPushRepo)
     factoryOf(::LinkPreviewCardRepo)
     singleOf(::LLMClient)
     factoryOf(::LLMModelConfigsRepo)

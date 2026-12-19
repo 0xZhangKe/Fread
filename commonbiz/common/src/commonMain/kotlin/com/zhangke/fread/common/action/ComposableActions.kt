@@ -8,14 +8,14 @@ val LocalComposableActions = staticCompositionLocalOf { ComposableActions }
 
 object ComposableActions {
 
-    private val _actionFlow = MutableSharedFlow<String>(replay = 1)
-    val actionFlow: SharedFlow<String> get() = _actionFlow
+    val actionFlow: SharedFlow<String>
+        field = MutableSharedFlow<String>(replay = 1)
 
     suspend fun post(uri: String) {
-        _actionFlow.emit(uri)
+        actionFlow.emit(uri)
     }
 
     fun resetReplayCache() {
-        _actionFlow.resetReplayCache()
+        actionFlow.resetReplayCache()
     }
 }

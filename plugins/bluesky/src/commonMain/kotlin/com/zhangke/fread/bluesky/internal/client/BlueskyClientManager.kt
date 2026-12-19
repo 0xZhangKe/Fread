@@ -10,6 +10,7 @@ import com.zhangke.fread.bluesky.internal.account.BlueskyLoggedAccount
 import com.zhangke.fread.bluesky.internal.adapter.BlueskyAccountAdapter
 import com.zhangke.fread.bluesky.internal.repo.BlueskyLoggedAccountRepo
 import com.zhangke.fread.status.model.PlatformLocator
+import com.zhangke.fread.status.uri.FormalUri
 import kotlinx.coroutines.launch
 
 class BlueskyClientManager(
@@ -78,6 +79,11 @@ class BlueskyClientManager(
         val account = getLoggedAccount(locator) ?: return
         val newAccount = accountAdapter.updateNewSession(account, session)
         loggedAccountRepo.updateAccount(account, newAccount)
+    }
+
+    fun clearCacheByAccount(uri: FormalUri) {
+        cachedAccount.entries.removeAll { it.value.uri == uri }
+        cachedClient.entries.removeAll { it.key.accountUri == uri }
     }
 
     private suspend fun getLoggedAccount(locator: PlatformLocator): BlueskyLoggedAccount? {

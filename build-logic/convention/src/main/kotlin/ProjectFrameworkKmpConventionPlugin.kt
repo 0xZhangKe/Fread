@@ -23,7 +23,7 @@ class ProjectFrameworkKmpConventionPlugin : Plugin<Project> {
                             implementation(compose.foundation)
                             implementation(compose.material)
                             implementation(compose.materialIconsExtended)
-                            implementation(compose.material3)
+                            implementation(libs.findLibrary("compose-material3").get())
 
                             implementation(libs.findLibrary("koin-core").get())
                             implementation(libs.findLibrary("koin-compose").get())

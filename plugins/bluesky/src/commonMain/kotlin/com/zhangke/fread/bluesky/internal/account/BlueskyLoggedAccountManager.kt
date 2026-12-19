@@ -4,6 +4,7 @@ import app.bsky.actor.GetProfileQueryParams
 import app.bsky.actor.ProfileViewDetailed
 import com.atproto.server.CreateSessionRequest
 import com.atproto.server.CreateSessionResponse
+import com.zhangke.framework.architect.coroutines.ApplicationScope
 import com.zhangke.framework.network.FormalBaseUrl
 import com.zhangke.framework.utils.exceptionOrThrow
 import com.zhangke.fread.bluesky.internal.adapter.BlueskyAccountAdapter
@@ -17,6 +18,7 @@ import com.zhangke.fread.status.platform.BlogPlatform
 import com.zhangke.fread.status.uri.FormalUri
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.launch
 import sh.christian.ozone.api.Did
 
 class BlueskyLoggedAccountManager(
@@ -70,7 +72,15 @@ class BlueskyLoggedAccountManager(
     }
 
     suspend fun logout(uri: FormalUri) {
+        val account = accountRepo.queryByUri(uri.toString())
+        val client = account?.let { clientManager.getClient(it.locator).copyForLogout(it) }
         accountRepo.deleteByUri(uri.toString())
+        clientManager.clearCacheByAccount(uri)
+        client?.let {
+            ApplicationScope.launch {
+                it.deleteSessionCatching()
+            }
+        }
     }
 
     suspend fun getAllAccount(): List<BlueskyLoggedAccount> {

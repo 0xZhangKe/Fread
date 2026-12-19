@@ -270,6 +270,10 @@
     <string name="setting_push_account_enable_subtitle">このアカウントのすべての通知を一括でオン・オフします</string>
     <string name="setting_push_account_disabled_title">プッシュ通知はオフです</string>
     <string name="setting_push_account_disabled_message">このアカウントのプッシュ通知は一切届きません。</string>
+    <string name="setting_push_discard_title">未保存の変更を破棄しますか？</string>
+    <string name="setting_push_discard_message">このページを離れると、プッシュ通知設定の変更が失われます。</string>
+    <string name="setting_push_keep_editing_button">編集を続ける</string>
+    <string name="setting_push_discard_button">変更を破棄</string>
     <string name="setting_push_policy_title">通知を受け取る相手</string>
     <string name="setting_push_policy_all">すべてのユーザー</string>
     <string name="setting_push_policy_none">誰からも受け取らない</string>

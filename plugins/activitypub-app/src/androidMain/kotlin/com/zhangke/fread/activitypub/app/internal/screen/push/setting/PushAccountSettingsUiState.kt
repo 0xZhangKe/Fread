@@ -8,4 +8,5 @@ data class PushAccountSettingsUiState(
     val account: ActivityPubLoggedAccount? = null,
     val pushSettingsState: PushAccountSettingState,
     val pushSettingLoadState: LoadState = LoadState.Idle,
+    val pageLoadingDialogVisible: Boolean = false,
 )

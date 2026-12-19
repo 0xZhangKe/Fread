@@ -103,6 +103,7 @@ val activityPubModule = module {
     singleOf(::LoggedAccountProvider)
     singleOf(::ActivityPubLoggedAccountRepo)
     singleOf(::MastodonHelper)
+    singleOf(::ActivityPubPlatformRepo)
 
     factoryOf(::ActivityPubContentManager)
     factoryOf(::ActivityPubScreenProvider)
@@ -133,7 +134,6 @@ val activityPubModule = module {
     factoryOf(::CustomEmojiAdapter)
 
     factoryOf(::ActivityPubApplicationRepo)
-    factoryOf(::ActivityPubPlatformRepo)
     factoryOf(::ActivityPubStatusReadStateRepo)
     factoryOf(::ActivityPubTimelineStatusRepo)
     factoryOf(::BlogPlatformResourceLoader)

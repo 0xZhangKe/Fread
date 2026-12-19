@@ -270,6 +270,10 @@
     <string name="setting_push_account_enable_subtitle">当前账号的通知总开关</string>
     <string name="setting_push_account_disabled_title">消息推送已关闭</string>
     <string name="setting_push_account_disabled_message">你将不会收到此账号的消息推送</string>
+    <string name="setting_push_discard_title">放弃未保存的更改？</string>
+    <string name="setting_push_discard_message">离开此页面后，你对推送设置的修改将会丢失。</string>
+    <string name="setting_push_keep_editing_button">继续编辑</string>
+    <string name="setting_push_discard_button">放弃更改</string>
     <string name="setting_push_policy_title">接收范围</string>
     <string name="setting_push_policy_all">所有人</string>
     <string name="setting_push_policy_none">无</string>

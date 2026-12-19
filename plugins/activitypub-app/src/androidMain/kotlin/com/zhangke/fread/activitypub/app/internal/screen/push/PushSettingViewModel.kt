@@ -8,7 +8,6 @@ import com.zhangke.framework.utils.LoadState
 import com.zhangke.framework.utils.appContext
 import com.zhangke.framework.utils.exceptionOrThrow
 import com.zhangke.fread.activitypub.app.ActivityPubAccountManager
-import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubClientManager
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushManager
 import com.zhangke.fread.common.push.PushChannelType
@@ -24,7 +23,6 @@ import kotlinx.coroutines.flow.update
 class PushSettingViewModel(
     private val accountManager: ActivityPubAccountManager,
     private val pushManager: ActivityPubPushManager,
-    private val clientManager: ActivityPubClientManager,
 ) : ViewModel() {
 
     val uiState: StateFlow<PushSettingUiState>
@@ -37,13 +35,11 @@ class PushSettingViewModel(
         loadAccountPushSettings()
         launchInViewModel {
             val channel = pushManager.getCurrentChannel()
-            val unifiedPushAvailable = pushManager.isUnifiedPushAvailable(appContext)
             val fcmAvailable = pushManager.isFcmAvailable(appContext)
             uiState.update {
                 it.copy(
                     selectChannelType = channel,
                     fcmAvailable = fcmAvailable,
-                    unifiedPushAvailable = unifiedPushAvailable,
                 )
             }
         }
@@ -78,7 +74,23 @@ class PushSettingViewModel(
     }
 
     fun onPushChannelSelect(channel: PushChannelType?) {
-        uiState.update { it.copy(selectChannelType = channel) }
+        launchInViewModel {
+            uiState.update { it.copy(pageLoadingDialogVisible = true) }
+            pushManager.updatePushChannel(channel)
+                .onSuccess {
+                    uiState.update {
+                        it.copy(
+                            selectChannelType = channel,
+                            pageLoadingDialogVisible = false,
+                        )
+                    }
+                }.onFailure { t ->
+                    t.message?.let {
+                        snackbarMessage.emit(textOf(it))
+                    }
+                    uiState.update { it.copy(pageLoadingDialogVisible = false) }
+                }
+        }
     }
 
     private suspend fun getAccountPushSettings(account: ActivityPubLoggedAccount): Result<PushAccountSettingUiState> {

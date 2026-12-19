@@ -273,6 +273,10 @@
     <string name="setting_push_account_enable_subtitle">Controls all notifications for this account</string>
     <string name="setting_push_account_disabled_title">Push notifications are off</string>
     <string name="setting_push_account_disabled_message">You won’t receive any push notifications for this account.</string>
+    <string name="setting_push_discard_title">Discard unsaved changes?</string>
+    <string name="setting_push_discard_message">If you leave this page, you’ll lose your changes to push notification settings.</string>
+    <string name="setting_push_keep_editing_button">Keep editing</string>
+    <string name="setting_push_discard_button">Discard changes</string>
     <string name="setting_push_policy_title">Receive notifications from</string>
     <string name="setting_push_policy_all">Everyone</string>
     <string name="setting_push_policy_none">No one</string>

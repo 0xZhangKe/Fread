@@ -270,6 +270,10 @@
     <string name="setting_push_account_enable_subtitle">目前帳號的通知總開關</string>
     <string name="setting_push_account_disabled_title">推播通知已關閉</string>
     <string name="setting_push_account_disabled_message">您將不會收到此帳號的任何推播通知</string>
+    <string name="setting_push_discard_title">捨棄未儲存的變更？</string>
+    <string name="setting_push_discard_message">離開此頁面後，您對推播設定所做的變更將會遺失。</string>
+    <string name="setting_push_keep_editing_button">繼續編輯</string>
+    <string name="setting_push_discard_button">捨棄變更</string>
     <string name="setting_push_policy_title">接收範圍</string>
     <string name="setting_push_policy_all">所有人</string>
     <string name="setting_push_policy_none">無</string>

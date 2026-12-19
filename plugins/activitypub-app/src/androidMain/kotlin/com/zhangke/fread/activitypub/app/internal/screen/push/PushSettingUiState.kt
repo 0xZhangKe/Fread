@@ -11,7 +11,7 @@ data class PushSettingUiState(
     val accountList: List<PushAccountSettingUiState> = emptyList(),
     val pageLoadingState: LoadState = LoadState.Idle,
     val fcmAvailable: Boolean = false,
-    val unifiedPushAvailable: Boolean = false,
+    val pageLoadingDialogVisible: Boolean = false,
 )
 
 data class PushAccountSettingUiState(

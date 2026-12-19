@@ -1,9 +1,14 @@
 package com.zhangke.fread.activitypub.app.internal.screen.push
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import com.zhangke.framework.composable.FreadDialog
+import com.zhangke.framework.utils.appContext
+import com.zhangke.framework.utils.extractActivity
+import com.zhangke.fread.common.push.unified.UnifiedPushUtils
 import com.zhangke.fread.localization.LocalizedString
 import org.jetbrains.compose.resources.stringResource
+import org.unifiedpush.android.connector.UnifiedPush
 
 enum class PushSettingDialogType {
     Close,
@@ -16,6 +21,7 @@ enum class PushSettingDialogType {
 @Composable
 fun PushSettingChannelDialog(
     onCloseRequest: () -> Unit,
+    onUnifiedPushUnavailable: () -> Unit,
     type: PushSettingDialogType,
     onConfirmClick: () -> Unit,
 ) {
@@ -33,6 +39,7 @@ fun PushSettingChannelDialog(
         PushSettingDialogType.FcmNotAvailable -> stringResource(LocalizedString.setting_push_fcm_unavailable_message)
         PushSettingDialogType.UnifiedPushNotAvailable -> stringResource(LocalizedString.setting_push_unified_push_unavailable_message)
     }
+    val context = LocalContext.current
     val showNegativeButton =
         type != PushSettingDialogType.FcmNotAvailable && type != PushSettingDialogType.UnifiedPushNotAvailable
     FreadDialog(
@@ -52,6 +59,34 @@ fun PushSettingChannelDialog(
         } else {
             null
         },
-        onPositiveClick = onConfirmClick,
+        onPositiveClick = {
+            if (type == PushSettingDialogType.SwitchToUnifiedPush) {
+                UnifiedPush.tryUseCurrentOrDefaultDistributor(context.extractActivity()!!) { success ->
+                    when {
+                        success -> onConfirmClick()
+                        !UnifiedPushUtils.isAvailable(appContext) -> onUnifiedPushUnavailable()
+                        else -> onCloseRequest()
+                    }
+                }
+            } else {
+                onConfirmClick()
+            }
+        },
+    )
+}
+
+@Composable
+fun PushSettingRetentionDialog(
+    onCloseRequest: () -> Unit,
+    onDiscardClick: () -> Unit,
+) {
+    FreadDialog(
+        onDismissRequest = onCloseRequest,
+        title = stringResource(LocalizedString.setting_push_discard_title),
+        contentText = stringResource(LocalizedString.setting_push_discard_message),
+        negativeButtonText = stringResource(LocalizedString.setting_push_keep_editing_button),
+        positiveButtonText = stringResource(LocalizedString.setting_push_discard_button),
+        onNegativeClick = onCloseRequest,
+        onPositiveClick = onDiscardClick,
     )
 }

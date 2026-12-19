@@ -12,6 +12,7 @@ interface PushChannel {
         instance: String,
         encodedAccountId: String,
         deviceId: String,
+        vapid: String?,
     ): Result<Unit>
 
     suspend fun unregister(instance: String): Result<Unit>

@@ -270,6 +270,10 @@
     <string name="setting_push_account_enable_subtitle">Ativa ou desativa todas as notificações desta conta</string>
     <string name="setting_push_account_disabled_title">Notificações push desativadas</string>
     <string name="setting_push_account_disabled_message">Não receberá quaisquer notificações push desta conta.</string>
+    <string name="setting_push_discard_title">Descartar alterações não guardadas?</string>
+    <string name="setting_push_discard_message">Se sair desta página, perderá as alterações às definições das notificações push.</string>
+    <string name="setting_push_keep_editing_button">Continuar a editar</string>
+    <string name="setting_push_discard_button">Descartar alterações</string>
     <string name="setting_push_policy_title">Receber notificações de</string>
     <string name="setting_push_policy_all">Todos</string>
     <string name="setting_push_policy_none">Ninguém</string>

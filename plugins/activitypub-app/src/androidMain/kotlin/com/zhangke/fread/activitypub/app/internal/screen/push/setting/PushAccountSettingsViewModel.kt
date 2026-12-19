@@ -1,6 +1,7 @@
 package com.zhangke.fread.activitypub.app.internal.screen.push.setting
 
 import androidx.lifecycle.ViewModel
+import com.zhangke.framework.composable.TextString
 import com.zhangke.framework.composable.textOf
 import com.zhangke.framework.ext.launchInViewModel
 import com.zhangke.framework.toast.toast
@@ -27,8 +28,13 @@ class PushAccountSettingsViewModel(
     private var pushSettingSnapshot: PushSettings? =
         (pushSettingsState as? PushAccountSettingState.TurnOn)?.pushSettings
 
+    private val initialPushSettingsState = pushSettingsState
+
     val uiState: StateFlow<PushAccountSettingsUiState>
         field = MutableStateFlow(PushAccountSettingsUiState(pushSettingsState = pushSettingsState))
+
+    val snackbarMessageFlow: SharedFlow<TextString>
+        field = MutableSharedFlow()
 
     val finishPageFlow: SharedFlow<Unit>
         field = MutableSharedFlow()
@@ -45,6 +51,34 @@ class PushAccountSettingsViewModel(
         }
     }
 
+    fun onSaveClick() {
+        if (uiState.value.pushSettingsState == initialPushSettingsState) {
+            launchInViewModel { finishPageFlow.emit(Unit) }
+            return
+        }
+        val account = uiState.value.account ?: return
+        launchInViewModel {
+            uiState.update { it.copy(pageLoadingDialogVisible = true) }
+            val pushSettings =
+                (uiState.value.pushSettingsState as? PushAccountSettingState.TurnOn)?.pushSettings
+            pushManager.updatePushSettings(
+                account = account,
+                settings = pushSettings,
+            ).onSuccess {
+                uiState.update { it.copy(pageLoadingDialogVisible = false) }
+                finishPageFlow.emit(Unit)
+            }.onFailure { t ->
+                val errorMessage = t.message?.let { textOf(it) }
+                uiState.update { it.copy(pageLoadingDialogVisible = false) }
+                snackbarMessageFlow.emit(errorMessage ?: textOf("Failed to save push settings"))
+            }
+        }
+    }
+
+    fun shouldShowRetentionDialog(): Boolean {
+        return uiState.value.pushSettingsState != initialPushSettingsState
+    }
+
     fun onPushToggle(enabled: Boolean) {
         launchInViewModel {
             if (!enabled) {
@@ -57,7 +91,8 @@ class PushAccountSettingsViewModel(
     }
 
     fun onPushSettingsChange(transform: (PushSettings) -> PushSettings) {
-        val current = uiState.value.pushSettingsState as? PushAccountSettingState.TurnOn ?: return
+        val current =
+            uiState.value.pushSettingsState as? PushAccountSettingState.TurnOn ?: return
         val settings = transform(current.pushSettings)
         pushSettingSnapshot = settings
         uiState.update { it.copy(pushSettingsState = PushAccountSettingState.TurnOn(settings)) }

@@ -27,6 +27,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,10 +37,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zhangke.framework.composable.ConsumeSnackbarFlow
+import com.zhangke.framework.composable.LoadingDialog
 import com.zhangke.framework.composable.SingleSelectButtonGroup
 import com.zhangke.framework.composable.Toolbar
 import com.zhangke.framework.composable.currentOrThrow
@@ -52,6 +55,7 @@ import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.activitypub.app.internal.model.PushSettings
 import com.zhangke.fread.activitypub.app.internal.screen.push.setting.PushAccountSettingsScreenKey
 import com.zhangke.fread.common.push.PushChannelType
+import com.zhangke.fread.common.push.unified.UnifiedPushUtils
 import com.zhangke.fread.commonbiz.Res
 import com.zhangke.fread.commonbiz.fcm_logo
 import com.zhangke.fread.commonbiz.unified_push_logo
@@ -71,6 +75,13 @@ fun PushSettingScreen() {
         hostState = snackbarHost,
         messageTextFlow = viewModel.snackbarMessage,
     )
+    LoadingDialog(
+        loading = uiState.pageLoadingDialogVisible,
+        onDismissRequest = {},
+    )
+    LaunchedEffect(Unit) {
+        viewModel.onRefresh()
+    }
     Scaffold(
         topBar = {
             Toolbar(
@@ -164,11 +175,15 @@ private fun PushChannelSelector(
     uiState: PushSettingUiState,
     onPushChannelSelect: (PushChannelType?) -> Unit,
 ) {
+    val context = LocalContext.current
     var showingDialogType: PushSettingDialogType? by remember { mutableStateOf(null) }
     if (showingDialogType != null) {
         PushSettingChannelDialog(
             onCloseRequest = { showingDialogType = null },
             type = showingDialogType!!,
+            onUnifiedPushUnavailable = {
+                showingDialogType = PushSettingDialogType.UnifiedPushNotAvailable
+            },
             onConfirmClick = {
                 when (showingDialogType) {
                     PushSettingDialogType.Close -> onPushChannelSelect(null)
@@ -245,7 +260,7 @@ private fun PushChannelSelector(
                         }
 
                         PushChannelType.UNIFIED -> {
-                            if (uiState.unifiedPushAvailable) {
+                            if (UnifiedPushUtils.isAvailable(context)) {
                                 showingDialogType = PushSettingDialogType.SwitchToUnifiedPush
                             } else {
                                 showingDialogType = PushSettingDialogType.UnifiedPushNotAvailable
@@ -342,11 +357,9 @@ private fun PushSettingAccountHeader(
 @Composable
 private fun TurnOffSettingContent(modifier: Modifier) {
     Column(
-        modifier = modifier.padding(horizontal = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier.padding(horizontal = 16.dp, vertical = 16.dp),
     ) {
         Row(
-            modifier = Modifier.padding(top = 24.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
@@ -360,7 +373,7 @@ private fun TurnOffSettingContent(modifier: Modifier) {
             )
         }
         Text(
-            modifier = Modifier.padding(top = 8.dp, bottom = 24.dp),
+            modifier = Modifier.padding(top = 8.dp),
             text = stringResource(LocalizedString.setting_push_account_disabled_message),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

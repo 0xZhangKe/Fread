@@ -12,52 +12,45 @@ class UnifiedPushChannel : PushChannel {
     override val type: PushChannelType = PushChannelType.UNIFIED
 
     override fun isAvailable(context: Context): Boolean {
-        return UnifiedPush.getDistributors(context).isNotEmpty()
+        return UnifiedPushUtils.isAvailable(context)
     }
 
-    override fun requestEndpoint(instance: String): Result<Unit> {
-        if (isAvailable(appContext)) {
-            return Result.failure(Exception("UnifiedPush is available, no need to request endpoint"))
+    override fun requestEndpoint(
+        instance: String,
+        encodedAccountId: String,
+        deviceId: String,
+        vapid: String?,
+    ): Result<Unit> {
+        if (!isAvailable(appContext)) {
+            return Result.failure(Exception("UnifiedPush is not available"))
         }
-//        UnifiedPush.tryUseCurrentOrDefaultDistributor
+        if (!ensureDistributorSelected()) {
+            return Result.failure(
+                IllegalStateException("UnifiedPush distributor is not selected")
+            )
+        }
         return runCatching {
-            if (UnifiedPush.getSavedDistributor(appContext) == null) {
-                when (val distributor = UnifiedPush.resolveDefaultDistributor(appContext)) {
-                    is ResolvedDistributor.Found -> {
-                        UnifiedPush.saveDistributor(appContext, distributor.packageName)
-                    }
-
-                    ResolvedDistributor.ToSelect -> {
-                        error("Please select a UnifiedPush distributor")
-                    }
-
-                    ResolvedDistributor.NoneAvailable -> {
-                        error("No UnifiedPush distributor available")
-                    }
-                }
-            }
             UnifiedPush.register(
                 context = appContext,
                 instance = instance,
+                vapid = vapid?.takeIf { it.isNotBlank() },
             )
         }
-
     }
 
-    private fun ensureDistributorSelected() {
-        if (UnifiedPush.getSavedDistributor(appContext) == null) {
-            when (val distributor = UnifiedPush.resolveDefaultDistributor(appContext)) {
-                is ResolvedDistributor.Found -> {
-                    UnifiedPush.saveDistributor(appContext, distributor.packageName)
-                }
-
-                ResolvedDistributor.ToSelect -> {
-//                    UnifiedPush.tryUseDefaultDistributor()
-                }
-
-                ResolvedDistributor.NoneAvailable -> {
-                }
+    fun ensureDistributorSelected(): Boolean {
+        if (UnifiedPush.getSavedDistributor(appContext) != null) {
+            return true
+        }
+        return when (val distributor = UnifiedPush.resolveDefaultDistributor(appContext)) {
+            is ResolvedDistributor.Found -> {
+                UnifiedPush.saveDistributor(appContext, distributor.packageName)
+                true
             }
+
+            ResolvedDistributor.ToSelect -> false
+
+            ResolvedDistributor.NoneAvailable -> false
         }
     }
 

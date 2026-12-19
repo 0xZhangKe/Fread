@@ -270,6 +270,10 @@
     <string name="setting_push_account_enable_subtitle">Schaltet alle Benachrichtigungen für dieses Konto ein oder aus</string>
     <string name="setting_push_account_disabled_title">Push-Benachrichtigungen sind deaktiviert</string>
     <string name="setting_push_account_disabled_message">Du erhältst für dieses Konto keine Push-Benachrichtigungen mehr.</string>
+    <string name="setting_push_discard_title">Ungespeicherte Änderungen verwerfen?</string>
+    <string name="setting_push_discard_message">Wenn du diese Seite verlässt, gehen deine Änderungen an den Einstellungen für Push-Benachrichtigungen verloren.</string>
+    <string name="setting_push_keep_editing_button">Weiter bearbeiten</string>
+    <string name="setting_push_discard_button">Verwerfen</string>
     <string name="setting_push_policy_title">Benachrichtigungen von</string>
     <string name="setting_push_policy_all">Allen</string>
     <string name="setting_push_policy_none">Niemandem</string>

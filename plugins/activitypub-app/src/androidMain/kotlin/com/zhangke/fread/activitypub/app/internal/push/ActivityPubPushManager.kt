@@ -8,17 +8,22 @@ import com.zhangke.fread.activitypub.app.ActivityPubAccountManager
 import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubClientManager
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.activitypub.app.internal.model.PushSettings
+import com.zhangke.fread.activitypub.app.internal.repo.platform.ActivityPubPlatformRepo
+import com.zhangke.fread.common.config.FreadConfigManager
 import com.zhangke.fread.common.push.PushChannel
 import com.zhangke.fread.common.push.PushChannelType
 import com.zhangke.fread.common.push.unified.UnifiedPushChannel
 import com.zhangke.krouter.KRouter
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlin.io.encoding.Base64
 
 class ActivityPubPushManager(
     private val pushSettingRepo: PushSettingRepo,
     private val clientManager: ActivityPubClientManager,
     private val accountManager: ActivityPubAccountManager,
+    private val freadConfigManager: FreadConfigManager,
+    private val platformRepo: ActivityPubPlatformRepo,
 ) {
 
     private val mutex = Mutex()
@@ -118,7 +123,21 @@ class ActivityPubPushManager(
             ?: return Result.failure(IllegalStateException("Push channel is not available"))
         val oldSettings = pushSettingRepo.getPushSetting(account.uri.toString())
         pushSettingRepo.updatePushSetting(account.uri.toString(), settings)
-        val endpointResult = channel.requestEndpoint(account.pushInstance)
+        val vapid = if (channel is UnifiedPushChannel) {
+            platformRepo.getInstanceEntity(account.baseUrl)
+                .getOrNull()
+                ?.configuration
+                ?.vapid
+                ?.publicKey
+        } else {
+            null
+        }
+        val endpointResult = channel.requestEndpoint(
+            instance = account.pushInstance,
+            encodedAccountId = Base64.UrlSafe.encode(account.id.encodeToByteArray()),
+            deviceId = freadConfigManager.getDeviceId(),
+            vapid = vapid,
+        )
         if (endpointResult.isFailure) {
             pushSettingRepo.updatePushSetting(account.uri.toString(), oldSettings)
             return Result.failure(endpointResult.exceptionOrThrow())
@@ -167,8 +186,12 @@ class ActivityPubPushManager(
                 } else {
                     val unifiedChannel = getUnifiedChannel()
                     if (unifiedChannel.isAvailable(appContext)) {
-                        pushSettingRepo.updateChannelType(PushChannelType.UNIFIED)
-                        unifiedChannel
+                        if (unifiedChannel.ensureDistributorSelected()) {
+                            pushSettingRepo.updateChannelType(PushChannelType.UNIFIED)
+                            unifiedChannel
+                        } else {
+                            return Result.failure(IllegalStateException("UnifiedPush distributor is not selected"))
+                        }
                     } else {
                         return Result.failure(IllegalStateException("No available push channel"))
                     }
@@ -186,8 +209,7 @@ class ActivityPubPushManager(
         if (pushSettings != null) {
             return Result.success(pushSettings)
         }
-        val instanceInfoResult = clientManager.getClient(account.locator).instanceRepo
-            .getInstanceInformation()
+        val instanceInfoResult = platformRepo.getInstanceEntity(account.baseUrl)
         if (instanceInfoResult.isFailure) {
             return Result.failure(instanceInfoResult.exceptionOrThrow())
         }
@@ -212,8 +234,7 @@ class ActivityPubPushManager(
     }
 
     suspend fun buildPushSettings(account: ActivityPubLoggedAccount): Result<PushSettings> {
-        val instanceInfoResult = clientManager.getClient(account.locator).instanceRepo
-            .getInstanceInformation()
+        val instanceInfoResult = platformRepo.getInstanceEntity(account.baseUrl)
         if (instanceInfoResult.isFailure) {
             return Result.failure(instanceInfoResult.exceptionOrThrow())
         }
@@ -238,7 +259,7 @@ class ActivityPubPushManager(
         }.takeIf { it?.isAvailable(appContext) == true }
     }
 
-    private fun getUnifiedChannel(): PushChannel {
+    private fun getUnifiedChannel(): UnifiedPushChannel {
         return UnifiedPushChannel()
     }
 

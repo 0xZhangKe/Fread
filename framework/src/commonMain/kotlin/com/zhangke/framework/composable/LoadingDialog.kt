@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -21,6 +23,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.zhangke.fread.localization.LocalizedString
 import org.jetbrains.compose.resources.stringResource
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun CancelableLoadingDialog(
     loading: Boolean,
@@ -43,10 +46,10 @@ fun CancelableLoadingDialog(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Spacer(modifier = Modifier.height(16.dp))
-                    CircularProgressIndicator(
+                    LoadingIndicator(
                         modifier = Modifier
                             .padding(vertical = 24.dp, horizontal = 64.dp)
-                            .size(80.dp)
+                            .size(52.dp)
                     )
                     Box(modifier = Modifier.fillMaxWidth()) {
                         TextButton(
@@ -64,6 +67,7 @@ fun CancelableLoadingDialog(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun LoadingDialog(
     loading: Boolean,
@@ -79,10 +83,10 @@ fun LoadingDialog(
                 modifier = Modifier,
                 shape = RoundedCornerShape(16.dp),
             ) {
-                CircularProgressIndicator(
+                LoadingIndicator(
                     modifier = Modifier
                         .padding(vertical = 24.dp, horizontal = 64.dp)
-                        .size(80.dp)
+                        .size(52.dp)
                 )
             }
         }

@@ -270,6 +270,10 @@
     <string name="setting_push_account_enable_subtitle">Включает или отключает все уведомления для этого аккаунта</string>
     <string name="setting_push_account_disabled_title">Push-уведомления отключены</string>
     <string name="setting_push_account_disabled_message">Вы больше не будете получать push-уведомления для этого аккаунта.</string>
+    <string name="setting_push_discard_title">Отменить несохранённые изменения?</string>
+    <string name="setting_push_discard_message">Если вы покинете эту страницу, изменения в настройках push-уведомлений будут потеряны.</string>
+    <string name="setting_push_keep_editing_button">Продолжить редактирование</string>
+    <string name="setting_push_discard_button">Отменить изменения</string>
     <string name="setting_push_policy_title">От кого получать уведомления</string>
     <string name="setting_push_policy_all">От всех</string>
     <string name="setting_push_policy_none">Ни от кого</string>

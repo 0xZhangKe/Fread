@@ -683,6 +683,10 @@ object LocalizedString {
     val setting_push_account_enable_subtitle = localizedString.setting_push_account_enable_subtitle
     val setting_push_account_disabled_title = localizedString.setting_push_account_disabled_title
     val setting_push_account_disabled_message = localizedString.setting_push_account_disabled_message
+    val setting_push_discard_title = localizedString.setting_push_discard_title
+    val setting_push_discard_message = localizedString.setting_push_discard_message
+    val setting_push_keep_editing_button = localizedString.setting_push_keep_editing_button
+    val setting_push_discard_button = localizedString.setting_push_discard_button
     val setting_push_policy_title = localizedString.setting_push_policy_title
     val setting_push_policy_all = localizedString.setting_push_policy_all
     val setting_push_policy_none = localizedString.setting_push_policy_none

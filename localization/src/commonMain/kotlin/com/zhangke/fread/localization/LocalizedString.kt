@@ -713,6 +713,9 @@ object LocalizedString {
     val setting_push_fcm_unavailable_message = localizedString.setting_push_fcm_unavailable_message
     val setting_push_unified_push_unavailable_title = localizedString.setting_push_unified_push_unavailable_title
     val setting_push_unified_push_unavailable_message = localizedString.setting_push_unified_push_unavailable_message
+    val setting_push_unified_push_unsupported_title = localizedString.setting_push_unified_push_unsupported_title
+    val setting_push_unified_push_unsupported_message = localizedString.setting_push_unified_push_unsupported_message
+    val setting_push_unified_push_account_unsupported = localizedString.setting_push_unified_push_account_unsupported
     val setting_group_ai = localizedString.setting_group_ai
     val setting_group_ai_subtitle = localizedString.setting_group_ai_subtitle
     val setting_item_home_tab_next_title = localizedString.setting_item_home_tab_next_title

@@ -19,7 +19,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -51,7 +50,6 @@ import com.zhangke.framework.composable.textString
 import com.zhangke.framework.nav.LocalNavBackStack
 import com.zhangke.framework.utils.LoadState
 import com.zhangke.fread.activitypub.app.internal.composable.SimpleAccountInfoBar
-import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.activitypub.app.internal.model.PushSettings
 import com.zhangke.fread.activitypub.app.internal.screen.push.setting.PushAccountSettingsScreenKey
 import com.zhangke.fread.common.push.PushChannelType
@@ -153,6 +151,7 @@ fun PushSettingScreen() {
                                 .fillMaxWidth()
                                 .padding(horizontal = 16.dp),
                             accountSettings = account,
+                            channelType = uiState.selectChannelType,
                             onAccountSettingsClick = {
                                 backStack.add(
                                     PushAccountSettingsScreenKey(
@@ -252,18 +251,20 @@ private fun PushChannelSelector(
                     when (type) {
                         null -> showingDialogType = PushSettingDialogType.Close
                         PushChannelType.FCM -> {
-                            if (uiState.fcmAvailable) {
-                                showingDialogType = PushSettingDialogType.SwitchToFcm
+                            showingDialogType = if (uiState.fcmAvailable) {
+                                PushSettingDialogType.SwitchToFcm
                             } else {
-                                showingDialogType = PushSettingDialogType.FcmNotAvailable
+                                PushSettingDialogType.FcmNotAvailable
                             }
                         }
 
                         PushChannelType.UNIFIED -> {
-                            if (UnifiedPushUtils.isAvailable(context)) {
-                                showingDialogType = PushSettingDialogType.SwitchToUnifiedPush
+                            showingDialogType = if (UnifiedPushUtils.isAvailable(context)) {
+                                PushSettingDialogType.SwitchToUnifiedPush
+                            } else if (uiState.accountList.none { it.isSupportUnifiedPushChannel }) {
+                                PushSettingDialogType.NoAccountSupportsUnifiedPush
                             } else {
-                                showingDialogType = PushSettingDialogType.UnifiedPushNotAvailable
+                                PushSettingDialogType.UnifiedPushNotAvailable
                             }
                         }
                     }
@@ -295,6 +296,7 @@ private fun List<String>.toType(option: String): PushChannelType? {
 @Composable
 private fun PushSettingAccount(
     modifier: Modifier,
+    channelType: PushChannelType?,
     accountSettings: PushAccountSettingUiState,
     onAccountSettingsClick: (PushAccountSettingUiState) -> Unit,
 ) {
@@ -317,7 +319,8 @@ private fun PushSettingAccount(
                 is PushAccountSettingState.TurnOn -> {
                     TurnOnSettingContent(
                         modifier = Modifier.fillMaxWidth(),
-                        account = accountSettings.account,
+                        channelType = channelType,
+                        isSupportUnifiedPush = accountSettings.isSupportUnifiedPushChannel,
                         settings = settingsState.pushSettings,
                     )
                 }
@@ -339,10 +342,6 @@ private fun PushSettingAccountHeader(
             IconButton(
                 modifier = Modifier,
                 onClick = { onAccountSettingsClick(accountSettings) },
-                colors = IconButtonDefaults.iconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                ),
             ) {
                 Icon(
                     modifier = Modifier.size(18.dp),
@@ -383,12 +382,21 @@ private fun TurnOffSettingContent(modifier: Modifier) {
 @Composable
 private fun TurnOnSettingContent(
     modifier: Modifier,
-    account: ActivityPubLoggedAccount,
+    channelType: PushChannelType?,
+    isSupportUnifiedPush: Boolean,
     settings: PushSettings,
 ) {
     Column(
         modifier = modifier.padding(horizontal = 16.dp),
     ) {
+        if (channelType == PushChannelType.UNIFIED && !isSupportUnifiedPush) {
+            Text(
+                modifier = Modifier.padding(bottom = 8.dp),
+                text = stringResource(LocalizedString.setting_push_unified_push_account_unsupported),
+                color = MaterialTheme.colorScheme.error,
+                fontSize = 12.sp,
+            )
+        }
         if (settings.policyAvailable) {
             PushSettingsSection(
                 title = stringResource(LocalizedString.setting_push_policy_title),

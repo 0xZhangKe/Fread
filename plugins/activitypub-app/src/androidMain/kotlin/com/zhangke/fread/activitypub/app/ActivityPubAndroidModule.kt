@@ -6,6 +6,7 @@ import com.zhangke.fread.activitypub.app.internal.db.ActivityPubLoggedAccountDat
 import com.zhangke.fread.activitypub.app.internal.db.push.PushSettingDatabases
 import com.zhangke.fread.activitypub.app.internal.db.status.ActivityPubStatusDatabases
 import com.zhangke.fread.activitypub.app.internal.db.status.ActivityPubStatusReadStateDatabases
+import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushEventReceiver
 import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushManager
 import com.zhangke.fread.activitypub.app.internal.push.OldVersionActivityPubPushManager
 import com.zhangke.fread.activitypub.app.internal.push.PushInfoDatabase
@@ -14,12 +15,14 @@ import com.zhangke.fread.activitypub.app.internal.push.PushSettingRepo
 import com.zhangke.fread.activitypub.app.internal.push.notification.PushNotificationManager
 import com.zhangke.fread.activitypub.app.internal.screen.push.PushSettingViewModel
 import com.zhangke.fread.activitypub.app.internal.screen.push.setting.PushAccountSettingsViewModel
+import com.zhangke.fread.common.push.PushEventReceiver
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
+import org.koin.dsl.bind
 
 actual fun Module.createPlatformModule() {
 
@@ -81,4 +84,6 @@ actual fun Module.createPlatformModule() {
     singleOf(::PushInfoRepo)
     factoryOf(::PushNotificationManager)
     factoryOf(::OldVersionActivityPubPushManager)
+
+    factoryOf(::ActivityPubPushEventReceiver) bind PushEventReceiver::class
 }

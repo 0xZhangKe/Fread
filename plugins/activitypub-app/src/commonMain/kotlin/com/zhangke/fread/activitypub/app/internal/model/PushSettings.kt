@@ -3,6 +3,7 @@ package com.zhangke.fread.activitypub.app.internal.model
 import androidx.compose.runtime.Composable
 import com.zhangke.activitypub.entities.ActivityPubInstanceEntity
 import com.zhangke.activitypub.entities.WebPushSubscriptionEntity
+import com.zhangke.fread.activitypub.app.internal.ext.versionDescriptor
 import com.zhangke.fread.localization.LocalizedString
 import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.stringResource
@@ -133,9 +134,9 @@ data class PushSettings(
             instance: ActivityPubInstanceEntity,
             subscription: WebPushSubscriptionEntity?,
         ): PushSettings {
-            val version = Regex("""^[vV]?(\d+)\.(\d+)""").find(instance.version.trim())?.groupValues
-            val major = version?.get(1)?.toIntOrNull() ?: 0
-            val minor = version?.get(2)?.toIntOrNull() ?: 0
+            val versionDescriptor = instance.versionDescriptor()
+            val major = versionDescriptor.major
+            val minor = versionDescriptor.minor
             val supportsQuotes = instance.supportsQuotePost
 
             val permissions = account.role?.permissions?.toULongOrNull() ?: 0uL

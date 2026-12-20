@@ -1,6 +1,10 @@
 package com.zhangke.fread.common.push
 
-interface PushEndpointReceiver {
+import org.unifiedpush.android.connector.data.PushMessage
+
+interface PushEventReceiver {
+
+    fun onMessage(message: PushMessage, instance: String)
 
     suspend fun onNewEndpoint(
         instance: String,

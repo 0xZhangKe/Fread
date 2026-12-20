@@ -8,8 +8,10 @@ import com.zhangke.framework.utils.LoadState
 import com.zhangke.framework.utils.appContext
 import com.zhangke.framework.utils.exceptionOrThrow
 import com.zhangke.fread.activitypub.app.ActivityPubAccountManager
+import com.zhangke.fread.activitypub.app.internal.ext.isSupportUnifiedPush
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushManager
+import com.zhangke.fread.activitypub.app.internal.repo.platform.ActivityPubPlatformRepo
 import com.zhangke.fread.common.push.PushChannelType
 import com.zhangke.fread.localization.LocalizedString
 import kotlinx.coroutines.async
@@ -23,6 +25,7 @@ import kotlinx.coroutines.flow.update
 class PushSettingViewModel(
     private val accountManager: ActivityPubAccountManager,
     private val pushManager: ActivityPubPushManager,
+    private val platformRepo: ActivityPubPlatformRepo,
 ) : ViewModel() {
 
     val uiState: StateFlow<PushSettingUiState>
@@ -94,10 +97,16 @@ class PushSettingViewModel(
     }
 
     private suspend fun getAccountPushSettings(account: ActivityPubLoggedAccount): Result<PushAccountSettingUiState> {
+        val instanceResult = platformRepo.getInstanceEntity(account.baseUrl)
+        if (instanceResult.isFailure) {
+            return Result.failure(instanceResult.exceptionOrThrow())
+        }
+        val isSupportUnifiedPush = instanceResult.getOrThrow().isSupportUnifiedPush
         return pushManager.getPushSettings(account)
             .map { pushSettings ->
                 PushAccountSettingUiState(
                     account = account,
+                    isSupportUnifiedPushChannel = isSupportUnifiedPush,
                     pushSettingsState = if (pushSettings == null) {
                         PushAccountSettingState.TurnOff
                     } else {

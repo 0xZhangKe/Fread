@@ -300,6 +300,9 @@
     <string name="setting_push_fcm_unavailable_message">Firebase Cloud Messaging でプッシュ通知を受け取るには、Google Play 版のアプリをインストールしてください。</string>
     <string name="setting_push_unified_push_unavailable_title">現在 Unified Push は利用できません</string>
     <string name="setting_push_unified_push_unavailable_message">この端末で利用可能な UnifiedPush サービスが見つかりませんでした。UnifiedPush に対応したプッシュ通知サービスのアプリをインストールして設定してから、もう一度お試しください。</string>
+    <string name="setting_push_unified_push_unsupported_title">UnifiedPush に切り替えられません</string>
+    <string name="setting_push_unified_push_unsupported_message">現在ログインしているアカウントは、いずれも UnifiedPush に対応していません。Mastodon 4.4.0 以降のサーバーのアカウントが少なくとも 1 つ必要です。</string>
+    <string name="setting_push_unified_push_account_unsupported">このアカウントは UnifiedPush に対応していません。</string>
     <string name="setting_group_ai">AI 機能設定</string>
     <string name="ai_generated_label">AI 生成：</string>
     <string name="setting_group_ai_subtitle">現在、投稿時に画像の代替テキストを生成するために使用します</string>

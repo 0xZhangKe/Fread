@@ -16,6 +16,7 @@ data class PushSettingUiState(
 
 data class PushAccountSettingUiState(
     val account: ActivityPubLoggedAccount,
+    val isSupportUnifiedPushChannel: Boolean,
     val pushSettingsState: PushAccountSettingState,
 )
 

@@ -300,6 +300,9 @@
     <string name="setting_push_fcm_unavailable_message">Um Push-Benachrichtigungen über Firebase Cloud Messaging zu erhalten, installiere die Google Play-Version der App.</string>
     <string name="setting_push_unified_push_unavailable_title">Unified Push ist derzeit nicht verfügbar</string>
     <string name="setting_push_unified_push_unavailable_message">Auf diesem Gerät wurde kein verfügbarer UnifiedPush-Dienst gefunden. Installiere eine Push-App, die UnifiedPush unterstützt, und richte sie ein. Versuche es dann erneut.</string>
+    <string name="setting_push_unified_push_unsupported_title">Wechsel zu UnifiedPush nicht möglich</string>
+    <string name="setting_push_unified_push_unsupported_message">Keines deiner angemeldeten Konten unterstützt UnifiedPush. Mindestens ein Konto muss auf einem Server mit Mastodon 4.4.0 oder neuer sein.</string>
+    <string name="setting_push_unified_push_account_unsupported">Dieses Konto unterstützt UnifiedPush nicht.</string>
     <string name="setting_group_ai">KI-Funktionseinstellungen</string>
     <string name="ai_generated_label">KI-generiert:</string>
     <string name="setting_group_ai_subtitle">Derzeit zum Erstellen von Bild-Alt-Text beim Veröffentlichen verwendet</string>

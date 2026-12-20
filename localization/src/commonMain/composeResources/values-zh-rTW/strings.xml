@@ -300,6 +300,9 @@
     <string name="setting_push_fcm_unavailable_message">如要透過 Firebase Cloud Messaging 接收推播通知，請安裝 Google Play 版本的應用程式。</string>
     <string name="setting_push_unified_push_unavailable_title">Unified Push 暫時無法使用</string>
     <string name="setting_push_unified_push_unavailable_message">這部裝置未偵測到可用的 UnifiedPush 推播服務。請先安裝並設定支援 UnifiedPush 的推播服務應用程式，然後再試一次。</string>
+    <string name="setting_push_unified_push_unsupported_title">無法切換至 UnifiedPush</string>
+    <string name="setting_push_unified_push_unsupported_message">目前登入的帳號都不支援 UnifiedPush。至少要有一個帳號的伺服器使用 Mastodon 4.4.0 或更新版本。</string>
+    <string name="setting_push_unified_push_account_unsupported">目前的帳號不支援 UnifiedPush。</string>
     <string name="setting_group_ai">AI 功能設定</string>
     <string name="ai_generated_label">AI 生成：</string>
     <string name="setting_group_ai_subtitle">目前用於發文時生成圖片的替代文字</string>

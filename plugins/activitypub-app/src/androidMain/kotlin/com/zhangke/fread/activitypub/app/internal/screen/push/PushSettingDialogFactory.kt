@@ -16,6 +16,7 @@ enum class PushSettingDialogType {
     SwitchToUnifiedPush,
     FcmNotAvailable,
     UnifiedPushNotAvailable,
+    NoAccountSupportsUnifiedPush,
 }
 
 @Composable
@@ -31,6 +32,7 @@ fun PushSettingChannelDialog(
         PushSettingDialogType.SwitchToUnifiedPush -> null
         PushSettingDialogType.FcmNotAvailable -> stringResource(LocalizedString.setting_push_fcm_unavailable_title)
         PushSettingDialogType.UnifiedPushNotAvailable -> stringResource(LocalizedString.setting_push_unified_push_unavailable_title)
+        PushSettingDialogType.NoAccountSupportsUnifiedPush -> stringResource(LocalizedString.setting_push_unified_push_unsupported_title)
     }
     val message = when (type) {
         PushSettingDialogType.Close -> stringResource(LocalizedString.setting_push_disable_confirm_message)
@@ -38,10 +40,12 @@ fun PushSettingChannelDialog(
         PushSettingDialogType.SwitchToUnifiedPush -> stringResource(LocalizedString.setting_push_switch_to_unified_push_confirm)
         PushSettingDialogType.FcmNotAvailable -> stringResource(LocalizedString.setting_push_fcm_unavailable_message)
         PushSettingDialogType.UnifiedPushNotAvailable -> stringResource(LocalizedString.setting_push_unified_push_unavailable_message)
+        PushSettingDialogType.NoAccountSupportsUnifiedPush -> stringResource(LocalizedString.setting_push_unified_push_unsupported_message)
     }
     val context = LocalContext.current
     val showNegativeButton =
-        type != PushSettingDialogType.FcmNotAvailable && type != PushSettingDialogType.UnifiedPushNotAvailable
+        type != PushSettingDialogType.FcmNotAvailable && type != PushSettingDialogType.UnifiedPushNotAvailable &&
+                type != PushSettingDialogType.NoAccountSupportsUnifiedPush
     FreadDialog(
         onDismissRequest = onCloseRequest,
         title = title,
@@ -52,7 +56,8 @@ fun PushSettingChannelDialog(
             PushSettingDialogType.SwitchToUnifiedPush -> stringResource(LocalizedString.setting_push_switch_button)
 
             PushSettingDialogType.FcmNotAvailable,
-            PushSettingDialogType.UnifiedPushNotAvailable -> stringResource(LocalizedString.gotIt)
+            PushSettingDialogType.UnifiedPushNotAvailable,
+            PushSettingDialogType.NoAccountSupportsUnifiedPush -> stringResource(LocalizedString.gotIt)
         },
         onNegativeClick = if (showNegativeButton) {
             { onCloseRequest() }
@@ -60,7 +65,9 @@ fun PushSettingChannelDialog(
             null
         },
         onPositiveClick = {
-            if (type == PushSettingDialogType.SwitchToUnifiedPush) {
+            if (type == PushSettingDialogType.NoAccountSupportsUnifiedPush) {
+                onCloseRequest()
+            } else if (type == PushSettingDialogType.SwitchToUnifiedPush) {
                 UnifiedPush.tryUseCurrentOrDefaultDistributor(context.extractActivity()!!) { success ->
                     when {
                         success -> onConfirmClick()

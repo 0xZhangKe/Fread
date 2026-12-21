@@ -9,6 +9,7 @@ import com.zhangke.framework.utils.appContext
 import com.zhangke.fread.activitypub.app.internal.push.notification.ActivityPubPushMessage
 import com.zhangke.fread.activitypub.app.internal.push.notification.PushNotificationManager
 import com.zhangke.fread.activitypub.app.internal.repo.account.ActivityPubLoggedAccountRepo
+import com.zhangke.fread.common.push.CryptoUtil
 import com.zhangke.fread.common.push.PushMessage
 import com.zhangke.fread.status.account.LoggedAccount
 import kotlinx.coroutines.CoroutineScope

@@ -1,8 +1,10 @@
 package com.zhangke.fread.common.repo
 
 import com.zhangke.framework.architect.http.sharedHttpClient
+import com.zhangke.framework.coroutines.runCatchingCancellable
 import com.zhangke.framework.utils.Log
 import io.ktor.client.call.body
+import io.ktor.client.plugins.expectSuccess
 import io.ktor.client.request.delete
 import io.ktor.client.request.post
 import io.ktor.http.takeFrom
@@ -24,9 +26,10 @@ class FreadPushRepo {
         deviceId: String,
         token: String,
     ): Result<Unit> {
-        return runCatching {
-            Log.d("PushManager") { "registerToRelay: $accountId, $deviceId, $token" }
+        return runCatchingCancellable {
+            Log.d("PushManager") { "registerToRelay: $accountId, $deviceId" }
             sharedHttpClient.post {
+                expectSuccess = true
                 url {
                     takeFrom(API_RELAY_TOKEN)
                     parameters.append("accountId", accountId)
@@ -35,21 +38,22 @@ class FreadPushRepo {
                 }
             }.body()
         }
+    }
 
-        suspend fun unregisterRelay(
-            accountId: String,
-            deviceId: String,
-        ): Result<Unit> {
-            return runCatching {
-                Log.d("PushManager") { "unregisterToRelay: $accountId, $deviceId, $token" }
-                sharedHttpClient.delete {
-                    url {
-                        takeFrom(API_RELAY_TOKEN)
-                        parameters.append("accountId", accountId)
-                        parameters.append("deviceId", deviceId)
-                    }
-                }.body()
-            }
+    suspend fun unregisterRelay(
+        accountId: String,
+        deviceId: String,
+    ): Result<Unit> {
+        return runCatchingCancellable {
+            Log.d("PushManager") { "unregisterToRelay: $accountId, $deviceId" }
+            sharedHttpClient.delete {
+                expectSuccess = true
+                url {
+                    takeFrom(API_RELAY_TOKEN)
+                    parameters.append("accountId", accountId)
+                    parameters.append("deviceId", deviceId)
+                }
+            }.body()
         }
     }
 }

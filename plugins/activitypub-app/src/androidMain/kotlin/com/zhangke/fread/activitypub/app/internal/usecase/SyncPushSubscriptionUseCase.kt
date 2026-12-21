@@ -1,6 +1,7 @@
 package com.zhangke.fread.activitypub.app.internal.usecase
 
 import com.zhangke.framework.utils.exceptionOrThrow
+import com.zhangke.fread.activitypub.app.internal.ext.encodedPushAccountId
 import com.zhangke.fread.activitypub.app.internal.ext.pushInstance
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.activitypub.app.internal.model.PushSettings
@@ -39,7 +40,7 @@ class SyncPushSubscriptionUseCase(
         }
         val endpointResult = channel.requestEndpoint(
             instance = account.pushInstance,
-            encodedAccountId = Base64.UrlSafe.encode(account.id.encodeToByteArray()),
+            encodedAccountId = account.id.encodedPushAccountId,
             deviceId = freadConfigManager.getDeviceId(),
             vapid = vapid,
         )

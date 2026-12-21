@@ -54,7 +54,12 @@ class ActivityPubPushManager(
 
     suspend fun onAccountLogout(account: ActivityPubLoggedAccount): Result<Unit> = mutex.withLock {
         val channelType = pushSettingRepo.getSelectedChannelType()
-        return removeSubscription(account.uri, channelType, quiteCall = true)
+        return removeSubscription(
+            accountUri = account.uri,
+            account = account,
+            channelType = channelType,
+            quiteCall = true,
+        )
     }
 
     suspend fun updatePushChannel(channelType: PushChannelType?, quiteCall: Boolean): Result<Unit> =

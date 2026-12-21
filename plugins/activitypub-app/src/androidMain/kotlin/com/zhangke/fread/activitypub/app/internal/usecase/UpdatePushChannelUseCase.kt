@@ -2,13 +2,16 @@ package com.zhangke.fread.activitypub.app.internal.usecase
 
 import com.zhangke.framework.utils.exceptionOrThrow
 import com.zhangke.fread.activitypub.app.ActivityPubAccountManager
+import com.zhangke.fread.activitypub.app.internal.ext.encodedPushAccountId
 import com.zhangke.fread.activitypub.app.internal.ext.pushInstance
 import com.zhangke.fread.activitypub.app.internal.push.PushChannelManager
 import com.zhangke.fread.activitypub.app.internal.push.PushSettingRepo
+import com.zhangke.fread.common.config.FreadConfigManager
 import com.zhangke.fread.common.push.PushChannelType
 
 class UpdatePushChannelUseCase(
     private val pushSettingRepo: PushSettingRepo,
+    private val freadConfigManager: FreadConfigManager,
     private val channelManager: PushChannelManager,
     private val accountManager: ActivityPubAccountManager,
     private val getAccountPushSettings: GetAccountPushSettingsUseCase,
@@ -63,7 +66,11 @@ class UpdatePushChannelUseCase(
         }
         if (oldChannelType != null) {
             accounts.forEach { account ->
-                channelManager.getChannel(oldChannelType)?.unregister(account.pushInstance)
+                channelManager.getChannel(oldChannelType)?.unregister(
+                    instance = account.pushInstance,
+                    encodedAccountId = account.id.encodedPushAccountId,
+                    deviceId = freadConfigManager.getDeviceId(),
+                )
             }
         }
         return Result.success(Unit)

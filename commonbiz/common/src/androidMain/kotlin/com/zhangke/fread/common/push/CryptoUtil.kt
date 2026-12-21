@@ -1,4 +1,4 @@
-package com.zhangke.fread.activitypub.app.internal.push
+package com.zhangke.fread.common.push
 
 import android.util.Base64
 import java.io.ByteArrayOutputStream
@@ -90,7 +90,9 @@ object CryptoUtil {
     }
 
     fun decryptData(
-        keys: PushInfo,
+        privateKey: String,
+        publicKey: String,
+        authKey: String,
         serverPublicKeyEncoded: String,
         encryptionSalt: String,
         contentEncoding: String,
@@ -102,10 +104,10 @@ object CryptoUtil {
 
         val keyFactory = KeyFactory.getInstance("EC")
         val formalPrivateKey = keyFactory.generatePrivate(
-            PKCS8EncodedKeySpec(Base64.decode(keys.privateKey, base64Flag))
+            PKCS8EncodedKeySpec(Base64.decode(privateKey, base64Flag))
         )
         val publicKey = keyFactory.generatePublic(
-            X509EncodedKeySpec(Base64.decode(keys.publicKey, base64Flag))
+            X509EncodedKeySpec(Base64.decode(publicKey, base64Flag))
         )
 
         val keyAgreement = KeyAgreement.getInstance("ECDH")
@@ -114,7 +116,7 @@ object CryptoUtil {
         val sharedSecret = keyAgreement.generateSecret()
 
         val secondSaltInfo = "Content-Encoding: auth\u0000".toByteArray(StandardCharsets.UTF_8)
-        val authKey = Base64.decode(keys.authKey, base64Flag)
+        val authKey = Base64.decode(authKey, base64Flag)
         val secondSalt: ByteArray = deriveKey(authKey, sharedSecret, secondSaltInfo, 32)
         val keyInfo: ByteArray = info(contentEncoding, publicKey, serverKey)
         val key = deriveKey(salt, secondSalt, keyInfo, 16)

@@ -15,7 +15,7 @@ class UnifiedPushChannel : PushChannel {
         return UnifiedPushUtils.isAvailable(context)
     }
 
-    override fun requestEndpoint(
+    override suspend fun requestEndpoint(
         instance: String,
         encodedAccountId: String,
         deviceId: String,
@@ -54,7 +54,11 @@ class UnifiedPushChannel : PushChannel {
         }
     }
 
-    override suspend fun unregister(instance: String): Result<Unit> {
+    override suspend fun unregister(
+        instance: String,
+        encodedAccountId: String?,
+        deviceId: String,
+    ): Result<Unit> {
         return runCatching {
             UnifiedPush.unregister(appContext, instance)
         }

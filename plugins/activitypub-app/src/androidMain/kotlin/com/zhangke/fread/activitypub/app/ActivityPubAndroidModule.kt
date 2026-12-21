@@ -9,12 +9,20 @@ import com.zhangke.fread.activitypub.app.internal.db.status.ActivityPubStatusRea
 import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushEventReceiver
 import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushManager
 import com.zhangke.fread.activitypub.app.internal.push.OldVersionActivityPubPushManager
+import com.zhangke.fread.activitypub.app.internal.push.PushChannelManager
 import com.zhangke.fread.activitypub.app.internal.push.PushInfoDatabase
 import com.zhangke.fread.activitypub.app.internal.push.PushInfoRepo
 import com.zhangke.fread.activitypub.app.internal.push.PushSettingRepo
 import com.zhangke.fread.activitypub.app.internal.push.notification.PushNotificationManager
 import com.zhangke.fread.activitypub.app.internal.screen.push.PushSettingViewModel
 import com.zhangke.fread.activitypub.app.internal.screen.push.setting.PushAccountSettingsViewModel
+import com.zhangke.fread.activitypub.app.internal.usecase.BuildAccountPushSettingsUseCase
+import com.zhangke.fread.activitypub.app.internal.usecase.GetAccountPushSettingsUseCase
+import com.zhangke.fread.activitypub.app.internal.usecase.GetOrSelectDefaultChannelUseCase
+import com.zhangke.fread.activitypub.app.internal.usecase.HandleNewEndpointUseCase
+import com.zhangke.fread.activitypub.app.internal.usecase.RemoveSubscriptionUseCase
+import com.zhangke.fread.activitypub.app.internal.usecase.SyncPushSubscriptionUseCase
+import com.zhangke.fread.activitypub.app.internal.usecase.UpdatePushChannelUseCase
 import com.zhangke.fread.common.push.PushEventReceiver
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
@@ -84,6 +92,15 @@ actual fun Module.createPlatformModule() {
     singleOf(::PushInfoRepo)
     factoryOf(::PushNotificationManager)
     factoryOf(::OldVersionActivityPubPushManager)
+
+    factoryOf(::GetAccountPushSettingsUseCase)
+    factoryOf(::BuildAccountPushSettingsUseCase)
+    factoryOf(::SyncPushSubscriptionUseCase)
+    factoryOf(::GetOrSelectDefaultChannelUseCase)
+    factoryOf(::UpdatePushChannelUseCase)
+    factoryOf(::RemoveSubscriptionUseCase)
+    factoryOf(::HandleNewEndpointUseCase)
+    factoryOf(::PushChannelManager)
 
     factoryOf(::ActivityPubPushEventReceiver) bind PushEventReceiver::class
 }

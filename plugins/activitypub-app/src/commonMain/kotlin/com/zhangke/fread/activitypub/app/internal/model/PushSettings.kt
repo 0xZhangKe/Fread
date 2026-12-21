@@ -119,6 +119,15 @@ data class PushSettings(
             }
         }
 
+        fun toApiName(): String {
+            return when (this) {
+                All -> "all"
+                Followed -> "followed"
+                Follower -> "follower"
+                None -> "none"
+            }
+        }
+
         companion object {
 
             fun fromApiName(name: String): Policy {

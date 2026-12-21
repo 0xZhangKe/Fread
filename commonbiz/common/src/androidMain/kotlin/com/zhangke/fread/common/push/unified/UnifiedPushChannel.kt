@@ -54,6 +54,9 @@ class UnifiedPushChannel : PushChannel {
         }
     }
 
-    override suspend fun unregister(instance: String): Result<Unit> =
-        Result.failure(Exception("not implemented"))
+    override suspend fun unregister(instance: String): Result<Unit> {
+        return runCatching {
+            UnifiedPush.unregister(appContext, instance)
+        }
+    }
 }

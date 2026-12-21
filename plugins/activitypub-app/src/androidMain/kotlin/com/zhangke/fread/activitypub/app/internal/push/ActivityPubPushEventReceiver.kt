@@ -4,7 +4,6 @@ import com.zhangke.fread.common.push.PushChannelType
 import com.zhangke.fread.common.push.PushEndpoint
 import com.zhangke.fread.common.push.PushEventReceiver
 import org.koin.core.context.GlobalContext
-import org.unifiedpush.android.connector.data.PushMessage
 
 class ActivityPubPushEventReceiver : PushEventReceiver {
 
@@ -13,17 +12,18 @@ class ActivityPubPushEventReceiver : PushEventReceiver {
     }
 
     override fun onMessage(
-        message: PushMessage,
-        instance: String
+        instance: String,
+        content: ByteArray,
+        decrypted: Boolean,
     ) {
-        TODO("Not yet implemented")
+
     }
 
     override suspend fun onNewEndpoint(
         instance: String,
-        endpoint: PushEndpoint
+        endpoint: PushEndpoint,
     ) {
-        TODO("Not yet implemented")
+        pushManager.onNewEndpoint(instance, endpoint)
     }
 
     override suspend fun onEndpointRequestFailed(

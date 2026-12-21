@@ -79,7 +79,7 @@ class PushSettingViewModel(
     fun onPushChannelSelect(channel: PushChannelType?) {
         launchInViewModel {
             uiState.update { it.copy(pageLoadingDialogVisible = true) }
-            pushManager.updatePushChannel(channel)
+            pushManager.updatePushChannel(channel, false)
                 .onSuccess {
                     uiState.update {
                         it.copy(

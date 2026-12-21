@@ -1,10 +1,12 @@
 package com.zhangke.fread.common.push
 
-import org.unifiedpush.android.connector.data.PushMessage
-
 interface PushEventReceiver {
 
-    fun onMessage(message: PushMessage, instance: String)
+    fun onMessage(
+        instance: String,
+        content: ByteArray,
+        decrypted: Boolean,
+    )
 
     suspend fun onNewEndpoint(
         instance: String,
@@ -23,15 +25,9 @@ interface PushEventReceiver {
     )
 }
 
-sealed interface PushEndpoint {
-
-    data class Fcm(
-        val token: String,
-    ) : PushEndpoint
-
-    data class Unified(
-        val url: String,
-        val p256dh: String,
-        val auth: String,
-    ) : PushEndpoint
-}
+data class PushEndpoint(
+    val channelType: PushChannelType,
+    val url: String,
+    val p256dh: String,
+    val auth: String,
+)

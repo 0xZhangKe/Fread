@@ -23,7 +23,13 @@ class UnifiedPushService : PushService() {
         message: PushMessage,
         instance: String
     ) {
-        receivers.onEach { it.onMessage(message = message, instance = instance) }
+        receivers.onEach {
+            it.onMessage(
+                instance = instance,
+                content = message.content,
+                decrypted = message.decrypted,
+            )
+        }
     }
 
     override fun onNewEndpoint(
@@ -36,7 +42,8 @@ class UnifiedPushService : PushService() {
             return
         }
 
-        val pushEndpoint = com.zhangke.fread.common.push.PushEndpoint.Unified(
+        val pushEndpoint = com.zhangke.fread.common.push.PushEndpoint(
+            channelType = PushChannelType.UNIFIED,
             url = endpoint.url,
             p256dh = keys.pubKey,
             auth = keys.auth,

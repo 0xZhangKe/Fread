@@ -1,7 +1,6 @@
 package com.zhangke.fread.activitypub.app.internal.usecase
 
 import com.zhangke.framework.utils.exceptionOrThrow
-import com.zhangke.fread.activitypub.app.internal.ext.encodedPushAccountId
 import com.zhangke.fread.activitypub.app.internal.ext.pushInstance
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.activitypub.app.internal.model.PushSettings
@@ -11,7 +10,6 @@ import com.zhangke.fread.activitypub.app.internal.repo.platform.ActivityPubPlatf
 import com.zhangke.fread.common.config.FreadConfigManager
 import com.zhangke.fread.common.push.PushChannelType
 import com.zhangke.fread.common.push.unified.UnifiedPushChannel
-import kotlin.io.encoding.Base64
 
 class SyncPushSubscriptionUseCase(
     private val pushChannelManager: PushChannelManager,
@@ -40,7 +38,6 @@ class SyncPushSubscriptionUseCase(
         }
         val endpointResult = channel.requestEndpoint(
             instance = account.pushInstance,
-            encodedAccountId = account.id.encodedPushAccountId,
             deviceId = freadConfigManager.getDeviceId(),
             vapid = vapid,
         )

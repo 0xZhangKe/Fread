@@ -3,6 +3,7 @@ package com.zhangke.fread.common.repo
 import com.zhangke.framework.architect.http.sharedHttpClient
 import com.zhangke.framework.coroutines.runCatchingCancellable
 import com.zhangke.framework.utils.Log
+import com.zhangke.fread.commonbiz.Res
 import io.ktor.client.call.body
 import io.ktor.client.plugins.expectSuccess
 import io.ktor.client.request.delete
@@ -13,12 +14,14 @@ class FreadPushRepo {
 
     companion object {
 
-        private const val ENDPOINT_URL = "https://api.fread.xyz/push/relay/send"
-        private const val API_RELAY_TOKEN = "https://api.fread.xyz/push/relay/token"
+        private const val BASE_URL = "https://api.fread.xyz/push"
+        private const val ENDPOINT_URL = "$BASE_URL/relay/send"
+        private const val API_RELAY_TOKEN = "$BASE_URL/relay/token"
+        private const val API_RELAY_TOKEN_REFRESH = "$BASE_URL/relay/token/refresh"
     }
 
-    fun getEndpointUrl(encodedAccountId: String, deviceId: String): String {
-        return "$ENDPOINT_URL/$deviceId/$encodedAccountId"
+    fun getEndpointUrl(encodedInstance: String, deviceId: String): String {
+        return "$ENDPOINT_URL/$deviceId/$encodedInstance"
     }
 
     suspend fun registerRelay(
@@ -41,17 +44,34 @@ class FreadPushRepo {
     }
 
     suspend fun unregisterRelay(
-        accountId: String,
+        encodedInstance: String,
         deviceId: String,
     ): Result<Unit> {
         return runCatchingCancellable {
-            Log.d("PushManager") { "unregisterToRelay: $accountId, $deviceId" }
+            Log.d("PushManager") { "unregisterToRelay: $encodedInstance, $deviceId" }
             sharedHttpClient.delete {
                 expectSuccess = true
                 url {
                     takeFrom(API_RELAY_TOKEN)
-                    parameters.append("accountId", accountId)
+                    parameters.append("accountId", encodedInstance)
                     parameters.append("deviceId", deviceId)
+                }
+            }.body()
+        }
+    }
+
+    suspend fun refreshToken(
+        deviceId: String,
+        token: String,
+    ): Result<Unit> {
+        return runCatchingCancellable {
+            Log.d("PushManager") { "refreshToken: $deviceId" }
+            sharedHttpClient.post {
+                expectSuccess = true
+                url {
+                    takeFrom(API_RELAY_TOKEN_REFRESH)
+                    parameters.append("deviceId", deviceId)
+                    parameters.append("token", token)
                 }
             }.body()
         }

@@ -3,7 +3,6 @@ package com.zhangke.fread.activitypub.app.internal.usecase
 import com.zhangke.framework.utils.exceptionOrThrow
 import com.zhangke.fread.activitypub.app.ActivityPubAccountManager
 import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubClientManager
-import com.zhangke.fread.activitypub.app.internal.ext.encodedPushAccountId
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.activitypub.app.internal.push.PushChannelManager
 import com.zhangke.fread.activitypub.app.internal.push.PushSettingRepo
@@ -39,7 +38,6 @@ class RemoveSubscriptionUseCase(
         channelType?.let { pushChannelManager.getChannel(it) }
             ?.unregister(
                 instance = accountUri.toString(),
-                encodedAccountId = fixedAccount?.id?.encodedPushAccountId,
                 deviceId = freadConfigManager.getDeviceId(),
             )
         return Result.success(Unit)

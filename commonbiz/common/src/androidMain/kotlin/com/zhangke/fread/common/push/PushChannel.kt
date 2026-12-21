@@ -10,14 +10,12 @@ interface PushChannel {
 
     suspend fun requestEndpoint(
         instance: String,
-        encodedAccountId: String,
         deviceId: String,
         vapid: String?,
     ): Result<Unit>
 
     suspend fun unregister(
         instance: String,
-        encodedAccountId: String?,
         deviceId: String,
     ): Result<Unit>
 }

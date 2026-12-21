@@ -17,7 +17,6 @@ class UnifiedPushChannel : PushChannel {
 
     override suspend fun requestEndpoint(
         instance: String,
-        encodedAccountId: String,
         deviceId: String,
         vapid: String?,
     ): Result<Unit> {
@@ -56,7 +55,6 @@ class UnifiedPushChannel : PushChannel {
 
     override suspend fun unregister(
         instance: String,
-        encodedAccountId: String?,
         deviceId: String,
     ): Result<Unit> {
         return runCatching {

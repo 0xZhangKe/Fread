@@ -2,7 +2,6 @@ package com.zhangke.fread.activitypub.app.internal.usecase
 
 import com.zhangke.framework.utils.exceptionOrThrow
 import com.zhangke.fread.activitypub.app.ActivityPubAccountManager
-import com.zhangke.fread.activitypub.app.internal.ext.encodedPushAccountId
 import com.zhangke.fread.activitypub.app.internal.ext.pushInstance
 import com.zhangke.fread.activitypub.app.internal.push.PushChannelManager
 import com.zhangke.fread.activitypub.app.internal.push.PushSettingRepo
@@ -68,7 +67,6 @@ class UpdatePushChannelUseCase(
             accounts.forEach { account ->
                 channelManager.getChannel(oldChannelType)?.unregister(
                     instance = account.pushInstance,
-                    encodedAccountId = account.id.encodedPushAccountId,
                     deviceId = freadConfigManager.getDeviceId(),
                 )
             }

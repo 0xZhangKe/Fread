@@ -2,7 +2,6 @@ package com.zhangke.fread.activitypub.app.internal.usecase
 
 import com.zhangke.fread.activitypub.app.ActivityPubAccountManager
 import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubClientManager
-import com.zhangke.fread.activitypub.app.internal.ext.encodedPushAccountId
 import com.zhangke.fread.activitypub.app.internal.ext.toEntity
 import com.zhangke.fread.activitypub.app.internal.push.PushChannelManager
 import com.zhangke.fread.activitypub.app.internal.uri.isActivityPubUri
@@ -36,7 +35,6 @@ class HandleNewEndpointUseCase(
             pushChannelManager.getChannel(endpoint.channelType)
                 ?.unregister(
                     instance = instance,
-                    encodedAccountId = account.id.encodedPushAccountId,
                     deviceId = freadConfigManager.getDeviceId(),
                 )
             return

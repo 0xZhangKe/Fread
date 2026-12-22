@@ -46,6 +46,8 @@ class ActivityPubPushEventReceiver : PushEventReceiver {
         val accountUri = FormalUri.from(instance) ?: return
         if (!accountUri.isActivityPubUri) return
         scope.launch {
+            if (!pushManager.isPushEnabled()) return@launch
+            if (!pushManager.isAccountPushEnabled(accountUri.toString())) return@launch
             val account = accountManager.getAccount(accountUri) ?: return@launch
             val message = runCatchingCancellable {
                 convertDataToNotification(content.decodeToString(), account)

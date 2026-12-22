@@ -64,6 +64,7 @@ class PushAccountSettingsViewModel(
             pushManager.updatePushSettings(
                 account = account,
                 settings = pushSettings,
+                enabled = pushSettings != null,
                 quiteCall = false,
             ).onSuccess {
                 uiState.update { it.copy(pageLoadingDialogVisible = false) }

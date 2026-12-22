@@ -1,5 +1,7 @@
 package com.zhangke.fread.activitypub.app.internal.push
 
+import com.zhangke.fread.activitypub.app.internal.db.push.AccountPushPreferenceDao
+import com.zhangke.fread.activitypub.app.internal.db.push.AccountPushPreferenceEntity
 import com.zhangke.fread.activitypub.app.internal.db.push.PushEndpointDao
 import com.zhangke.fread.activitypub.app.internal.db.push.PushEndpointEntity
 import com.zhangke.fread.activitypub.app.internal.db.push.PushSettingDao
@@ -15,6 +17,7 @@ class PushSettingRepo(
 ) {
 
     companion object {
+        private const val KEY_PUSH_ENABLED = "push_enabled"
         private const val KEY_SELECTED_PUSH_CHANNEL = "selected_push_channel"
     }
 
@@ -22,17 +25,46 @@ class PushSettingRepo(
 
     private val pushEndpointDao: PushEndpointDao = pushSettingDatabases.getEndpointDao()
 
+    private val accountPushPreferenceDao: AccountPushPreferenceDao =
+        pushSettingDatabases.getAccountPushPreferenceDao()
+
+    suspend fun isPushEnabled(): Boolean {
+        return configManager.getBoolean(KEY_PUSH_ENABLED) != false
+    }
+
+    suspend fun updatePushEnabled(enabled: Boolean) {
+        configManager.putBoolean(KEY_PUSH_ENABLED, enabled)
+    }
+
+    suspend fun updateChannelSetting(enabled: Boolean, channelType: PushChannelType? = null) {
+        updatePushEnabled(enabled)
+        if (enabled && channelType != null) {
+            updateChannelType(channelType)
+        }
+    }
+
     suspend fun getSelectedChannelType(): PushChannelType? {
+        if (!isPushEnabled()) return null
         val selectedChannel = configManager.getString(KEY_SELECTED_PUSH_CHANNEL)
         return PushChannelType.entries.find { it.name == selectedChannel }
     }
 
-    suspend fun updateChannelType(selectedChannel: PushChannelType?) {
-        if (selectedChannel == null) {
-            configManager.removeKey(KEY_SELECTED_PUSH_CHANNEL)
-            return
-        }
+    suspend fun updateChannelType(selectedChannel: PushChannelType) {
         configManager.putString(KEY_SELECTED_PUSH_CHANNEL, selectedChannel.name)
+    }
+
+    suspend fun isAccountPushEnabled(accountUri: String): Boolean {
+        return accountPushPreferenceDao.getEnabled(accountUri) ?: true
+    }
+
+    suspend fun updateAccountPushEnabled(accountUri: String, enabled: Boolean) {
+        accountPushPreferenceDao.insert(
+            AccountPushPreferenceEntity(accountUri = accountUri, enabled = enabled)
+        )
+    }
+
+    suspend fun deleteAccountPushPreference(accountUri: String) {
+        accountPushPreferenceDao.deleteByAccountUri(accountUri)
     }
 
     suspend fun getPushSetting(accountUri: String): PushSettings? {

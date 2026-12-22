@@ -1,7 +1,6 @@
 package com.zhangke.fread.activitypub.app.internal.push
 
 import android.content.Context
-import com.zhangke.framework.utils.exceptionOrThrow
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.activitypub.app.internal.model.PushSettings
 import com.zhangke.fread.activitypub.app.internal.usecase.BuildAccountPushSettingsUseCase
@@ -33,22 +32,33 @@ class ActivityPubPushManager(
 
     private val mutex = Mutex()
 
-    suspend fun getCurrentChannel(): PushChannelType? {
+    suspend fun getCurrentChannel(): PushChannelType? = mutex.withLock {
         return pushChannelManager.getCurrentChannel()
     }
 
-    suspend fun onAccountLogin(account: ActivityPubLoggedAccount): Result<Unit> = mutex.withLock {
+    suspend fun isPushEnabled(): Boolean = mutex.withLock {
+        return pushSettingRepo.isPushEnabled()
+    }
+
+    suspend fun updatePushEnabled(enabled: Boolean) = mutex.withLock {
+        pushSettingRepo.updatePushEnabled(enabled)
+    }
+
+    suspend fun onAccountLogin(account: ActivityPubLoggedAccount) = mutex.withLock {
+        if (!pushSettingRepo.isPushEnabled()) {
+            return@withLock
+        }
         val channelResult = getOrSelectDefaultChannel()
         if (channelResult.isFailure) {
-            return Result.failure(channelResult.exceptionOrThrow())
+            return@withLock
         }
         val channel = channelResult.getOrThrow()
         val pushSettingsResult = buildAccountPushSettings(account)
         if (pushSettingsResult.isFailure) {
-            return Result.failure(pushSettingsResult.exceptionOrThrow())
+            return@withLock
         }
         val pushSettings = pushSettingsResult.getOrThrow()
-        return syncPushSubscription(
+        syncPushSubscription(
             account = account,
             channel = channel.type,
             settings = pushSettings,
@@ -73,10 +83,12 @@ class ActivityPubPushManager(
     suspend fun updatePushSettings(
         account: ActivityPubLoggedAccount,
         settings: PushSettings?,
+        enabled: Boolean,
         quiteCall: Boolean,
     ): Result<Unit> = mutex.withLock {
+        updateAccountPushEnabled(account.uri.toString(), enabled)
         val channelType = pushSettingRepo.getSelectedChannelType()
-        if (settings == null) {
+        if (!enabled || settings == null) {
             return removeSubscription(account.uri, channelType, quiteCall)
         }
         if (channelType == null) {
@@ -95,6 +107,18 @@ class ActivityPubPushManager(
 
     suspend fun buildPushSettings(account: ActivityPubLoggedAccount): Result<PushSettings> {
         return buildAccountPushSettings(account)
+    }
+
+    suspend fun isAccountPushEnabled(accountUri: String): Boolean = mutex.withLock {
+        return pushSettingRepo.isAccountPushEnabled(accountUri)
+    }
+
+    suspend fun updateAccountPushEnabled(accountUri: String, enabled: Boolean) = mutex.withLock {
+        pushSettingRepo.updateAccountPushEnabled(accountUri, enabled)
+    }
+
+    suspend fun deleteAccountPushPreference(accountUri: String) = mutex.withLock {
+        pushSettingRepo.deleteAccountPushPreference(accountUri)
     }
 
     fun isFcmAvailable(context: Context): Boolean {

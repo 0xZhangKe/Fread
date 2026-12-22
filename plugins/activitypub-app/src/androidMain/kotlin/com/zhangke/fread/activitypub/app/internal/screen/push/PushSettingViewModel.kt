@@ -37,13 +37,9 @@ class PushSettingViewModel(
     init {
         loadAccountPushSettings()
         launchInViewModel {
-            val channel = pushManager.getCurrentChannel()
             val fcmAvailable = pushManager.isFcmAvailable(appContext)
             uiState.update {
-                it.copy(
-                    selectChannelType = channel,
-                    fcmAvailable = fcmAvailable,
-                )
+                it.copy(fcmAvailable = fcmAvailable)
             }
         }
     }
@@ -56,9 +52,12 @@ class PushSettingViewModel(
     private fun loadAccountPushSettings() {
         uiState.update { it.copy(pageLoadingState = LoadState.loading()) }
         launchInViewModel {
+            val enabled = pushManager.isPushEnabled()
+            val channel = pushManager.getCurrentChannel()?.takeIf { enabled }
+            uiState.update { it.copy(selectChannelType = channel) }
             val allAccounts = accountManager.getAllLoggedAccount()
             val allResults = allAccounts.map {
-                async { getAccountPushSettings(it) }
+                async { getAccountPushSettings(it, enabled) }
             }.awaitAll()
             if (allResults.any { it.isFailure }) {
                 if (allResults.none { it.isSuccess }) {
@@ -96,12 +95,25 @@ class PushSettingViewModel(
         }
     }
 
-    private suspend fun getAccountPushSettings(account: ActivityPubLoggedAccount): Result<PushAccountSettingUiState> {
+    private suspend fun getAccountPushSettings(
+        account: ActivityPubLoggedAccount,
+        globalPushEnabled: Boolean,
+    ): Result<PushAccountSettingUiState> {
+        val enabled = pushManager.isAccountPushEnabled(account.uri.toString())
         val instanceResult = platformRepo.getInstanceEntity(account.baseUrl)
         if (instanceResult.isFailure) {
             return Result.failure(instanceResult.exceptionOrThrow())
         }
         val isSupportUnifiedPush = instanceResult.getOrThrow().isSupportUnifiedPush
+        if (!globalPushEnabled || !enabled) {
+            return Result.success(
+                PushAccountSettingUiState(
+                    account = account,
+                    isSupportUnifiedPushChannel = isSupportUnifiedPush,
+                    pushSettingsState = PushAccountSettingState.TurnOff,
+                )
+            )
+        }
         return pushManager.getPushSettings(account)
             .map { pushSettings ->
                 PushAccountSettingUiState(

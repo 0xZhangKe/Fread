@@ -17,21 +17,23 @@ class UpdatePushChannelUseCase(
 ) {
 
     suspend operator fun invoke(channelType: PushChannelType?, quiteCall: Boolean): Result<Unit> {
+        val oldEnabledPush = pushSettingRepo.isPushEnabled()
         val oldChannelType = pushSettingRepo.getSelectedChannelType()
-        if (oldChannelType == channelType) {
+        val enablePush = channelType != null
+        if (oldEnabledPush == enablePush && oldChannelType == channelType) {
             return Result.success(Unit)
         }
         val accounts = accountManager.getAllLoggedAccount()
         if (accounts.isEmpty()) {
-            pushSettingRepo.updateChannelType(channelType)
+            pushSettingRepo.updateChannelSetting(enablePush, channelType)
             return Result.success(Unit)
         }
-        if (channelType == null) {
+        if (!enablePush) {
             val results = accounts.map { removeSubscription(it.uri, oldChannelType, quiteCall) }
             if (results.all { it.isFailure }) {
                 return Result.failure(IllegalStateException("Failed to remove push subscription for all accounts"))
             }
-            pushSettingRepo.updateChannelType(channelType)
+            pushSettingRepo.updateChannelSetting(false, null)
             return Result.success(Unit)
         }
         val accountAndSettings = accounts.mapNotNull { account ->
@@ -46,7 +48,7 @@ class UpdatePushChannelUseCase(
                 account to settings
             }
         }
-        pushSettingRepo.updateChannelType(channelType)
+        pushSettingRepo.updateChannelSetting(true, channelType)
         if (accountAndSettings.isEmpty()) {
             return Result.success(Unit)
         }
@@ -58,7 +60,7 @@ class UpdatePushChannelUseCase(
             )
         }
         if (results.all { it.isFailure }) {
-            pushSettingRepo.updateChannelType(oldChannelType)
+            pushSettingRepo.updateChannelSetting(oldEnabledPush, oldChannelType)
             return Result.failure(IllegalStateException("Failed to update push channel for all accounts"))
         }
         if (oldChannelType != null) {

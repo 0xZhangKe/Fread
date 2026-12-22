@@ -4,8 +4,6 @@ import com.zhangke.fread.activitypub.app.ActivityPubAccountManager
 import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubClientManager
 import com.zhangke.fread.activitypub.app.internal.ext.toEntity
 import com.zhangke.fread.activitypub.app.internal.push.PushChannelManager
-import com.zhangke.fread.activitypub.app.internal.uri.isActivityPubUri
-import com.zhangke.fread.common.config.FreadConfigManager
 import com.zhangke.fread.common.push.PushEndpoint
 import com.zhangke.fread.status.uri.FormalUri
 
@@ -15,12 +13,9 @@ class HandleNewEndpointUseCase(
     private val getPushSettings: GetAccountPushSettingsUseCase,
     private val pushChannelManager: PushChannelManager,
     private val removeSubscription: RemoveSubscriptionUseCase,
-    private val freadConfigManager: FreadConfigManager,
 ) {
 
-    suspend operator fun invoke(instance: String, endpoint: PushEndpoint) {
-        val accountUri = FormalUri.from(instance) ?: return
-        if (!accountUri.isActivityPubUri) return
+    suspend operator fun invoke(accountUri: FormalUri, endpoint: PushEndpoint) {
         val currentChannelType = pushChannelManager.getCurrentChannel()
         val account = accountManager.getAccount(accountUri)
         if (currentChannelType == null || account == null) {
@@ -33,10 +28,7 @@ class HandleNewEndpointUseCase(
         }
         if (endpoint.channelType != currentChannelType) {
             pushChannelManager.getChannel(endpoint.channelType)
-                ?.unregister(
-                    instance = instance,
-                    deviceId = freadConfigManager.getDeviceId(),
-                )
+                ?.unregister(accountUri.toString())
             return
         }
         val setting = getPushSettings(account).getOrElse { return } ?: return

@@ -1,8 +1,11 @@
 package com.zhangke.fread.common.push
 
+import android.content.Context
+
 interface PushEventReceiver {
 
     fun onMessage(
+        context: Context,
         instance: String,
         content: ByteArray,
         decrypted: Boolean,

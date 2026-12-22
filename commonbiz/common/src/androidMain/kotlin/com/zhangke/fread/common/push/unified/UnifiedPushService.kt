@@ -21,10 +21,11 @@ class UnifiedPushService : PushService() {
 
     override fun onMessage(
         message: PushMessage,
-        instance: String
+        instance: String,
     ) {
         receivers.onEach {
             it.onMessage(
+                context = this,
                 instance = instance,
                 content = message.content,
                 decrypted = message.decrypted,

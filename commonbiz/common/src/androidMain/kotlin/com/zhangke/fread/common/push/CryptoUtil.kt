@@ -97,10 +97,13 @@ object CryptoUtil {
         encryptionSalt: String,
         contentEncoding: String,
         data: ByteArray,
-    ): String {
+    ): ByteArray {
+        require(contentEncoding == "aesgcm") { "Unsupported Web Push content encoding" }
         val base64Flag = Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING
         val salt = encryptionSalt.decodeBase64()
-        val serverKey = deserializeRawPublicKey(serverPublicKeyEncoded.decodeBase64())!!
+        val serverKey = requireNotNull(deserializeRawPublicKey(serverPublicKeyEncoded.decodeBase64())) {
+            "Invalid Web Push server public key"
+        }
 
         val keyFactory = KeyFactory.getInstance("EC")
         val formalPrivateKey = keyFactory.generatePrivate(
@@ -127,8 +130,17 @@ object CryptoUtil {
         val aesKey = SecretKeySpec(key, "AES")
         val iv = GCMParameterSpec(128, nonce)
         cipher.init(Cipher.DECRYPT_MODE, aesKey, iv)
-        val decrypted = cipher.doFinal(data)
-        return String(decrypted, 2, decrypted.size - 2, StandardCharsets.UTF_8)
+        return removeAesGcmPadding(cipher.doFinal(data))
+    }
+
+    internal fun removeAesGcmPadding(record: ByteArray): ByteArray {
+        // Legacy aesgcm records start with a big-endian uint16 followed by that many zero bytes.
+        require(record.size >= 2) { "Missing aesgcm padding length" }
+        val paddingLength = ((record[0].toInt() and 0xff) shl 8) or (record[1].toInt() and 0xff)
+        val contentOffset = 2 + paddingLength
+        require(contentOffset <= record.size) { "Invalid aesgcm padding length" }
+        require((2 until contentOffset).all { record[it] == 0.toByte() }) { "Invalid aesgcm padding" }
+        return record.copyOfRange(contentOffset, record.size)
     }
 
     private fun String.decodeBase64(): ByteArray {

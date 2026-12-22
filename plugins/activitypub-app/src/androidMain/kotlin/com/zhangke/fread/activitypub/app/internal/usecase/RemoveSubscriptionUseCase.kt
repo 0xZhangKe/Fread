@@ -6,7 +6,6 @@ import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubClientManager
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.activitypub.app.internal.push.PushChannelManager
 import com.zhangke.fread.activitypub.app.internal.push.PushSettingRepo
-import com.zhangke.fread.common.config.FreadConfigManager
 import com.zhangke.fread.common.push.PushChannelType
 import com.zhangke.fread.status.uri.FormalUri
 
@@ -15,7 +14,6 @@ class RemoveSubscriptionUseCase(
     private val pushSettingRepo: PushSettingRepo,
     private val pushChannelManager: PushChannelManager,
     private val accountManager: ActivityPubAccountManager,
-    private val freadConfigManager: FreadConfigManager,
 ) {
 
     suspend operator fun invoke(
@@ -36,10 +34,7 @@ class RemoveSubscriptionUseCase(
         }
         pushSettingRepo.deletePushSetting(accountUri.toString())
         channelType?.let { pushChannelManager.getChannel(it) }
-            ?.unregister(
-                instance = accountUri.toString(),
-                deviceId = freadConfigManager.getDeviceId(),
-            )
+            ?.unregister(accountUri.toString())
         return Result.success(Unit)
     }
 

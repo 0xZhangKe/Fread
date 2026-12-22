@@ -39,12 +39,14 @@ actual class ActivityPubPushMessageReceiverHelper : KoinComponent {
                 accountRepo.queryAll().firstOrNull { it.userId == accountId } ?: return@launch
             val pushMessage = try {
                 CryptoUtil.decryptData(
-                    keys = info,
+                    privateKey = info.privateKey,
+                    publicKey = info.publicKey,
+                    authKey = info.authKey,
                     serverPublicKeyEncoded = message.cryptoKey,
                     data = Base64.decode(message.messageData),
                     encryptionSalt = message.encryption,
                     contentEncoding = message.contentEncoding,
-                ).let { convertDataToNotification(it, account) }
+                ).let { convertDataToNotification(it.decodeToString(), account) }
             } catch (e: Throwable) {
                 Log.d("PushManager", "decrypted data error: ${e.stackTraceToString()}")
                 null

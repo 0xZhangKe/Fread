@@ -7,7 +7,6 @@ import com.zhangke.fread.activitypub.app.internal.model.PushSettings
 import com.zhangke.fread.activitypub.app.internal.push.PushChannelManager
 import com.zhangke.fread.activitypub.app.internal.push.PushSettingRepo
 import com.zhangke.fread.activitypub.app.internal.repo.platform.ActivityPubPlatformRepo
-import com.zhangke.fread.common.config.FreadConfigManager
 import com.zhangke.fread.common.push.PushChannelType
 import com.zhangke.fread.common.push.unified.UnifiedPushChannel
 
@@ -15,7 +14,6 @@ class SyncPushSubscriptionUseCase(
     private val pushChannelManager: PushChannelManager,
     private val pushSettingRepo: PushSettingRepo,
     private val platformRepo: ActivityPubPlatformRepo,
-    private val freadConfigManager: FreadConfigManager,
 ) {
 
     suspend operator fun invoke(
@@ -38,7 +36,6 @@ class SyncPushSubscriptionUseCase(
         }
         val endpointResult = channel.requestEndpoint(
             instance = account.pushInstance,
-            deviceId = freadConfigManager.getDeviceId(),
             vapid = vapid,
         )
         if (endpointResult.isFailure) {

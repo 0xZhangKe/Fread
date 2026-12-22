@@ -17,7 +17,6 @@ class UnifiedPushChannel : PushChannel {
 
     override suspend fun requestEndpoint(
         instance: String,
-        deviceId: String,
         vapid: String?,
     ): Result<Unit> {
         if (!isAvailable(appContext)) {
@@ -38,9 +37,7 @@ class UnifiedPushChannel : PushChannel {
     }
 
     fun ensureDistributorSelected(): Boolean {
-        if (UnifiedPush.getSavedDistributor(appContext) != null) {
-            return true
-        }
+        if (UnifiedPush.getSavedDistributor(appContext) != null) return true
         return when (val distributor = UnifiedPush.resolveDefaultDistributor(appContext)) {
             is ResolvedDistributor.Found -> {
                 UnifiedPush.saveDistributor(appContext, distributor.packageName)
@@ -55,7 +52,6 @@ class UnifiedPushChannel : PushChannel {
 
     override suspend fun unregister(
         instance: String,
-        deviceId: String,
     ): Result<Unit> {
         return runCatching {
             UnifiedPush.unregister(appContext, instance)

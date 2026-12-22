@@ -7,12 +7,14 @@ import com.zhangke.fread.activitypub.app.internal.model.PushSettings
 import com.zhangke.fread.activitypub.app.internal.usecase.BuildAccountPushSettingsUseCase
 import com.zhangke.fread.activitypub.app.internal.usecase.GetAccountPushSettingsUseCase
 import com.zhangke.fread.activitypub.app.internal.usecase.GetOrSelectDefaultChannelUseCase
+import com.zhangke.fread.activitypub.app.internal.usecase.HandleEndpointInvalidatedUseCase
 import com.zhangke.fread.activitypub.app.internal.usecase.HandleNewEndpointUseCase
 import com.zhangke.fread.activitypub.app.internal.usecase.RemoveSubscriptionUseCase
 import com.zhangke.fread.activitypub.app.internal.usecase.SyncPushSubscriptionUseCase
 import com.zhangke.fread.activitypub.app.internal.usecase.UpdatePushChannelUseCase
 import com.zhangke.fread.common.push.PushChannelType
 import com.zhangke.fread.common.push.PushEndpoint
+import com.zhangke.fread.status.uri.FormalUri
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -26,6 +28,7 @@ class ActivityPubPushManager(
     private val updatePushChannelUseCase: UpdatePushChannelUseCase,
     private val removeSubscription: RemoveSubscriptionUseCase,
     private val handleNewEndpoint: HandleNewEndpointUseCase,
+    private val handleEndpointInvalidate: HandleEndpointInvalidatedUseCase,
 ) {
 
     private val mutex = Mutex()
@@ -98,7 +101,12 @@ class ActivityPubPushManager(
         return pushChannelManager.getFcmChannel()?.isAvailable(context) == true
     }
 
-    suspend fun onNewEndpoint(instance: String, endpoint: PushEndpoint) = mutex.withLock {
-        handleNewEndpoint(instance, endpoint)
+    suspend fun onNewEndpoint(accountUri: FormalUri, endpoint: PushEndpoint) = mutex.withLock {
+        handleNewEndpoint(accountUri, endpoint)
     }
+
+    suspend fun onEndpointInvalidated(accountUri: FormalUri, channel: PushChannelType) =
+        mutex.withLock {
+            handleEndpointInvalidate(accountUri, channel)
+        }
 }

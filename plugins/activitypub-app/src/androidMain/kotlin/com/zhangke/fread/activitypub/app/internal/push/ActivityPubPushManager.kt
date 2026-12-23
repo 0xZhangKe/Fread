@@ -9,6 +9,7 @@ import com.zhangke.fread.activitypub.app.internal.usecase.GetOrSelectDefaultChan
 import com.zhangke.fread.activitypub.app.internal.usecase.HandleEndpointInvalidatedUseCase
 import com.zhangke.fread.activitypub.app.internal.usecase.HandleNewEndpointUseCase
 import com.zhangke.fread.activitypub.app.internal.usecase.RemoveSubscriptionUseCase
+import com.zhangke.fread.activitypub.app.internal.usecase.RestorePushSubscriptionUseCase
 import com.zhangke.fread.activitypub.app.internal.usecase.SyncPushSubscriptionUseCase
 import com.zhangke.fread.activitypub.app.internal.usecase.UpdatePushChannelUseCase
 import com.zhangke.fread.common.push.PushChannelType
@@ -28,6 +29,7 @@ class ActivityPubPushManager(
     private val removeSubscription: RemoveSubscriptionUseCase,
     private val handleNewEndpoint: HandleNewEndpointUseCase,
     private val handleEndpointInvalidate: HandleEndpointInvalidatedUseCase,
+    private val restorePushSubscriptionUseCase: RestorePushSubscriptionUseCase,
 ) {
 
     private val mutex = Mutex()
@@ -131,6 +133,10 @@ class ActivityPubPushManager(
 
     suspend fun onNewEndpoint(accountUri: FormalUri, endpoint: PushEndpoint) = mutex.withLock {
         handleNewEndpoint(accountUri, endpoint)
+    }
+
+    suspend fun restorePushSubscription() = mutex.withLock {
+        restorePushSubscriptionUseCase()
     }
 
     suspend fun onEndpointInvalidated(accountUri: FormalUri, channel: PushChannelType) =

@@ -83,15 +83,29 @@ class PushSettingRepo(
         settingDao.deleteByUserUri(accountUri)
     }
 
-    suspend fun getEndpoint(accountId: String): String? {
-        return pushEndpointDao.queryPushConfigById(accountId)?.endpoint
+    suspend fun getEndpoint(accountUri: String): PushEndpointEntity? {
+        return pushEndpointDao.queryEndpointByAccountUri(accountUri)
     }
 
-    suspend fun updateEndpoint(accountId: String, endpoint: String) {
-        pushEndpointDao.insert(PushEndpointEntity(userId = accountId, endpoint = endpoint))
+    suspend fun updateEndpoint(
+        accountUri: String,
+        endpoint: String,
+        channelType: PushChannelType,
+    ) {
+        pushEndpointDao.insert(
+            PushEndpointEntity(
+                accountUri = accountUri,
+                endpoint = endpoint,
+                channelType = channelType.name,
+            )
+        )
     }
 
-    suspend fun deleteEndpoint(accountId: String) {
-        pushEndpointDao.deleteByUserId(accountId)
+    suspend fun deleteEndpoint(accountUri: String) {
+        pushEndpointDao.deleteByAccountUri(accountUri)
+    }
+
+    suspend fun deleteByAccountUriAndChannel(accountUri: String, channelType: PushChannelType) {
+        pushEndpointDao.deleteByAccountUriAndChannel(accountUri, channelType.name)
     }
 }

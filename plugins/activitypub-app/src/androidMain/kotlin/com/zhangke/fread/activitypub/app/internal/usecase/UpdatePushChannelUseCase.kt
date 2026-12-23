@@ -39,7 +39,7 @@ class UpdatePushChannelUseCase(
         }
         val accountAndSettings = accounts.mapNotNull { account ->
             val enabled = pushSettingRepo.isAccountPushEnabled(account.uri.toString())
-            if (!enabled){
+            if (!enabled) {
                 return@mapNotNull null
             }
             val settingsResult = getAccountPushSettings(account)
@@ -74,6 +74,10 @@ class UpdatePushChannelUseCase(
         }
         if (oldChannelType != null) {
             accounts.forEach { account ->
+                pushSettingRepo.deleteByAccountUriAndChannel(
+                    accountUri = account.uri.toString(),
+                    channelType = oldChannelType,
+                )
                 channelManager.getChannel(oldChannelType)?.unregister(account.pushInstance)
             }
         }

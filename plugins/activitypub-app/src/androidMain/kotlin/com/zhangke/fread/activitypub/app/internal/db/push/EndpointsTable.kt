@@ -11,22 +11,26 @@ private const val TABLE_NAME = "endpoints"
 
 @Entity(tableName = TABLE_NAME)
 data class PushEndpointEntity(
-    @PrimaryKey val userId: String,
+    @PrimaryKey val accountUri: String,
     val endpoint: String,
+    val channelType: String,
 )
 
 @Dao
 interface PushEndpointDao {
 
     @Query("SELECT * FROM $TABLE_NAME")
-    suspend fun queryAllConfigs(): List<PushEndpointEntity>
+    suspend fun queryAllEndpoints(): List<PushEndpointEntity>
 
-    @Query("SELECT * FROM $TABLE_NAME WHERE userId = :userId")
-    suspend fun queryPushConfigById(userId: String): PushEndpointEntity?
+    @Query("SELECT * FROM $TABLE_NAME WHERE accountUri = :accountUri")
+    suspend fun queryEndpointByAccountUri(accountUri: String): PushEndpointEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(entity: PushEndpointEntity)
 
-    @Query("DELETE FROM $TABLE_NAME WHERE userId = :userId")
-    suspend fun deleteByUserId(userId: String)
+    @Query("DELETE FROM $TABLE_NAME WHERE accountUri = :accountUri")
+    suspend fun deleteByAccountUri(accountUri: String)
+
+    @Query("DELETE FROM $TABLE_NAME WHERE accountUri = :accountUri AND channelType = :channelType")
+    suspend fun deleteByAccountUriAndChannel(accountUri: String, channelType: String)
 }

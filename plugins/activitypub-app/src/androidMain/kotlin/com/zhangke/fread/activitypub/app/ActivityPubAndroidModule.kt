@@ -86,8 +86,7 @@ actual fun Module.createPlatformModule() {
             androidContext(),
             PushSettingDatabases::class.java,
             PushSettingDatabases.DB_NAME,
-        ).addMigrations(PushSettingDatabases.MIGRATION_1_2)
-            .build()
+        ).build()
     }
     singleOf(::ActivityPubPushManager)
     singleOf(::PushSettingRepo)

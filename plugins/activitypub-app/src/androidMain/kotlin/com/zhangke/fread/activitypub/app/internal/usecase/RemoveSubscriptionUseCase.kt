@@ -33,6 +33,7 @@ class RemoveSubscriptionUseCase(
             }
         }
         pushSettingRepo.deletePushSetting(accountUri.toString())
+        pushSettingRepo.deleteEndpoint(accountUri.toString())
         channelType?.let { pushChannelManager.getChannel(it) }
             ?.unregister(accountUri.toString())
         return Result.success(Unit)

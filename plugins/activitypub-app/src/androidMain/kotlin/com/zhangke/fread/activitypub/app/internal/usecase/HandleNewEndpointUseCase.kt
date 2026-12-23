@@ -32,6 +32,10 @@ class HandleNewEndpointUseCase(
         if (endpoint.channelType != currentChannelType) {
             pushChannelManager.getChannel(endpoint.channelType)
                 ?.unregister(accountUri.toString())
+            pushSettingRepo.deleteByAccountUriAndChannel(
+                accountUri = accountUri.toString(),
+                channelType = endpoint.channelType,
+            )
             return
         }
         val setting = getPushSettings(account).getOrElse { return } ?: return
@@ -39,6 +43,11 @@ class HandleNewEndpointUseCase(
             .pushRepo
             .subscribePush(setting.toEntity(endpoint))
             .onSuccess {
+                pushSettingRepo.updateEndpoint(
+                    accountUri = accountUri.toString(),
+                    endpoint = endpoint.url,
+                    channelType = endpoint.channelType,
+                )
                 pushSettingRepo.deletePushSetting(accountUri.toString())
             }
     }

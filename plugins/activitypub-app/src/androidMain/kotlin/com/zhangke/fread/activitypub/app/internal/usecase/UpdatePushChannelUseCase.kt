@@ -14,6 +14,7 @@ class UpdatePushChannelUseCase(
     private val getAccountPushSettings: GetAccountPushSettingsUseCase,
     private val syncPushSubscription: SyncPushSubscriptionUseCase,
     private val removeSubscription: RemoveSubscriptionUseCase,
+    private val buildAccountPushSettings: BuildAccountPushSettingsUseCase,
 ) {
 
     suspend operator fun invoke(channelType: PushChannelType?, quiteCall: Boolean): Result<Unit> {
@@ -37,13 +38,21 @@ class UpdatePushChannelUseCase(
             return Result.success(Unit)
         }
         val accountAndSettings = accounts.mapNotNull { account ->
+            val enabled = pushSettingRepo.isAccountPushEnabled(account.uri.toString())
+            if (!enabled){
+                return@mapNotNull null
+            }
             val settingsResult = getAccountPushSettings(account)
             if (settingsResult.isFailure) {
                 return Result.failure(settingsResult.exceptionOrThrow())
             }
             val settings = settingsResult.getOrThrow()
             if (settings == null) {
-                null
+                val defaultSettingsResult = buildAccountPushSettings(account)
+                if (defaultSettingsResult.isFailure) {
+                    return Result.failure(defaultSettingsResult.exceptionOrThrow())
+                }
+                account to defaultSettingsResult.getOrThrow()
             } else {
                 account to settings
             }

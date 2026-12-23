@@ -86,6 +86,7 @@ class PushSettingViewModel(
                             pageLoadingDialogVisible = false,
                         )
                     }
+                    loadAccountPushSettings()
                 }.onFailure { t ->
                     t.message?.let {
                         snackbarMessage.emit(textOf(it))

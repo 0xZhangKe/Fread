@@ -339,15 +339,17 @@ private fun PushSettingAccountHeader(
         modifier = modifier.padding(start = 16.dp, top = 8.dp, end = 8.dp, bottom = 8.dp),
         account = accountSettings.account,
         action = {
-            IconButton(
-                modifier = Modifier,
-                onClick = { onAccountSettingsClick(accountSettings) },
-            ) {
-                Icon(
-                    modifier = Modifier.size(18.dp),
-                    imageVector = Icons.Outlined.Settings,
-                    contentDescription = stringResource(LocalizedString.settings),
-                )
+            if (accountSettings.pushSettingsState is PushAccountSettingState.TurnOn) {
+                IconButton(
+                    modifier = Modifier,
+                    onClick = { onAccountSettingsClick(accountSettings) },
+                ) {
+                    Icon(
+                        modifier = Modifier.size(18.dp),
+                        imageVector = Icons.Outlined.Settings,
+                        contentDescription = stringResource(LocalizedString.settings),
+                    )
+                }
             }
         },
     )

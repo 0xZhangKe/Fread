@@ -86,10 +86,12 @@ class ActivityPubPushManager(
         enabled: Boolean,
         quiteCall: Boolean,
     ): Result<Unit> = mutex.withLock {
-        updateAccountPushEnabled(account.uri.toString(), enabled)
         val channelType = pushSettingRepo.getSelectedChannelType()
         if (!enabled || settings == null) {
             return removeSubscription(account.uri, channelType, quiteCall)
+                .onSuccess {
+                    pushSettingRepo.updateAccountPushEnabled(account.uri.toString(), false)
+                }
         }
         if (channelType == null) {
             return Result.failure(IllegalStateException("Push channel is not selected"))
@@ -98,7 +100,9 @@ class ActivityPubPushManager(
             account = account,
             channel = channelType,
             settings = settings,
-        )
+        ).onSuccess {
+            pushSettingRepo.updateAccountPushEnabled(account.uri.toString(), true)
+        }
     }
 
     suspend fun getPushSettings(account: ActivityPubLoggedAccount): Result<PushSettings?> {

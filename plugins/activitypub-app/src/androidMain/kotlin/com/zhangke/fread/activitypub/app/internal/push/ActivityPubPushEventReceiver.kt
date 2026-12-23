@@ -23,7 +23,7 @@ import org.koin.core.context.GlobalContext
 
 class ActivityPubPushEventReceiver : PushEventReceiver {
 
-    private val pushManager: ActivityPubPushManager by lazy {
+    private val pushManager: AndroidPushManager by lazy {
         GlobalContext.get().get()
     }
     private val accountManager: ActivityPubAccountManager by lazy {

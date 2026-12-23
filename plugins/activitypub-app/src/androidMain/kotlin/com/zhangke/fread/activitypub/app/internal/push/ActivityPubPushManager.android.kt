@@ -105,7 +105,6 @@ actual class OldVersionActivityPubPushManager(
             }
     }
 
-    @OptIn(ExperimentalEncodingApi::class)
     private suspend fun unregisterRelay(
         pushManager: IPushManager,
         deviceId: String,

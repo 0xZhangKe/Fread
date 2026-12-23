@@ -1,12 +1,13 @@
 package com.zhangke.fread.signal.archive
 
 import com.zhangke.framework.nav.NavEntryProvider
-import com.zhangke.fread.status.IStatusProvider
+import com.zhangke.fread.signal.archive.push.SignalArchivePushManager
 import com.zhangke.fread.signal.archive.repo.SignalArchiveRepo
 import com.zhangke.fread.signal.archive.screens.add.AddSignalArchiveContentViewModel
 import com.zhangke.fread.signal.archive.screens.content.SignalArchiveContentViewModel
-import com.zhangke.fread.signal.archive.screens.feeds.SignalArchiveFeedsViewModel
 import com.zhangke.fread.signal.archive.screens.detail.SignalArchiveDetailViewModel
+import com.zhangke.fread.signal.archive.screens.feeds.SignalArchiveFeedsViewModel
+import com.zhangke.fread.status.IStatusProvider
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.bind
@@ -38,6 +39,7 @@ val signalArchiveModule = module {
     factoryOf(::SignalArchiveStatusSourceResolver)
     factoryOf(::SignalArchiveNotificationResolver)
     factoryOf(::SignalArchivePublishManager)
+    factoryOf(::SignalArchivePushManager)
     factoryOf(::SignalArchiveProvider) bind IStatusProvider::class
 
 }

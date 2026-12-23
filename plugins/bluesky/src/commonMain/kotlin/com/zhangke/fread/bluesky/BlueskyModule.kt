@@ -53,6 +53,7 @@ import com.zhangke.fread.bluesky.internal.usecase.UpdateRelationshipUseCase
 import com.zhangke.fread.bluesky.internal.usecase.UploadBlobUseCase
 import com.zhangke.fread.bluesky.internal.usecase.UploadImageByImageUrlUseCase
 import com.zhangke.framework.module.ModuleStartup
+import com.zhangke.fread.bluesky.internal.push.BskyPushManager
 import com.zhangke.fread.common.browser.BrowserInterceptor
 import com.zhangke.fread.status.IStatusProvider
 import com.zhangke.fread.status.model.PlatformLocator
@@ -86,6 +87,7 @@ val blueskyModule = module {
     factoryOf(::BskyStartup) bind ModuleStartup::class
     factoryOf(::BlueskyContentMigrator)
     factoryOf(::BlueskyLoggedAccountManager)
+    factoryOf(::BskyPushManager)
 
     factoryOf(::BlueskyStatusAdapter)
     factoryOf(::BlueskyAccountAdapter)

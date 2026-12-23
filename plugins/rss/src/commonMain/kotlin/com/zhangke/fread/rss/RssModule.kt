@@ -4,6 +4,7 @@ import com.zhangke.framework.nav.NavEntryProvider
 import com.zhangke.fread.rss.internal.adapter.BlogAuthorAdapter
 import com.zhangke.fread.rss.internal.adapter.RssStatusAdapter
 import com.zhangke.fread.rss.internal.platform.RssPlatformTransformer
+import com.zhangke.fread.rss.internal.push.RssPushManager
 import com.zhangke.fread.rss.internal.repo.RssRepo
 import com.zhangke.fread.rss.internal.repo.RssStatusRepo
 import com.zhangke.fread.rss.internal.rss.RssFetcher
@@ -45,6 +46,7 @@ val rssModule = module {
     factoryOf(::RssSourceTransformer)
     factoryOf(::RssUriTransformer)
     factoryOf(::RssSourceWebFingerTransformer)
+    factoryOf(::RssPushManager)
 
     viewModelOf(::RssSourceViewModel)
 

@@ -10,7 +10,7 @@ import com.zhangke.framework.utils.exceptionOrThrow
 import com.zhangke.fread.activitypub.app.ActivityPubAccountManager
 import com.zhangke.fread.activitypub.app.internal.ext.isSupportUnifiedPush
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
-import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushManager
+import com.zhangke.fread.activitypub.app.internal.push.AndroidPushManager
 import com.zhangke.fread.activitypub.app.internal.repo.platform.ActivityPubPlatformRepo
 import com.zhangke.fread.common.push.PushChannelType
 import com.zhangke.fread.localization.LocalizedString
@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.update
 
 class PushSettingViewModel(
     private val accountManager: ActivityPubAccountManager,
-    private val pushManager: ActivityPubPushManager,
+    private val pushManager: AndroidPushManager,
     private val platformRepo: ActivityPubPlatformRepo,
 ) : ViewModel() {
 

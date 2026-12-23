@@ -8,6 +8,8 @@ import com.zhangke.fread.activitypub.app.internal.db.status.ActivityPubStatusDat
 import com.zhangke.fread.activitypub.app.internal.db.status.ActivityPubStatusReadStateDatabases
 import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushEventReceiver
 import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushManager
+import com.zhangke.fread.activitypub.app.internal.push.AndroidActivityPubPushManager
+import com.zhangke.fread.activitypub.app.internal.push.AndroidPushManager
 import com.zhangke.fread.activitypub.app.internal.push.OldVersionActivityPubPushManager
 import com.zhangke.fread.activitypub.app.internal.push.PushChannelManager
 import com.zhangke.fread.activitypub.app.internal.push.PushInfoDatabase
@@ -89,9 +91,12 @@ actual fun Module.createPlatformModule() {
             PushSettingDatabases.DB_NAME,
         ).build()
     }
-    singleOf(::ActivityPubPushManager)
+    singleOf(::AndroidPushManager)
     singleOf(::PushSettingRepo)
     singleOf(::PushInfoRepo)
+
+    singleOf(::AndroidActivityPubPushManager) bind ActivityPubPushManager::class
+
     factoryOf(::PushNotificationManager)
     factoryOf(::OldVersionActivityPubPushManager)
 

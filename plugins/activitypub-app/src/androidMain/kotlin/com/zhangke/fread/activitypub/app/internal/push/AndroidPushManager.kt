@@ -18,7 +18,7 @@ import com.zhangke.fread.status.uri.FormalUri
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
-class ActivityPubPushManager(
+class AndroidPushManager(
     private val pushSettingRepo: PushSettingRepo,
     private val getAccountPushSettingsUseCase: GetAccountPushSettingsUseCase,
     private val buildAccountPushSettings: BuildAccountPushSettingsUseCase,

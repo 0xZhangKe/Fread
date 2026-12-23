@@ -6,12 +6,16 @@ import com.zhangke.fread.activitypub.app.internal.db.ActivityPubDatabases
 import com.zhangke.fread.activitypub.app.internal.db.ActivityPubLoggedAccountDatabase
 import com.zhangke.fread.activitypub.app.internal.db.status.ActivityPubStatusDatabases
 import com.zhangke.fread.activitypub.app.internal.db.status.ActivityPubStatusReadStateDatabases
+import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushManager
+import com.zhangke.fread.activitypub.app.internal.push.IosActivityPubPushManager
 import com.zhangke.fread.activitypub.app.internal.push.OldVersionActivityPubPushManager
 import com.zhangke.fread.common.documentDirectory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.factoryOf
+import org.koin.core.module.dsl.singleOf
+import org.koin.dsl.bind
 
 actual fun Module.createPlatformModule() {
     factory<ActivityPubDatabases> {
@@ -30,6 +34,7 @@ actual fun Module.createPlatformModule() {
             .setQueryCoroutineContext(Dispatchers.IO)
             .build()
     }
+    singleOf(::IosActivityPubPushManager) bind ActivityPubPushManager::class
     factory<ActivityPubStatusDatabases> {
         val dbFilePath = getDBFilePath(ActivityPubStatusDatabases.DB_NAME)
         Room.databaseBuilder<ActivityPubStatusDatabases>(

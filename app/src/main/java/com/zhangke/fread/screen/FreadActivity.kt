@@ -102,7 +102,7 @@ class FreadActivity : ComponentActivity(), CallbackableActivity {
 
     private fun subscribeNotification() {
         lifecycleScope.launch {
-            statusProvider.accountManager.subscribeNotification()
+            statusProvider.pushManager.restorePushSubscription()
         }
     }
 

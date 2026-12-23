@@ -9,7 +9,7 @@ import com.zhangke.framework.utils.LoadState
 import com.zhangke.fread.activitypub.app.ActivityPubAccountManager
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.activitypub.app.internal.model.PushSettings
-import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushManager
+import com.zhangke.fread.activitypub.app.internal.push.AndroidPushManager
 import com.zhangke.fread.activitypub.app.internal.screen.push.PushAccountSettingState
 import com.zhangke.fread.status.uri.FormalUri
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -20,7 +20,7 @@ import kotlinx.coroutines.flow.update
 
 class PushAccountSettingsViewModel(
     private val accountManager: ActivityPubAccountManager,
-    private val pushManager: ActivityPubPushManager,
+    private val pushManager: AndroidPushManager,
     private val accountUri: FormalUri,
     pushSettingsState: PushAccountSettingState,
 ) : ViewModel() {

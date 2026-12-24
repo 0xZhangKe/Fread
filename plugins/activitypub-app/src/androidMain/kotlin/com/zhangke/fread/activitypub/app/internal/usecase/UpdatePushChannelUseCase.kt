@@ -1,16 +1,16 @@
 package com.zhangke.fread.activitypub.app.internal.usecase
 
 import com.zhangke.framework.utils.exceptionOrThrow
-import com.zhangke.fread.activitypub.app.ActivityPubAccountManager
 import com.zhangke.fread.activitypub.app.internal.ext.pushInstance
 import com.zhangke.fread.activitypub.app.internal.push.PushChannelManager
 import com.zhangke.fread.activitypub.app.internal.push.PushSettingRepo
+import com.zhangke.fread.activitypub.app.internal.repo.account.ActivityPubLoggedAccountRepo
 import com.zhangke.fread.common.push.PushChannelType
 
 class UpdatePushChannelUseCase(
     private val pushSettingRepo: PushSettingRepo,
     private val channelManager: PushChannelManager,
-    private val accountManager: ActivityPubAccountManager,
+    private val accountRepo: ActivityPubLoggedAccountRepo,
     private val getAccountPushSettings: GetAccountPushSettingsUseCase,
     private val syncPushSubscription: SyncPushSubscriptionUseCase,
     private val removeSubscription: RemoveSubscriptionUseCase,
@@ -24,7 +24,7 @@ class UpdatePushChannelUseCase(
         if (oldEnabledPush == enablePush && oldChannelType == channelType) {
             return Result.success(Unit)
         }
-        val accounts = accountManager.getAllLoggedAccount()
+        val accounts = accountRepo.queryAll()
         if (accounts.isEmpty()) {
             pushSettingRepo.updateChannelSetting(enablePush, channelType)
             return Result.success(Unit)

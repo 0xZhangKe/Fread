@@ -3,6 +3,7 @@ package com.zhangke.fread.activitypub.app.internal.push
 import android.content.Context
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.activitypub.app.internal.model.PushSettings
+import com.zhangke.fread.activitypub.app.internal.repo.account.ActivityPubLoggedAccountRepo
 import com.zhangke.fread.activitypub.app.internal.usecase.BuildAccountPushSettingsUseCase
 import com.zhangke.fread.activitypub.app.internal.usecase.GetAccountPushSettingsUseCase
 import com.zhangke.fread.activitypub.app.internal.usecase.GetOrSelectDefaultChannelUseCase
@@ -12,14 +13,18 @@ import com.zhangke.fread.activitypub.app.internal.usecase.RemoveSubscriptionUseC
 import com.zhangke.fread.activitypub.app.internal.usecase.RestorePushSubscriptionUseCase
 import com.zhangke.fread.activitypub.app.internal.usecase.SyncPushSubscriptionUseCase
 import com.zhangke.fread.activitypub.app.internal.usecase.UpdatePushChannelUseCase
+import com.zhangke.fread.common.di.ApplicationCoroutineScope
 import com.zhangke.fread.common.push.PushChannelType
 import com.zhangke.fread.common.push.PushEndpoint
 import com.zhangke.fread.status.uri.FormalUri
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 class AndroidPushManager(
     private val pushSettingRepo: PushSettingRepo,
+    private val accountRepo: ActivityPubLoggedAccountRepo,
+    private val applicationCoroutineScope: ApplicationCoroutineScope,
     private val getAccountPushSettingsUseCase: GetAccountPushSettingsUseCase,
     private val buildAccountPushSettings: BuildAccountPushSettingsUseCase,
     private val pushChannelManager: PushChannelManager,
@@ -33,6 +38,15 @@ class AndroidPushManager(
 ) {
 
     private val mutex = Mutex()
+
+    init {
+        // TODO: waiting for account token
+        applicationCoroutineScope.launch {
+            accountRepo.onNewAccountFlow.collect { account ->
+                onAccountLogin(account)
+            }
+        }
+    }
 
     suspend fun getCurrentChannel(): PushChannelType? = mutex.withLock {
         return pushChannelManager.getCurrentChannel()
@@ -48,6 +62,9 @@ class AndroidPushManager(
 
     suspend fun onAccountLogin(account: ActivityPubLoggedAccount) = mutex.withLock {
         if (!pushSettingRepo.isPushEnabled()) {
+            return@withLock
+        }
+        if (!pushSettingRepo.isAccountPushEnabled(account.uri.toString())) {
             return@withLock
         }
         val channelResult = getOrSelectDefaultChannel()
@@ -67,10 +84,16 @@ class AndroidPushManager(
         )
     }
 
-    suspend fun onAccountLogout(account: ActivityPubLoggedAccount): Result<Unit> = mutex.withLock {
+    suspend fun onAccountLogout(
+        accountUri: FormalUri,
+        account: ActivityPubLoggedAccount?,
+    ): Result<Unit> = mutex.withLock {
+        if (!pushSettingRepo.isAccountPushEnabled(accountUri.toString())) {
+            return@withLock Result.success(Unit)
+        }
         val channelType = pushSettingRepo.getSelectedChannelType()
         return removeSubscription(
-            accountUri = account.uri,
+            accountUri = accountUri,
             account = account,
             channelType = channelType,
             quiteCall = true,

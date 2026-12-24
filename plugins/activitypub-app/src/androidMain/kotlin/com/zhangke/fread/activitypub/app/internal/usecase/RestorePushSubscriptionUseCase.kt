@@ -1,15 +1,15 @@
 package com.zhangke.fread.activitypub.app.internal.usecase
 
 import com.zhangke.activitypub.exception.ActivityPubHttpException
-import com.zhangke.fread.activitypub.app.ActivityPubAccountManager
 import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubClientManager
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.activitypub.app.internal.push.PushSettingRepo
+import com.zhangke.fread.activitypub.app.internal.repo.account.ActivityPubLoggedAccountRepo
 import com.zhangke.fread.common.push.PushChannelType
 
 class RestorePushSubscriptionUseCase(
     private val pushSettingRepo: PushSettingRepo,
-    private val accountManager: ActivityPubAccountManager,
+    private val accountRepo: ActivityPubLoggedAccountRepo,
     private val clientManager: ActivityPubClientManager,
     private val syncPushSubscription: SyncPushSubscriptionUseCase,
     private val buildAccountPushSettings: BuildAccountPushSettingsUseCase,
@@ -21,7 +21,7 @@ class RestorePushSubscriptionUseCase(
         cleanLegacyPushRelay()
         if (!pushSettingRepo.isPushEnabled()) return
         val channel = getOrSelectDefaultChannel().getOrNull() ?: return
-        val accountToSettings = accountManager.getAllLoggedAccount()
+        val accountToSettings = accountRepo.queryAll()
             .filter { checkAccountNeedRestore(it, channel.type) }
             .mapNotNull { account ->
                 val settings = pushSettingRepo.getPushSetting(account.uri.toString())

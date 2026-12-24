@@ -1,16 +1,16 @@
 package com.zhangke.fread.activitypub.app.internal.usecase
 
-import com.zhangke.fread.activitypub.app.ActivityPubAccountManager
 import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubClientManager
 import com.zhangke.fread.activitypub.app.internal.ext.toEntity
 import com.zhangke.fread.activitypub.app.internal.push.PushChannelManager
 import com.zhangke.fread.activitypub.app.internal.push.PushSettingRepo
+import com.zhangke.fread.activitypub.app.internal.repo.account.ActivityPubLoggedAccountRepo
 import com.zhangke.fread.common.push.PushEndpoint
 import com.zhangke.fread.status.uri.FormalUri
 
 class HandleNewEndpointUseCase(
     private val pushSettingRepo: PushSettingRepo,
-    private val accountManager: ActivityPubAccountManager,
+    private val accountRepo: ActivityPubLoggedAccountRepo,
     private val clientManager: ActivityPubClientManager,
     private val getPushSettings: GetAccountPushSettingsUseCase,
     private val pushChannelManager: PushChannelManager,
@@ -19,7 +19,7 @@ class HandleNewEndpointUseCase(
 
     suspend operator fun invoke(accountUri: FormalUri, endpoint: PushEndpoint) {
         val currentChannelType = pushChannelManager.getCurrentChannel()
-        val account = accountManager.getAccount(accountUri)
+        val account = accountRepo.queryByUri(accountUri.toString())
         val enabled = pushSettingRepo.isAccountPushEnabled(accountUri.toString())
         if (currentChannelType == null || account == null || !enabled) {
             removeSubscription(

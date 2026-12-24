@@ -14,9 +14,11 @@ class RestorePushSubscriptionUseCase(
     private val syncPushSubscription: SyncPushSubscriptionUseCase,
     private val buildAccountPushSettings: BuildAccountPushSettingsUseCase,
     private val getOrSelectDefaultChannel: GetOrSelectDefaultChannelUseCase,
+    private val cleanLegacyPushRelay: CleanLegacyPushRelayUseCase,
 ) {
 
     suspend operator fun invoke() {
+        cleanLegacyPushRelay()
         if (!pushSettingRepo.isPushEnabled()) return
         val channel = getOrSelectDefaultChannel().getOrNull() ?: return
         val accountToSettings = accountManager.getAllLoggedAccount()

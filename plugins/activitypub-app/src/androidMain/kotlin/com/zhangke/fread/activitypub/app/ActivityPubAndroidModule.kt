@@ -19,6 +19,7 @@ import com.zhangke.fread.activitypub.app.internal.push.notification.PushNotifica
 import com.zhangke.fread.activitypub.app.internal.screen.push.PushSettingViewModel
 import com.zhangke.fread.activitypub.app.internal.screen.push.setting.PushAccountSettingsViewModel
 import com.zhangke.fread.activitypub.app.internal.usecase.BuildAccountPushSettingsUseCase
+import com.zhangke.fread.activitypub.app.internal.usecase.CleanLegacyPushRelayUseCase
 import com.zhangke.fread.activitypub.app.internal.usecase.GetAccountPushSettingsUseCase
 import com.zhangke.fread.activitypub.app.internal.usecase.GetOrSelectDefaultChannelUseCase
 import com.zhangke.fread.activitypub.app.internal.usecase.HandleEndpointInvalidatedUseCase
@@ -109,6 +110,7 @@ actual fun Module.createPlatformModule() {
     factoryOf(::HandleNewEndpointUseCase)
     factoryOf(::HandleEndpointInvalidatedUseCase)
     factoryOf(::RestorePushSubscriptionUseCase)
+    factoryOf(::CleanLegacyPushRelayUseCase)
     factoryOf(::PushChannelManager)
 
     factoryOf(::ActivityPubPushEventReceiver) bind PushEventReceiver::class

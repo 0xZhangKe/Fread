@@ -8,6 +8,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.RoomDatabase
+import androidx.room.Transaction
 import androidx.room.TypeConverters
 import com.zhangke.fread.bluesky.internal.account.BlueskyLoggedAccount
 import com.zhangke.fread.bluesky.internal.db.converter.BlueskyLoggedAccountConverter
@@ -40,6 +41,20 @@ interface BlueskyLoggedAccountDao {
 
     @Query("DELETE FROM $TABLE_NAME WHERE uri=:uri")
     suspend fun deleteByUri(uri: String)
+
+    // The profile and both JWTs share one column. Merge against the row at write time.
+    @Transaction
+    suspend fun updateAccount(
+        uri: String,
+        transform: (BlueskyLoggedAccount) -> BlueskyLoggedAccount?,
+    ): BlueskyLoggedAccount? {
+        val current = queryByUri(uri) ?: return null
+        val updated = transform(current.account) ?: return null
+        val updatedUri = updated.uri.toString()
+        if (updatedUri != uri) deleteByUri(uri)
+        insert(current.copy(uri = updatedUri, account = updated))
+        return updated
+    }
 }
 
 @TypeConverters(BlueskyLoggedAccountConverter::class)

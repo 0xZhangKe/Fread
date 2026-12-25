@@ -3,7 +3,6 @@ package com.zhangke.fread.bluesky.internal.account
 import app.bsky.actor.GetProfileQueryParams
 import app.bsky.actor.ProfileViewDetailed
 import com.atproto.server.CreateSessionRequest
-import com.atproto.server.CreateSessionResponse
 import com.zhangke.framework.architect.coroutines.ApplicationScope
 import com.zhangke.framework.network.FormalBaseUrl
 import com.zhangke.framework.utils.exceptionOrThrow
@@ -12,13 +11,14 @@ import com.zhangke.fread.bluesky.internal.client.BlueskyClient
 import com.zhangke.fread.bluesky.internal.client.BlueskyClientManager
 import com.zhangke.fread.bluesky.internal.repo.BlueskyLoggedAccountRepo
 import com.zhangke.fread.bluesky.internal.repo.BlueskyPlatformRepo
+import com.zhangke.fread.localization.LocalizedString
 import com.zhangke.fread.status.account.AccountRefreshResult
 import com.zhangke.fread.status.model.PlatformLocator
-import com.zhangke.fread.status.platform.BlogPlatform
 import com.zhangke.fread.status.uri.FormalUri
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getString
 import sh.christian.ozone.api.Did
 
 class BlueskyLoggedAccountManager(
@@ -48,27 +48,20 @@ class BlueskyLoggedAccountManager(
         }
         val session = sessionResult.getOrThrow()
         val platform = platformRepo.getPlatform(baseUrl)
-        val account = saveAccountToLocal(session, null, platform)
+        val account = accountAdapter.createBlueskyAccount(
+            profileViewDetailed = null,
+            createSessionResponse = session,
+            platform = platform,
+        )
+        accountRepo.insert(account)
         val locator = PlatformLocator(baseUrl = baseUrl, accountUri = account.uri)
         val profileResult = clientManager.getClient(locator).getProfile(session.did.did)
         if (profileResult.isFailure) {
             return Result.failure(profileResult.exceptionOrThrow())
         }
-        return Result.success(saveAccountToLocal(session, profileResult.getOrThrow(), platform))
-    }
-
-    private suspend fun saveAccountToLocal(
-        session: CreateSessionResponse,
-        profile: ProfileViewDetailed?,
-        platform: BlogPlatform,
-    ): BlueskyLoggedAccount {
-        val loggedAccount = accountAdapter.createBlueskyAccount(
-            profileViewDetailed = profile,
-            createSessionResponse = session,
-            platform = platform,
-        )
-        accountRepo.insert(loggedAccount)
-        return loggedAccount
+        val updated = accountRepo.updateProfile(account.uri, profileResult.getOrThrow())
+            ?: return Result.failure(IllegalStateException(getString(LocalizedString.authFailed)))
+        return Result.success(updated)
     }
 
     suspend fun logout(uri: FormalUri) {
@@ -107,23 +100,20 @@ class BlueskyLoggedAccountManager(
         locator: PlatformLocator,
         profile: ProfileViewDetailed,
     ) {
-        val account = getAccount(locator) ?: return
-        if (account.did != profile.did.did) return
-        val newAccount = accountAdapter.updateProfile(account, profile)
-        accountRepo.updateAccount(account, newAccount)
+        val uri = locator.accountUri ?: getAccount(locator)?.uri ?: return
+        accountRepo.updateProfile(uri, profile)
     }
 
     suspend fun refreshAccountProfile(): List<AccountRefreshResult> {
-        return accountRepo.queryAll().map { account ->
+        return accountRepo.queryAll().mapNotNull { account ->
             val locator =
                 PlatformLocator(accountUri = account.uri, baseUrl = account.platform.baseUrl)
             val result = clientManager.getClient(locator = locator).getProfile(account.did)
             if (result.isFailure) {
                 AccountRefreshResult.Failure(account, result.exceptionOrThrow())
             } else {
-                val newAccount = accountAdapter.updateProfile(account, result.getOrThrow())
-                accountRepo.updateAccount(account, newAccount)
-                AccountRefreshResult.Success(newAccount)
+                accountRepo.updateProfile(account.uri, result.getOrThrow())
+                    ?.let { AccountRefreshResult.Success(it) }
             }
         }
     }

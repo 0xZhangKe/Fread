@@ -11,6 +11,7 @@ import com.zhangke.fread.bluesky.internal.adapter.BlueskyStatusAdapter
 import com.zhangke.fread.bluesky.internal.client.BlueskyClientManager
 import com.zhangke.fread.bluesky.internal.client.BlueskyLabelersCache
 import com.zhangke.fread.bluesky.internal.content.BlueskyContentManager
+import com.zhangke.fread.bluesky.internal.db.BlueskyLoggedAccountDatabase
 import com.zhangke.fread.bluesky.internal.migrate.BlueskyContentMigrator
 import com.zhangke.fread.bluesky.internal.repo.BlueskyLoggedAccountRepo
 import com.zhangke.fread.bluesky.internal.repo.BlueskyPlatformRepo
@@ -73,6 +74,7 @@ val blueskyModule = module {
 
     singleOf(::BlueskyContentManager)
     singleOf(::BlueskyScreenProvider)
+    single { get<BlueskyLoggedAccountDatabase>().getDao() }
     singleOf(::BlueskyLoggedAccountRepo)
     singleOf(::BlueskyClientManager)
     singleOf(::BlueskyLabelersCache)

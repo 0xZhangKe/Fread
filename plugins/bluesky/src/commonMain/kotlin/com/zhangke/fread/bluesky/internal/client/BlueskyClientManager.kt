@@ -7,7 +7,6 @@ import com.zhangke.framework.architect.json.globalJson
 import com.zhangke.framework.network.FormalBaseUrl
 import com.zhangke.framework.utils.throwInDebug
 import com.zhangke.fread.bluesky.internal.account.BlueskyLoggedAccount
-import com.zhangke.fread.bluesky.internal.adapter.BlueskyAccountAdapter
 import com.zhangke.fread.bluesky.internal.repo.BlueskyLoggedAccountRepo
 import com.zhangke.fread.status.model.PlatformLocator
 import com.zhangke.fread.status.uri.FormalUri
@@ -15,7 +14,6 @@ import kotlinx.coroutines.launch
 
 class BlueskyClientManager(
     private val loggedAccountRepo: BlueskyLoggedAccountRepo,
-    private val accountAdapter: BlueskyAccountAdapter,
     private val labelersCache: BlueskyLabelersCache,
 ) {
 
@@ -75,10 +73,9 @@ class BlueskyClientManager(
     }
 
     suspend fun updateNewSession(locator: PlatformLocator, session: RefreshSessionResponse) {
+        val uri = locator.accountUri ?: getLoggedAccount(locator)?.uri ?: return
+        loggedAccountRepo.updateSession(uri, session)
         cachedAccount.clear()
-        val account = getLoggedAccount(locator) ?: return
-        val newAccount = accountAdapter.updateNewSession(account, session)
-        loggedAccountRepo.updateAccount(account, newAccount)
     }
 
     fun clearCacheByAccount(uri: FormalUri) {

@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.Surface
@@ -79,16 +78,9 @@ fun LoadingDialog(
             onDismissRequest = onDismissRequest,
             properties = properties,
         ) {
-            Surface(
-                modifier = Modifier,
-                shape = RoundedCornerShape(16.dp),
-            ) {
-                LoadingIndicator(
-                    modifier = Modifier
-                        .padding(vertical = 24.dp, horizontal = 64.dp)
-                        .size(52.dp)
-                )
-            }
+            LoadingIndicator(
+                modifier = Modifier.size(106.dp)
+            )
         }
     }
 }

@@ -103,7 +103,11 @@ fun PushSettingScreen() {
                 ) {
                     when (uiState.pageLoadingState) {
                         is LoadState.Loading -> {
-                            LoadingIndicator(modifier = Modifier.align(Alignment.Center))
+                            LoadingIndicator(
+                                modifier = Modifier
+                                    .align(Alignment.Center)
+                                    .size(106.dp)
+                            )
                         }
 
                         is LoadState.Failed -> {
@@ -311,6 +315,7 @@ private fun PushSettingAccount(
             PushSettingAccountHeader(
                 modifier = Modifier.fillMaxWidth(),
                 accountSettings = accountSettings,
+                channelType = channelType,
                 onAccountSettingsClick = onAccountSettingsClick,
             )
             when (val settingsState = accountSettings.pushSettingsState) {
@@ -334,6 +339,7 @@ private fun PushSettingAccount(
 @Composable
 private fun PushSettingAccountHeader(
     modifier: Modifier,
+    channelType: PushChannelType?,
     accountSettings: PushAccountSettingUiState,
     onAccountSettingsClick: (PushAccountSettingUiState) -> Unit,
 ) {
@@ -341,7 +347,7 @@ private fun PushSettingAccountHeader(
         modifier = modifier.padding(start = 16.dp, top = 8.dp, end = 8.dp, bottom = 8.dp),
         account = accountSettings.account,
         action = {
-            if (accountSettings.pushSettingsState is PushAccountSettingState.TurnOn) {
+            if (channelType != null) {
                 IconButton(
                     modifier = Modifier,
                     onClick = { onAccountSettingsClick(accountSettings) },

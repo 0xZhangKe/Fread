@@ -1,6 +1,7 @@
 package com.zhangke.fread.common.push.unified
 
 import android.content.Context
+import com.zhangke.framework.utils.Log
 import com.zhangke.framework.utils.appContext
 import com.zhangke.fread.common.push.PushChannel
 import com.zhangke.fread.common.push.PushChannelType
@@ -28,6 +29,9 @@ class UnifiedPushChannel : PushChannel {
             )
         }
         return runCatching {
+            Log.d("Push") {
+                "UnifiedPushChannel requestEndpoint: instance=$instance, vapid=$vapid"
+            }
             UnifiedPush.register(
                 context = appContext,
                 instance = instance,
@@ -54,6 +58,7 @@ class UnifiedPushChannel : PushChannel {
         instance: String,
     ): Result<Unit> {
         return runCatching {
+            Log.d("Push") { "UnifiedPushChannel unregister: instance=$instance" }
             UnifiedPush.unregister(appContext, instance)
         }
     }

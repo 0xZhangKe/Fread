@@ -1,5 +1,6 @@
 package com.zhangke.fread.common.push.unified
 
+import com.zhangke.framework.utils.Log
 import com.zhangke.fread.common.di.ApplicationCoroutineScope
 import com.zhangke.fread.common.push.PushChannelType
 import com.zhangke.fread.common.push.PushEventReceiver
@@ -23,6 +24,9 @@ class UnifiedPushService : PushService() {
         message: PushMessage,
         instance: String,
     ) {
+        Log.d("Push") {
+            "UnifiedPushService onMessage: instance=$instance, content=${message.content}, decrypted=${message.decrypted}"
+        }
         receivers.onEach {
             it.onMessage(
                 context = this,
@@ -38,6 +42,9 @@ class UnifiedPushService : PushService() {
         endpoint: PushEndpoint,
         instance: String,
     ) {
+        Log.d("Push") {
+            "UnifiedPushService onNewEndpoint: instance=$instance, endpoint=$endpoint"
+        }
         val keys = endpoint.pubKeySet
         if (keys == null) {
             onRegistrationFailed(FailedReason.INTERNAL_ERROR, instance)
@@ -62,6 +69,9 @@ class UnifiedPushService : PushService() {
         reason: FailedReason,
         instance: String,
     ) {
+        Log.d("Push") {
+            "UnifiedPushService onRegistrationFailed: instance=$instance, reason=$reason"
+        }
         scope.launch {
             receivers.forEach {
                 it.onEndpointRequestFailed(
@@ -74,6 +84,9 @@ class UnifiedPushService : PushService() {
     }
 
     override fun onUnregistered(instance: String) {
+        Log.d("Push") {
+            "UnifiedPushService onUnregistered: instance=$instance"
+        }
         scope.launch {
             receivers.forEach {
                 it.onEndpointInvalidated(

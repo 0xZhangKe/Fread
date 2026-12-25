@@ -30,7 +30,7 @@ class FreadPushRepo {
         token: String,
     ): Result<Unit> {
         return runCatchingCancellable {
-            Log.d("PushManager") { "registerToRelay: $accountId, $deviceId" }
+            Log.d("Push") { "FreadRelay registerToRelay: $accountId, $deviceId" }
             sharedHttpClient.post {
                 expectSuccess = true
                 url {
@@ -48,7 +48,7 @@ class FreadPushRepo {
         deviceId: String,
     ): Result<Unit> {
         return runCatchingCancellable {
-            Log.d("PushManager") { "unregisterToRelay: $encodedInstance, $deviceId" }
+            Log.d("Push") { "FreadRelay unregisterToRelay: $encodedInstance, $deviceId" }
             sharedHttpClient.delete {
                 expectSuccess = true
                 url {
@@ -65,7 +65,7 @@ class FreadPushRepo {
         token: String,
     ): Result<Unit> {
         return runCatchingCancellable {
-            Log.d("PushManager") { "refreshToken: $deviceId" }
+            Log.d("Push") { "FreadRelay refreshToken: $deviceId" }
             sharedHttpClient.post {
                 expectSuccess = true
                 url {

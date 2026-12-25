@@ -8,12 +8,10 @@ import com.zhangke.fread.activitypub.app.internal.db.status.ActivityPubStatusDat
 import com.zhangke.fread.activitypub.app.internal.db.status.ActivityPubStatusReadStateDatabases
 import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushManager
 import com.zhangke.fread.activitypub.app.internal.push.IosActivityPubPushManager
-import com.zhangke.fread.activitypub.app.internal.push.OldVersionActivityPubPushManager
 import com.zhangke.fread.common.documentDirectory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import org.koin.core.module.Module
-import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 
@@ -53,7 +51,6 @@ actual fun Module.createPlatformModule() {
             .build()
     }
 
-    factoryOf(::OldVersionActivityPubPushManager)
 }
 
 private fun getDBFilePath(dbName: String): String {

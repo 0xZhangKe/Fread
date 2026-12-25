@@ -41,14 +41,19 @@ class ActivityPubPushEventReceiver : PushEventReceiver {
         instance: String,
         content: ByteArray,
         decrypted: Boolean,
+        channelType: PushChannelType,
     ) {
         if (!decrypted) return
         val accountUri = FormalUri.from(instance) ?: return
         if (!accountUri.isActivityPubUri) return
         scope.launch {
+            val account = accountManager.getAccount(accountUri)
+            if (account == null) {
+                pushManager.onAccountNotFound(accountUri, channelType)
+                return@launch
+            }
             if (!pushManager.isPushEnabled()) return@launch
             if (!pushManager.isAccountPushEnabled(accountUri.toString())) return@launch
-            val account = accountManager.getAccount(accountUri) ?: return@launch
             val message = runCatchingCancellable {
                 convertDataToNotification(content.decodeToString(), account)
             }.getOrNull() ?: return@launch

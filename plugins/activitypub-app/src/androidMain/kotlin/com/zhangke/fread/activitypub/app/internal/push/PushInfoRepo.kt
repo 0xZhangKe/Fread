@@ -55,16 +55,8 @@ class PushInfoRepo(database: PushInfoDatabase) {
 
     private val pushDao = database.pushInfoDao()
 
-    suspend fun getPushInfo(accountId: String): PushInfo? {
-        return pushDao.getPushInfo(accountId)
-    }
-
     suspend fun queryAll(): List<PushInfo> {
         return pushDao.queryAll()
-    }
-
-    suspend fun insert(info: PushInfo) {
-        pushDao.insert(info)
     }
 
     suspend fun delete(accountId: String) {

@@ -10,7 +10,6 @@ import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushEventRecei
 import com.zhangke.fread.activitypub.app.internal.push.ActivityPubPushManager
 import com.zhangke.fread.activitypub.app.internal.push.AndroidActivityPubPushManager
 import com.zhangke.fread.activitypub.app.internal.push.AndroidPushManager
-import com.zhangke.fread.activitypub.app.internal.push.OldVersionActivityPubPushManager
 import com.zhangke.fread.activitypub.app.internal.push.PushChannelManager
 import com.zhangke.fread.activitypub.app.internal.push.PushInfoDatabase
 import com.zhangke.fread.activitypub.app.internal.push.PushInfoRepo
@@ -99,7 +98,6 @@ actual fun Module.createPlatformModule() {
     singleOf(::AndroidActivityPubPushManager) bind ActivityPubPushManager::class
 
     factoryOf(::PushNotificationManager)
-    factoryOf(::OldVersionActivityPubPushManager)
 
     factoryOf(::GetAccountPushSettingsUseCase)
     factoryOf(::BuildAccountPushSettingsUseCase)

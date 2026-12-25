@@ -91,7 +91,7 @@ class AndroidPushManager(
         if (!pushSettingRepo.isAccountPushEnabled(accountUri.toString())) {
             return@withLock Result.success(Unit)
         }
-        val channelType = pushSettingRepo.getSelectedChannelType()
+        val channelType = pushSettingRepo.getLastSelectedChannelType()
         return removeSubscription(
             accountUri = accountUri,
             account = account,
@@ -160,6 +160,17 @@ class AndroidPushManager(
 
     suspend fun restorePushSubscription() = mutex.withLock {
         restorePushSubscriptionUseCase()
+    }
+
+    suspend fun onAccountNotFound(accountUri: FormalUri, channelType: PushChannelType) {
+        mutex.withLock {
+            if (accountRepo.queryByUri(accountUri.toString()) != null) {
+                return@withLock
+            }
+            pushChannelManager.getChannel(channelType)?.unregister(accountUri.toString())
+            pushSettingRepo.deletePushSetting(accountUri.toString())
+            pushSettingRepo.deleteEndpoint(accountUri.toString())
+        }
     }
 
     suspend fun onEndpointInvalidated(accountUri: FormalUri, channel: PushChannelType) =

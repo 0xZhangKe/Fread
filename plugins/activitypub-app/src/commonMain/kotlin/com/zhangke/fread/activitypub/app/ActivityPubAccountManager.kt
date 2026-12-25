@@ -8,7 +8,6 @@ import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubOAuthor
 import com.zhangke.fread.activitypub.app.internal.auth.LoggedAccountProvider
 import com.zhangke.fread.activitypub.app.internal.content.ActivityPubContent
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
-import com.zhangke.fread.activitypub.app.internal.push.OldVersionActivityPubPushManager
 import com.zhangke.fread.activitypub.app.internal.repo.account.ActivityPubLoggedAccountRepo
 import com.zhangke.fread.activitypub.app.internal.uri.UserUriTransformer
 import com.zhangke.fread.activitypub.app.internal.usecase.ActivityPubAccountLogoutUseCase
@@ -25,15 +24,8 @@ import com.zhangke.fread.status.model.notActivityPub
 import com.zhangke.fread.status.platform.BlogPlatform
 import com.zhangke.fread.status.uri.FormalUri
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
-import kotlin.time.Duration.Companion.milliseconds
-
-private const val ACCOUNT_CACHE_WAIT_TIMEOUT_MS = 5_000L
 
 class ActivityPubAccountManager(
     private val oAuthor: ActivityPubOAuthor,
@@ -42,13 +34,10 @@ class ActivityPubAccountManager(
     private val accountRepo: ActivityPubLoggedAccountRepo,
     private val userUriTransformer: UserUriTransformer,
     private val accountAdapter: ActivityPubLoggedAccountAdapter,
-    private val activityPubPushManager: OldVersionActivityPubPushManager,
     private val applicationCoroutineScope: ApplicationCoroutineScope,
     private val accountEntityAdapter: ActivityPubAccountEntityAdapter,
     private val accountLogout: ActivityPubAccountLogoutUseCase,
 ) : IAccountManager {
-
-    private val accountCacheRevision = MutableStateFlow(0L)
 
     init {
         applicationCoroutineScope.launch {
@@ -56,7 +45,6 @@ class ActivityPubAccountManager(
                 .collect {
                     clientManager.clearCache()
                     loggedAccountProvider.updateAccounts(it)
-                    accountCacheRevision.update { revision -> revision + 1 }
                 }
         }
     }
@@ -121,17 +109,6 @@ class ActivityPubAccountManager(
         return true
     }
 
-    override fun subscribeNotification() {
-        applicationCoroutineScope.launch {
-            accountRepo.queryAll().forEach { account ->
-                subscribeNotificationForAccount(account)
-            }
-            accountRepo.onNewAccountFlow.collect {
-                subscribeNotificationForAccount(it)
-            }
-        }
-    }
-
     override suspend fun cancelFollowRequest(
         account: LoggedAccount,
         user: BlogAuthor,
@@ -145,18 +122,6 @@ class ActivityPubAccountManager(
             .accountRepo
             .unfollow(user.userId!!)
             .map { }
-    }
-
-    private suspend fun subscribeNotificationForAccount(account: ActivityPubLoggedAccount) {
-        withTimeoutOrNull(ACCOUNT_CACHE_WAIT_TIMEOUT_MS.milliseconds) {
-            accountCacheRevision.first { revision ->
-                val cachedToken = loggedAccountProvider.getAccount(account.uri)?.token
-                revision > 0 && cachedToken?.accessToken == account.token.accessToken
-            }
-        } ?: return
-
-        val role = PlatformLocator(baseUrl = account.platform.baseUrl, accountUri = account.uri)
-        activityPubPushManager.subscribe(role, account.userId)
     }
 
     override suspend fun getRelationships(

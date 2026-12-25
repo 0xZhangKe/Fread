@@ -29,6 +29,7 @@ class UnifiedPushService : PushService() {
                 instance = instance,
                 content = message.content,
                 decrypted = message.decrypted,
+                channelType = PushChannelType.UNIFIED,
             )
         }
     }

@@ -45,6 +45,10 @@ class PushSettingRepo(
 
     suspend fun getSelectedChannelType(): PushChannelType? {
         if (!isPushEnabled()) return null
+        return getLastSelectedChannelType()
+    }
+
+    suspend fun getLastSelectedChannelType(): PushChannelType? {
         val selectedChannel = configManager.getString(KEY_SELECTED_PUSH_CHANNEL)
         return PushChannelType.entries.find { it.name == selectedChannel }
     }

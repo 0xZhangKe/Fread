@@ -9,6 +9,7 @@ interface PushEventReceiver {
         instance: String,
         content: ByteArray,
         decrypted: Boolean,
+        channelType: PushChannelType,
     )
 
     suspend fun onNewEndpoint(

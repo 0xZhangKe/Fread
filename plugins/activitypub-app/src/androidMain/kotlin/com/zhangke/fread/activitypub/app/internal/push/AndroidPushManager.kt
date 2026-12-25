@@ -40,7 +40,6 @@ class AndroidPushManager(
     private val mutex = Mutex()
 
     init {
-        // TODO: waiting for account token
         applicationCoroutineScope.launch {
             accountRepo.onNewAccountFlow.collect { account ->
                 onAccountLogin(account)

@@ -1,5 +1,6 @@
 package com.zhangke.fread.activitypub.app
 
+import com.zhangke.framework.module.ModuleStartup
 import com.zhangke.framework.nav.NavEntryProvider
 import com.zhangke.fread.activitypub.app.internal.adapter.ActivityPubAccountEntityAdapter
 import com.zhangke.fread.activitypub.app.internal.adapter.ActivityPubApplicationEntityAdapter
@@ -112,7 +113,7 @@ val activityPubModule = module {
     factoryOf(::ActivityPubStatusResolver)
     factoryOf(::ActivityPubNotificationResolver)
     factoryOf(::ActivityPubPublishManager)
-    factoryOf(::ActivityPubStartup)
+    factoryOf(::ActivityPubStartup) bind ModuleStartup::class
     factoryOf(::ActivityPubUrlInterceptor) bind BrowserInterceptor::class
     factoryOf(::ActivityPubContentMigrator)
 

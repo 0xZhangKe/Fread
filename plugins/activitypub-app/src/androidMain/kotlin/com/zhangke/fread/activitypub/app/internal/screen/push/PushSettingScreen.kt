@@ -259,12 +259,14 @@ private fun PushChannelSelector(
                         }
 
                         PushChannelType.UNIFIED -> {
-                            showingDialogType = if (UnifiedPushUtils.isAvailable(context)) {
-                                PushSettingDialogType.SwitchToUnifiedPush
-                            } else if (uiState.accountList.none { it.isSupportUnifiedPushChannel }) {
-                                PushSettingDialogType.NoAccountSupportsUnifiedPush
-                            } else {
-                                PushSettingDialogType.UnifiedPushNotAvailable
+                            showingDialogType = when {
+                                uiState.accountList.none { it.isSupportUnifiedPushChannel } ->
+                                    PushSettingDialogType.NoAccountSupportsUnifiedPush
+
+                                !UnifiedPushUtils.isAvailable(context) ->
+                                    PushSettingDialogType.UnifiedPushNotAvailable
+
+                                else -> PushSettingDialogType.SwitchToUnifiedPush
                             }
                         }
                     }

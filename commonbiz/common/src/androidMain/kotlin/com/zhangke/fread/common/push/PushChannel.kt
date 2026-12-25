@@ -6,6 +6,8 @@ interface PushChannel {
 
     val type: PushChannelType
 
+    suspend fun onAppStart() {}
+
     fun isAvailable(context: Context): Boolean
 
     suspend fun requestEndpoint(

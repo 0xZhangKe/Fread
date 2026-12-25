@@ -21,6 +21,7 @@ class RestorePushSubscriptionUseCase(
         cleanLegacyPushRelay()
         if (!pushSettingRepo.isPushEnabled()) return
         val channel = getOrSelectDefaultChannel().getOrNull() ?: return
+        channel.onAppStart()
         val accountToSettings = accountRepo.queryAll()
             .filter { checkAccountNeedRestore(it, channel.type) }
             .mapNotNull { account ->

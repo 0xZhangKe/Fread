@@ -5,7 +5,6 @@ import com.zhangke.fread.activitypub.app.internal.adapter.ActivityPubAccountEnti
 import com.zhangke.fread.activitypub.app.internal.adapter.ActivityPubLoggedAccountAdapter
 import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubClientManager
 import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubOAuthor
-import com.zhangke.fread.activitypub.app.internal.auth.LoggedAccountProvider
 import com.zhangke.fread.activitypub.app.internal.content.ActivityPubContent
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
 import com.zhangke.fread.activitypub.app.internal.repo.account.ActivityPubLoggedAccountRepo
@@ -30,7 +29,6 @@ import kotlinx.coroutines.launch
 class ActivityPubAccountManager(
     private val oAuthor: ActivityPubOAuthor,
     private val clientManager: ActivityPubClientManager,
-    private val loggedAccountProvider: LoggedAccountProvider,
     private val accountRepo: ActivityPubLoggedAccountRepo,
     private val userUriTransformer: UserUriTransformer,
     private val accountAdapter: ActivityPubLoggedAccountAdapter,
@@ -44,7 +42,6 @@ class ActivityPubAccountManager(
             accountRepo.getAllAccountFlow()
                 .collect {
                     clientManager.clearCache()
-                    loggedAccountProvider.updateAccounts(it)
                 }
         }
     }

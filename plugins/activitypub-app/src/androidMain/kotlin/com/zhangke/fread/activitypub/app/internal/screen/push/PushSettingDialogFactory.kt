@@ -94,6 +94,9 @@ fun PushSettingRetentionDialog(
         negativeButtonText = stringResource(LocalizedString.setting_push_keep_editing_button),
         positiveButtonText = stringResource(LocalizedString.setting_push_discard_button),
         onNegativeClick = onCloseRequest,
-        onPositiveClick = onDiscardClick,
+        onPositiveClick = {
+            onCloseRequest()
+            onDiscardClick()
+        },
     )
 }

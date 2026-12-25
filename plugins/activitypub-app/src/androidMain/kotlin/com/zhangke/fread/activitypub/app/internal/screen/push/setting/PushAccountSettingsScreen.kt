@@ -1,6 +1,7 @@
 package com.zhangke.fread.activitypub.app.internal.screen.push.setting
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,11 +10,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -34,6 +41,7 @@ import androidx.navigation3.runtime.NavKey
 import com.zhangke.framework.composable.ConsumeFlow
 import com.zhangke.framework.composable.ConsumeSnackbarFlow
 import com.zhangke.framework.composable.LoadingDialog
+import com.zhangke.framework.composable.PopupMenu
 import com.zhangke.framework.composable.Toolbar
 import com.zhangke.framework.composable.rememberSnackbarHostState
 import com.zhangke.framework.composable.textString
@@ -223,11 +231,13 @@ private fun PushSettingsTurnOnContent(
     onCheckedChange: ((PushSettings) -> PushSettings) -> Unit,
 ) {
     Column(modifier = modifier) {
-        Text(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-            text = stringResource(LocalizedString.setting_push_notification_types),
-            style = MaterialTheme.typography.titleMedium,
-        )
+        if (pushSettings.policyAvailable) {
+            PushPolicySelector(
+                modifier = Modifier.fillMaxWidth(),
+                pushSettings = pushSettings,
+                onCheckedChange = onCheckedChange,
+            )
+        }
         SwitchableRow(pushSettings.mentionLabelName, pushSettings.mention) { checked ->
             onCheckedChange { it.copy(mention = checked) }
         }
@@ -276,6 +286,55 @@ private fun PushSettingsTurnOnContent(
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
+    }
+}
+
+@Composable
+private fun PushPolicySelector(
+    modifier: Modifier = Modifier,
+    pushSettings: PushSettings,
+    onCheckedChange: ((PushSettings) -> PushSettings) -> Unit,
+) {
+    var policySelectorVisible by remember { mutableStateOf(false) }
+    Row(
+        modifier = modifier
+            .clickable { policySelectorVisible = true }
+            .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            modifier = Modifier,
+            text = stringResource(LocalizedString.setting_push_policy_title),
+        )
+        Spacer(modifier = Modifier.weight(1F))
+        Text(
+            modifier = Modifier,
+            text = pushSettings.policy.displayName(),
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Column {
+            Icon(
+                modifier = Modifier.size(16.dp),
+                imageVector = Icons.AutoMirrored.Filled.ArrowForwardIos,
+                contentDescription = null,
+            )
+            PopupMenu(
+                expanded = policySelectorVisible,
+                onDismissRequest = { policySelectorVisible = false },
+            ) {
+                PushSettings.Policy.entries.forEach { policy ->
+                    DropdownMenuItem(
+                        text = {
+                            Text(text = policy.displayName())
+                        },
+                        onClick = {
+                            onCheckedChange { it.copy(policy = policy) }
+                            policySelectorVisible = false
+                        },
+                    )
+                }
+            }
+        }
     }
 }
 

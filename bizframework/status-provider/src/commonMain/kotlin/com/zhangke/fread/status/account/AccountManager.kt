@@ -65,12 +65,6 @@ class AccountManager(
         }
     }
 
-    fun subscribeNotification() {
-        for (manager in accountManagerList) {
-            manager.subscribeNotification()
-        }
-    }
-
     suspend fun getRelationships(
         account: LoggedAccount,
         accounts: List<BlogAuthor>,
@@ -132,8 +126,6 @@ interface IAccountManager {
         account: LoggedAccount,
         user: BlogAuthor,
     ): Result<Unit>?
-
-    fun subscribeNotification()
 }
 
 sealed interface AccountRefreshResult {

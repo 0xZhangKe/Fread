@@ -96,6 +96,12 @@ internal class XrpcAuthPlugin(
     companion object : HttpClientPlugin<Config, XrpcAuthPlugin> {
 
         private const val REFRESH_TOKEN_METHOD = "com.atproto.server.refreshSession"
+
+        private val refreshTokenRequiredRequests = arrayOf(
+            REFRESH_TOKEN_METHOD,
+            "com.atproto.server.deleteSession",
+        )
+
         private const val REFRESH_TOKEN_PATH = "/xrpc/$REFRESH_TOKEN_METHOD"
 
         override val key = AttributeKey<XrpcAuthPlugin>("XrpcAuthPlugin")
@@ -153,7 +159,7 @@ internal class XrpcAuthPlugin(
         }
 
         private val HttpRequestBuilder.isRefreshTokenRequest: Boolean
-            get() = url.pathSegments.contains(REFRESH_TOKEN_METHOD)
+            get() = refreshTokenRequiredRequests.any { url.pathSegments.contains(it) }
 
         private suspend fun refreshToken(
             scope: HttpClient,

@@ -1,11 +1,11 @@
 package com.zhangke.fread.activitypub.app.internal.repo.account
 
-import com.zhangke.fread.status.model.createActivityPubProtocol
 import com.zhangke.fread.activitypub.app.internal.db.ActivityPubLoggedAccountDao
 import com.zhangke.fread.activitypub.app.internal.db.ActivityPubLoggedAccountEntity
 import com.zhangke.fread.activitypub.app.internal.db.old.OldActivityPubLoggedAccountEntity
 import com.zhangke.fread.activitypub.app.internal.db.old.OldActivityPubLoggerAccountDao
 import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
+import com.zhangke.fread.status.model.createActivityPubProtocol
 import com.zhangke.fread.status.platform.BlogPlatform
 import com.zhangke.fread.status.uri.FormalUri
 
@@ -22,7 +22,7 @@ object LoggedAccountMigrateUtil {
         oldDao.nukeTable()
     }
 
-    private suspend fun convertToLoggedAccount(
+    private fun convertToLoggedAccount(
         entity: OldActivityPubLoggedAccountEntity,
     ): ActivityPubLoggedAccountEntity {
         val account = ActivityPubLoggedAccount(

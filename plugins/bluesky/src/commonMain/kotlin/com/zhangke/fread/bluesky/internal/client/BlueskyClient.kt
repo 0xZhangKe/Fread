@@ -27,12 +27,12 @@ import app.bsky.feed.GetPostThreadResponse
 import app.bsky.feed.GetPostsQueryParams
 import app.bsky.feed.GetPostsResponse
 import app.bsky.feed.GetQuotesQueryParams
-import app.bsky.feed.PostView
 import app.bsky.feed.GetRepostedByQueryParams
 import app.bsky.feed.GetSuggestedFeedsQueryParams
 import app.bsky.feed.GetSuggestedFeedsResponse
 import app.bsky.feed.GetTimelineQueryParams
 import app.bsky.feed.GetTimelineResponse
+import app.bsky.feed.PostView
 import app.bsky.feed.SearchPostsQueryParams
 import app.bsky.feed.SearchPostsResponse
 import app.bsky.graph.GetBlocksQueryParams
@@ -102,6 +102,18 @@ class BlueskyClient(
         labelersCache,
     )
 ) {
+
+    fun copyForLogout(account: BlueskyLoggedAccount): BlueskyClient {
+        return BlueskyClient(
+            baseUrl = baseUrl,
+            engine = engine,
+            json = json,
+            loggedAccountProvider = { account },
+            newSessionUpdater = {},
+            onLoginRequest = {},
+            labelersCache = labelersCache,
+        )
+    }
 
     suspend fun createSessionCatching(request: CreateSessionRequest): Result<CreateSessionResponse> {
         return runCatching { createSession(request) }.toResult()
@@ -270,6 +282,10 @@ class BlueskyClient(
         return runCatching {
             searchPosts(SearchPostsQueryParams(q = "", url = Uri(uri)))
         }.toResult()
+    }
+
+    suspend fun deleteSessionCatching(): Result<Unit> {
+        return runCatching { deleteSession() }.toResult()
     }
 
     private fun <T : Any> Result<AtpResponse<T>>.toResult(): Result<T> {

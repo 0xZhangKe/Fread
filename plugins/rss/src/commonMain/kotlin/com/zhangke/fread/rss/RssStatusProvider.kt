@@ -1,11 +1,13 @@
 package com.zhangke.fread.rss
 
+import com.zhangke.fread.rss.internal.push.RssPushManager
 import com.zhangke.fread.status.IStatusProvider
 import com.zhangke.fread.status.account.IAccountManager
 import com.zhangke.fread.status.content.IContentManager
 import com.zhangke.fread.status.notification.INotificationResolver
-import com.zhangke.fread.status.platform.IPlatformResolver
 import com.zhangke.fread.status.publish.IPublishBlogManager
+import com.zhangke.fread.status.push.IPushManager
+import com.zhangke.fread.status.push.PushManager
 import com.zhangke.fread.status.screen.IStatusScreenProvider
 import com.zhangke.fread.status.search.ISearchEngine
 import com.zhangke.fread.status.source.IStatusSourceResolver
@@ -20,6 +22,7 @@ class RssStatusProvider(
     rssStatusSourceResolver: RssStatusSourceResolver,
     rssNotificationResolver: RssNotificationResolver,
     rssPublishManager: RssPublishManager,
+    rssPushManager: RssPushManager,
 ) : IStatusProvider {
 
     override val contentManager: IContentManager = contentManager
@@ -37,4 +40,6 @@ class RssStatusProvider(
     override val notificationResolver: INotificationResolver = rssNotificationResolver
 
     override val publishManager: IPublishBlogManager = rssPublishManager
+
+    override val pushManager: IPushManager = rssPushManager
 }

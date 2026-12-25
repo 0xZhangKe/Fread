@@ -21,6 +21,7 @@ data class ActivityPubLoggedAccount(
     val statusesCount: Long,
     val note: String,
     val bot: Boolean,
+    val role: ActivityPubRole? = null,
     override val uri: FormalUri,
     override val webFinger: WebFinger,
     override val platform: BlogPlatform,
@@ -30,7 +31,7 @@ data class ActivityPubLoggedAccount(
     override val emojis: List<Emoji>,
 ) : LoggedAccount {
 
-    override val id: String? get() = userId
+    override val id: String get() = userId
 
     override val prettyHandle: String
         get() {

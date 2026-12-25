@@ -33,8 +33,6 @@ class SignalArchiveAccountManager() : IAccountManager {
         return false
     }
 
-    override fun subscribeNotification() {}
-
     override suspend fun getRelationships(
         account: LoggedAccount,
         accounts: List<BlogAuthor>,

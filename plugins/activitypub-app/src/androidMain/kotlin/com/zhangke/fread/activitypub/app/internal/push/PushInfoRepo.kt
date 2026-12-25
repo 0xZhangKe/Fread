@@ -26,6 +26,9 @@ interface PushInfoDao {
     @Query("SELECT * FROM $TABLE_NAME WHERE accountId = :accountId")
     suspend fun getPushInfo(accountId: String): PushInfo?
 
+    @Query("SELECT * FROM $TABLE_NAME")
+    suspend fun queryAll(): List<PushInfo>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(info: PushInfo)
 
@@ -52,12 +55,8 @@ class PushInfoRepo(database: PushInfoDatabase) {
 
     private val pushDao = database.pushInfoDao()
 
-    suspend fun getPushInfo(accountId: String): PushInfo? {
-        return pushDao.getPushInfo(accountId)
-    }
-
-    suspend fun insert(info: PushInfo) {
-        pushDao.insert(info)
+    suspend fun queryAll(): List<PushInfo> {
+        return pushDao.queryAll()
     }
 
     suspend fun delete(accountId: String) {

@@ -10,6 +10,7 @@ import com.zhangke.fread.activitypub.app.internal.repo.account.ActivityPubLogged
 import com.zhangke.fread.common.content.FreadContentRepo
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 class ActivityPubStartup(
     private val contentRepo: FreadContentRepo,
@@ -24,7 +25,7 @@ class ActivityPubStartup(
             contentMigrator.migrate()
             loggedAccountRepo.initialize()
             accountRepo.onNewAccountFlow.collect { account ->
-                delay(500)
+                delay(500.milliseconds)
                 val contentExist = contentRepo.getAllContent()
                     .filterIsInstance<ActivityPubContent>()
                     .container { it.baseUrl == account.baseUrl }

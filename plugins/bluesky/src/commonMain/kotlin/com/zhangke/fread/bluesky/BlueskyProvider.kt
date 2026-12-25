@@ -1,12 +1,13 @@
 package com.zhangke.fread.bluesky
 
 import com.zhangke.fread.bluesky.internal.content.BlueskyContentManager
+import com.zhangke.fread.bluesky.internal.push.BskyPushManager
 import com.zhangke.fread.status.IStatusProvider
 import com.zhangke.fread.status.account.IAccountManager
 import com.zhangke.fread.status.content.IContentManager
 import com.zhangke.fread.status.notification.INotificationResolver
-import com.zhangke.fread.status.platform.IPlatformResolver
 import com.zhangke.fread.status.publish.IPublishBlogManager
+import com.zhangke.fread.status.push.IPushManager
 import com.zhangke.fread.status.screen.IStatusScreenProvider
 import com.zhangke.fread.status.search.ISearchEngine
 import com.zhangke.fread.status.source.IStatusSourceResolver
@@ -21,6 +22,7 @@ class BlueskyProvider(
     accountManager: BlueskyAccountManager,
     notificationResolver: BlueskyNotificationResolver,
     blueskyPublishManager: BlueskyPublishManager,
+    bskyPushManager: BskyPushManager,
 ) : IStatusProvider {
 
     override val contentManager: IContentManager = blueskyContentManager
@@ -38,4 +40,6 @@ class BlueskyProvider(
     override val notificationResolver: INotificationResolver = notificationResolver
 
     override val publishManager: IPublishBlogManager = blueskyPublishManager
+
+    override val pushManager: IPushManager = bskyPushManager
 }

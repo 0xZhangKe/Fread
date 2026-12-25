@@ -102,7 +102,7 @@ class FreadActivity : ComponentActivity(), CallbackableActivity {
 
     private fun subscribeNotification() {
         lifecycleScope.launch {
-            statusProvider.accountManager.subscribeNotification()
+            statusProvider.pushManager.restorePushSubscription()
         }
     }
 
@@ -111,7 +111,6 @@ class FreadActivity : ComponentActivity(), CallbackableActivity {
         val selfPermissionState =
             ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
         if (selfPermissionState == PackageManager.PERMISSION_GRANTED) return true
-//        if (shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) return false
         requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         return false
     }

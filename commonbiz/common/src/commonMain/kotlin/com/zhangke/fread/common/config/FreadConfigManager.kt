@@ -41,6 +41,8 @@ class FreadConfigManager(
                     "Only describe what you can clearly see; do not guess at names or details."
 
         private const val LOCAL_KEY_PREFER_FEEDS_THUMBNAIL_ENABLE = "prefer_feeds_thumbnail_enable"
+
+        private const val KEY_FCM_TOKEN_REFRESH_PENDING = "fcm_token_refresh_pending"
     }
 
     val statusConfigFlow: StateFlow<StatusConfig>
@@ -266,6 +268,16 @@ class FreadConfigManager(
         feedsPreferThumbnailEnable = enabled
         withContext(Dispatchers.IO) {
             localConfigManager.putBoolean(LOCAL_KEY_PREFER_FEEDS_THUMBNAIL_ENABLE, enabled)
+        }
+    }
+
+    suspend fun getFcmTokenRefreshPending(): Boolean {
+        return localConfigManager.getBoolean(KEY_FCM_TOKEN_REFRESH_PENDING) ?: false
+    }
+
+    suspend fun updateFcmTokenRefreshPending(pending: Boolean) {
+        withContext(Dispatchers.IO) {
+            localConfigManager.putBoolean(KEY_FCM_TOKEN_REFRESH_PENDING, pending)
         }
     }
 }

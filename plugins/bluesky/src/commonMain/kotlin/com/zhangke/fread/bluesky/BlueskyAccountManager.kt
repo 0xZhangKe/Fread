@@ -68,10 +68,6 @@ class BlueskyAccountManager(
         return true
     }
 
-    override fun subscribeNotification() {
-
-    }
-
     override suspend fun getRelationships(
         account: LoggedAccount,
         accounts: List<BlogAuthor>,

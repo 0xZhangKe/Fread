@@ -40,6 +40,7 @@ kotlin {
                 }
 
                 implementation(compose.components.resources)
+                implementation(libs.compose.material3)
 
                 implementation(libs.jetbrains.lifecycle.viewmodel)
                 implementation(libs.krouter.runtime)

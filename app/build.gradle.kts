@@ -106,8 +106,8 @@ dependencies {
     }
     implementation(project(path = ":app-hosting"))
 
-    implementation(compose.material3)
     implementation(compose.components.resources)
+    implementation(libs.compose.material3)
 
     implementation(libs.bundles.androidx.activity)
     implementation(libs.imageLoader)

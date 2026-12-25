@@ -6,10 +6,10 @@ import com.zhangke.fread.status.content.ContentManager
 import com.zhangke.fread.status.content.IContentManager
 import com.zhangke.fread.status.notification.INotificationResolver
 import com.zhangke.fread.status.notification.NotificationResolver
-import com.zhangke.fread.status.platform.IPlatformResolver
-import com.zhangke.fread.status.platform.PlatformResolver
 import com.zhangke.fread.status.publish.IPublishBlogManager
 import com.zhangke.fread.status.publish.PublishBlogManager
+import com.zhangke.fread.status.push.IPushManager
+import com.zhangke.fread.status.push.PushManager
 import com.zhangke.fread.status.screen.IStatusScreenProvider
 import com.zhangke.fread.status.screen.StatusScreenProvider
 import com.zhangke.fread.status.search.ISearchEngine
@@ -39,6 +39,8 @@ class StatusProvider(private val providers: List<IStatusProvider>) {
     val notificationResolver = NotificationResolver(providers.map { it.notificationResolver })
 
     val publishManager = PublishBlogManager(providers.map { it.publishManager })
+
+    val pushManager = PushManager(providers.map { it.pushManager })
 }
 
 interface IStatusProvider {
@@ -58,4 +60,6 @@ interface IStatusProvider {
     val notificationResolver: INotificationResolver
 
     val publishManager: IPublishBlogManager
+
+    val pushManager: IPushManager
 }

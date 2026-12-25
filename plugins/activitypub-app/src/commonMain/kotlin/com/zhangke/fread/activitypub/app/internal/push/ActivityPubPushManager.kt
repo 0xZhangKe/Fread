@@ -1,10 +1,11 @@
 package com.zhangke.fread.activitypub.app.internal.push
 
-import com.zhangke.fread.status.model.PlatformLocator
+import com.zhangke.fread.activitypub.app.internal.model.ActivityPubLoggedAccount
+import com.zhangke.fread.status.push.IPushManager
+import com.zhangke.fread.status.uri.FormalUri
 
-expect class ActivityPubPushManager {
+interface ActivityPubPushManager : IPushManager {
 
-    suspend fun subscribe(locator: PlatformLocator, accountId: String)
-
-    suspend fun unsubscribe(locator: PlatformLocator, accountId: String)
+    suspend fun onAccountLogout(accountUri: FormalUri, account: ActivityPubLoggedAccount?)
 }
+

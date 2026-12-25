@@ -1,31 +1,29 @@
 package com.zhangke.fread.activitypub.app.internal.repo.platform
 
 import com.zhangke.activitypub.entities.ActivityPubInstanceEntity
-import com.zhangke.framework.architect.coroutines.ApplicationScope
 import com.zhangke.framework.network.FormalBaseUrl
 import com.zhangke.fread.activitypub.app.internal.adapter.ActivityPubInstanceAdapter
 import com.zhangke.fread.activitypub.app.internal.adapter.ActivityPubPlatformEntityAdapter
 import com.zhangke.fread.activitypub.app.internal.auth.ActivityPubClientManager
-import com.zhangke.fread.activitypub.app.internal.auth.LoggedAccountProvider
 import com.zhangke.fread.activitypub.app.internal.db.ActivityPubDatabases
 import com.zhangke.fread.status.model.PlatformLocator
 import com.zhangke.fread.status.platform.BlogPlatform
 import com.zhangke.fread.status.platform.PlatformSnapshot
-import kotlinx.coroutines.launch
 
-class ActivityPubPlatformRepo (
+class ActivityPubPlatformRepo(
     databases: ActivityPubDatabases,
     private val clientManager: ActivityPubClientManager,
     private val activityPubPlatformEntityAdapter: ActivityPubPlatformEntityAdapter,
     private val activityPubInstanceAdapter: ActivityPubInstanceAdapter,
     private val platformResourceLoader: BlogPlatformResourceLoader,
     private val mastodonInstanceRepo: MastodonInstanceRepo,
-    private val loggedAccountProvider: LoggedAccountProvider,
 ) {
 
     private val localPlatformSnapshotList = mutableListOf<PlatformSnapshot>()
 
     private val platformDao = databases.getPlatformDao()
+
+    private val platformCache = mutableMapOf<FormalBaseUrl, ActivityPubInstanceEntity>()
 
     suspend fun getPlatform(locator: PlatformLocator): Result<BlogPlatform> {
         return getPlatform(locator.baseUrl)
@@ -64,31 +62,26 @@ class ActivityPubPlatformRepo (
     }
 
     private suspend fun getInstanceInfo(baseUrl: FormalBaseUrl): Result<ActivityPubInstanceEntity> {
-        val instanceFromLocal = platformDao.queryByBaseUrl(baseUrl)
+        platformCache[baseUrl]?.let { return Result.success(it) }
         val locator = PlatformLocator(accountUri = null, baseUrl = baseUrl)
+        val instanceResult = clientManager.getClient(locator).instanceRepo.getInstanceInformation()
+        if (instanceResult.isSuccess) {
+            val instanceEntity = instanceResult.getOrThrow()
+            saveInstanceToCache(baseUrl, instanceEntity)
+            return Result.success(instanceEntity)
+        }
+        val instanceFromLocal = platformDao.queryByBaseUrl(baseUrl)
         if (instanceFromLocal != null) {
-            if (instanceFromLocal.instanceEntity.apiVersions == null) {
-                // refresh local data
-                val accountUri = loggedAccountProvider.getAllAccounts()
-                    .firstOrNull { it.baseUrl == baseUrl }
-                    ?.uri
-                val fixedLocator = PlatformLocator(accountUri = accountUri, baseUrl = baseUrl)
-                ApplicationScope.launch {
-                    clientManager.getClient(fixedLocator)
-                        .instanceRepo
-                        .getInstanceInformation()
-                        .map { activityPubPlatformEntityAdapter.toEntity(baseUrl, it) }
-                        .onSuccess { platformDao.insert(it) }
-                }
-            }
             return Result.success(instanceFromLocal.instanceEntity)
         }
-        val instanceResult = clientManager.getClient(locator).instanceRepo.getInstanceInformation()
-        if (instanceResult.isFailure) {
-            return Result.failure(instanceResult.exceptionOrNull()!!)
-        }
-        val instanceEntity = instanceResult.getOrThrow()
-        platformDao.insert(activityPubPlatformEntityAdapter.toEntity(baseUrl, instanceEntity))
-        return Result.success(instanceEntity)
+        return instanceResult
+    }
+
+    private suspend fun saveInstanceToCache(
+        baseUrl: FormalBaseUrl,
+        entity: ActivityPubInstanceEntity
+    ) {
+        platformCache[baseUrl] = entity
+        platformDao.insert(activityPubPlatformEntityAdapter.toEntity(baseUrl, entity))
     }
 }

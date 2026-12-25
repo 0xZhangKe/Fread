@@ -20,6 +20,7 @@ kotlin {
                 implementation(project(":commonbiz:status-ui"))
 
                 implementation(compose.components.resources)
+                implementation(libs.compose.material3)
 
                 implementation(libs.kotlinx.serialization.core)
                 implementation(libs.kotlinx.serialization.json)

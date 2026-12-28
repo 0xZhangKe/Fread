@@ -2,6 +2,7 @@ package com.zhangke.fread.bluesky.internal.adapter
 
 import app.bsky.embed.AspectRatio
 import app.bsky.embed.ExternalViewExternal
+import app.bsky.embed.GalleryView
 import app.bsky.embed.GalleryViewImage
 import app.bsky.embed.GalleryViewItemUnion
 import app.bsky.embed.ImagesViewImage
@@ -304,6 +305,8 @@ class BlueskyStatusAdapter(
                 embedUnion.value.images.map { it.toMedia() }
             }
 
+            is PostViewEmbedUnion.GalleryView -> embedUnion.value.toMedias()
+
             is PostViewEmbedUnion.VideoView -> {
                 listOf(embedUnion.value.toMedia())
             }
@@ -330,12 +333,14 @@ class BlueskyStatusAdapter(
 
             is RecordWithMediaViewMediaUnion.Unknown -> emptyList()
 
-            is RecordWithMediaViewMediaUnion.GalleryView -> {
-                this.value.items.filterIsInstance<GalleryViewItemUnion.ViewImage>()
-                    .take(6)
-                    .map { it.value.toMedia() }
-            }
+            is RecordWithMediaViewMediaUnion.GalleryView -> value.toMedias()
         }
+    }
+
+    private fun GalleryView.toMedias(): List<BlogMedia> {
+        return items.filterIsInstance<GalleryViewItemUnion.ViewImage>()
+            .take(6)
+            .map { it.value.toMedia() }
     }
 
     private fun ImagesViewImage.toMedia(): BlogMedia {

@@ -140,7 +140,7 @@ class BlueskyClient(
     }
 
     suspend fun getPreferencesForActorCatching(): Result<GetPreferencesResponse> {
-        return runCatching { getPreferencesForActor() }.toResult()
+        return runCatching { getPreferencesForAppBskyActor() }.toResult()
     }
 
     suspend fun putPreferencesCatching(request: PutPreferencesRequest): Result<Unit> {

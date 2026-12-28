@@ -102,7 +102,7 @@ fun ExplorerSearchBar(
             .padding(horizontal = 16.dp),
         insetContainerColor = blurEffectContainerColor(!active, containerColor),
         colors = SearchBarDefaults.colors(
-            containerColor = blurEffectContainerColor(!active, containerColor),
+            containerColor = if (active) containerColor else MaterialTheme.colorScheme.surfaceContainerHigh,
             dividerColor = Color.Transparent,
         ),
         inputField = {

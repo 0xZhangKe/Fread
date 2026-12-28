@@ -2,17 +2,25 @@ package com.zhangke.fread.localization
 
 import java.util.Locale
 
-val LanguageCode.locale: Locale
-    get() =
-        when (this) {
-            LanguageCode.EN_US -> Locale.ENGLISH
-            LanguageCode.DE_DE -> Locale("de", "DE")
-            LanguageCode.ES_ES -> Locale("es", "ES")
-            LanguageCode.FR_FR -> Locale("fr", "FR")
-            LanguageCode.JA_JP -> Locale("ja", "JP")
-            LanguageCode.PT_PT -> Locale("pt", "PT")
-            LanguageCode.RU_RU -> Locale("ru", "RU")
-            LanguageCode.ZH_CN -> Locale.SIMPLIFIED_CHINESE
-            LanguageCode.ZH_HK -> Locale("zh", "HK")
-            LanguageCode.ZH_TW -> Locale("zh", "TW")
+val LanguageCode.languageTag: String
+    get() = when (this) {
+        LanguageCode.ZH_CN,
+        LanguageCode.ZH_HK,
+        LanguageCode.ZH_TW -> code
+
+        else -> code.substringBefore('-')
+    }
+
+fun LanguageCode.Companion.fromLocale(locale: Locale): LanguageCode? {
+    val tag = when (locale.language) {
+        "zh" -> when {
+            locale.country == "HK" -> "zh-HK"
+            locale.country == "TW" -> "zh-TW"
+            locale.country == "CN" -> "zh-CN"
+            locale.script == "Hant" -> "zh-TW"
+            else -> "zh-CN"
         }
+        else -> locale.language
+    }
+    return LanguageCode.entries.firstOrNull { it.languageTag == tag }
+}

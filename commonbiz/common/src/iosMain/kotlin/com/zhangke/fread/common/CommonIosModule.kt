@@ -14,6 +14,7 @@ import com.zhangke.fread.common.db.MixedStatusDatabases
 import com.zhangke.fread.common.db.old.OldFreadContentDatabase
 import com.zhangke.fread.common.handler.TextHandler
 import com.zhangke.fread.common.language.ActivityLanguageHelper
+import com.zhangke.fread.common.language.LanguageHelper
 import com.zhangke.fread.common.utils.MediaFileHelper
 import com.zhangke.fread.common.utils.PlatformUriHelper
 import com.zhangke.fread.common.utils.StorageHelper
@@ -75,6 +76,7 @@ actual fun Module.createPlatformModule() {
     singleOf(::PlatformUriHelper)
     singleOf(::StorageHelper)
     singleOf(::ToastHelper)
+    singleOf(::LanguageHelper)
     singleOf(::ActivityLanguageHelper)
     singleOf(::TextHandler)
     singleOf(::IosSystemBrowserLauncher) bind SystemBrowserLauncher::class

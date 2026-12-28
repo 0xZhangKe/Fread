@@ -5,11 +5,11 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
@@ -22,6 +22,7 @@ import com.zhangke.framework.architect.theme.FreadTheme
 import com.zhangke.fread.common.config.FreadConfigManager
 import com.zhangke.fread.common.daynight.DayNightHelper
 import com.zhangke.fread.common.deeplink.ExternalInputHandler
+import com.zhangke.fread.common.language.ActivityLanguageHelper
 import com.zhangke.fread.common.theme.ThemeType
 import com.zhangke.fread.common.utils.ActivityResultCallback
 import com.zhangke.fread.common.utils.CallbackableActivity
@@ -29,7 +30,9 @@ import com.zhangke.fread.status.StatusProvider
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 
-class FreadActivity : ComponentActivity(), CallbackableActivity {
+class FreadActivity : AppCompatActivity(), CallbackableActivity {
+
+    private val activityLanguageHelper by inject<ActivityLanguageHelper>()
 
     private val requestPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission(),
@@ -58,6 +61,7 @@ class FreadActivity : ComponentActivity(), CallbackableActivity {
             )
         )
         super.onCreate(savedInstanceState)
+        activityLanguageHelper.initialize()
 
         initNotification()
 
@@ -134,6 +138,11 @@ class FreadActivity : ComponentActivity(), CallbackableActivity {
 
     override fun registerCallback(requestCode: Int, callback: ActivityResultCallback) {
         callbacks[requestCode] = callback
+    }
+
+    override fun onResume() {
+        super.onResume()
+        activityLanguageHelper.refreshLanguage()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

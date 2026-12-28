@@ -1,50 +1,81 @@
 package com.zhangke.fread.common.language
 
-import android.content.Context
-import android.os.Build.VERSION
-import android.os.LocaleList
-import com.zhangke.fread.localization.locale
-import java.util.Locale
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.runtime.mutableStateOf
+import androidx.core.os.LocaleListCompat
+import com.zhangke.framework.architect.coroutines.ApplicationScope
+import com.zhangke.framework.utils.Log
+import com.zhangke.fread.common.config.LocalConfigManager
+import com.zhangke.fread.localization.LanguageCode
+import com.zhangke.fread.localization.fromLocale
+import com.zhangke.fread.localization.languageTag
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.launch
 
 actual class ActivityLanguageHelper(
-    private val languageHelper: LanguageHelper,
+    private val localConfigManager: LocalConfigManager,
 ) {
+    private val languageState = mutableStateOf<LanguageSettingItem>(
+        LanguageSettingItem.FollowSystem
+    )
 
-    actual val currentLanguage get() = languageHelper.currentLanguage
+    actual val currentLanguage: LanguageSettingItem
+        get() = languageState.value
 
-    actual fun initialize() {
-        languageHelper.init()
+    private val migration = ApplicationScope.launch(
+        start = CoroutineStart.LAZY,
+    ) {
+        try {
+            migrateLegacyLanguage()
+        } catch (e: Throwable) {
+            Log.d("ActivityLanguageHelper") { "Failed to migrate legacy language(${e.message}): ${e.stackTraceToString()}" }
+        }
+    }
+
+    fun initialize() {
+        refreshLanguage()
+        migration.start()
     }
 
     actual fun setLanguage(item: LanguageSettingItem) {
-        languageHelper.setLanguage(item)
-        languageHelper.topActiveActivity?.let {
-            it.changeLanguage(item)
-            it.recreate()
+        val locales = when (item) {
+            is LanguageSettingItem.FollowSystem ->
+                LocaleListCompat.getEmptyLocaleList()
+
+            is LanguageSettingItem.Language ->
+                LocaleListCompat.forLanguageTags(item.code.languageTag)
         }
+
+        if (AppCompatDelegate.getApplicationLocales() != locales) {
+            AppCompatDelegate.setApplicationLocales(locales)
+        }
+        refreshLanguage()
+    }
+
+    fun refreshLanguage() {
+        languageState.value = readCurrentLanguage()
+    }
+
+    private fun readCurrentLanguage(): LanguageSettingItem {
+        val locale = AppCompatDelegate.getApplicationLocales()[0]
+            ?: return LanguageSettingItem.FollowSystem
+
+        return LanguageCode.fromLocale(locale)
+            ?.let { LanguageSettingItem.Language(it) }
+            ?: LanguageSettingItem.FollowSystem
+    }
+
+    private suspend fun migrateLegacyLanguage() {
+        val languageId = localConfigManager.getString(LOCAL_KEY_LANGUAGE)
+            ?: return
+
+        if (AppCompatDelegate.getApplicationLocales().isEmpty) {
+            val language = LanguageSettingItem.fromLocalId(languageId)
+            if (language is LanguageSettingItem.Language) {
+                setLanguage(language)
+            }
+        }
+
+        localConfigManager.removeKey(LOCAL_KEY_LANGUAGE)
     }
 }
-
-internal fun Context.changeLanguage(item: LanguageSettingItem) {
-    val metrics = resources.displayMetrics
-    val configuration = resources.configuration
-
-    val targetLocale = item.locale
-    Locale.setDefault(targetLocale)
-    if (VERSION.SDK_INT >= 24) {
-        configuration.setLocales(LocaleList(targetLocale))
-    } else {
-        configuration.setLocale(targetLocale)
-    }
-
-    @Suppress("DEPRECATION")
-    resources.updateConfiguration(configuration, metrics)
-}
-
-private val LanguageSettingItem.locale: Locale
-    get() {
-        return when (this) {
-            is LanguageSettingItem.FollowSystem -> Locale.getDefault()
-            is LanguageSettingItem.Language -> code.locale
-        }
-    }

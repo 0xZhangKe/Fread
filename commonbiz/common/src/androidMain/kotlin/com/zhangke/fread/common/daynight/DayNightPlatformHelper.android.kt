@@ -11,7 +11,6 @@ actual class DayNightPlatformHelper {
 
     actual fun setMode(mode: DayNightMode) {
         AppCompatDelegate.setDefaultNightMode(mode.modeValue)
-        TopActivityManager.topActiveActivity?.recreate()
     }
 
     actual fun setAmoledMode(enabled: Boolean) {
@@ -24,5 +23,4 @@ actual class DayNightPlatformHelper {
             DayNightMode.NIGHT -> AppCompatDelegate.MODE_NIGHT_YES
             DayNightMode.FOLLOW_SYSTEM -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
         }
-
 }

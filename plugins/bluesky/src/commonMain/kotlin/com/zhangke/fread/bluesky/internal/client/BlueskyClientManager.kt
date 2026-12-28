@@ -24,6 +24,12 @@ class BlueskyClientManager(
         createHttpClientEngine()
     }
 
+    private val publicClient: BlueskyClient by lazy {
+        getClientNoAccount(
+            baseUrl = FormalBaseUrl.parse("https://public.api.bsky.app")!!
+        )
+    }
+
     init {
         ApplicationScope.launch {
             loggedAccountRepo.queryAllFlow().collect {
@@ -53,6 +59,15 @@ class BlueskyClientManager(
             onLoginRequest = {},
             labelersCache = labelersCache,
         )
+    }
+
+    suspend fun getMixedContentClient(
+        locator: PlatformLocator,
+    ): BlueskyClient {
+        if (loggedAccountRepo.queryAll().isEmpty()) {
+            return publicClient
+        }
+        return getClient(locator)
     }
 
     private fun createClient(
@@ -91,10 +106,7 @@ class BlueskyClientManager(
         }
         val thisPlatformAccounts = loggedAccountRepo.queryAll()
             .filter { it.platform.baseUrl.equalsDomain(locator.baseUrl) }
-        if (thisPlatformAccounts.size > 1) {
-            throwInDebug("Multiple accounts found for base URL: ${locator.baseUrl}")
-            return null
-        }
+
         return thisPlatformAccounts.firstOrNull()
     }
 }

@@ -21,7 +21,7 @@ class BlueskyStatusSourceResolver(
     override suspend fun resolveSourceByUri(uri: FormalUri): Result<StatusSource?> {
         val uriInsight = userUriTransformer.parse(uri) ?: return Result.success(null)
         val locator = PlatformLocator(baseUrl = platformRepo.getAllPlatform().first().baseUrl)
-        val client = clientManager.getClient(locator)
+        val client = clientManager.getMixedContentClient(locator)
         return client.getProfileCatching(GetProfileQueryParams(Did(uriInsight.did)))
             .map { profile -> accountAdapter.createSource(profile) }
     }

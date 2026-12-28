@@ -10,6 +10,7 @@ import com.zhangke.fread.bluesky.internal.adapter.BlueskyStatusAdapter
 import com.zhangke.fread.bluesky.internal.client.BlueskyClientManager
 import com.zhangke.fread.bluesky.internal.repo.BlueskyPlatformRepo
 import com.zhangke.fread.bluesky.internal.usecase.GetAtIdentifierUseCase
+import com.zhangke.fread.bluesky.internal.utils.AtRequestException
 import com.zhangke.fread.status.author.BlogAuthor
 import com.zhangke.fread.status.model.Hashtag
 import com.zhangke.fread.status.model.PlatformLocator
@@ -140,14 +141,21 @@ class BlueskySearchEngine(
     }
 
     override suspend fun searchSourceNoToken(query: String): Result<List<StatusSource>> {
-        val client = clientManager.getClient(getDefaultPlatformLocator())
+        val client = clientManager.getMixedContentClient(getDefaultPlatformLocator())
         val identifier = getAtIdentifier(query)
-            ?: return client.searchActorsCatching(SearchActorsQueryParams(q = query, limit = 10))
-                .map { result ->
-                    result.actors.map { accountAdapter.createSource(it) }
-                }
-        return client.getProfileCatching(GetProfileQueryParams(identifier))
-            .map { profile -> listOf(accountAdapter.createSource(profile)) }
+        if (identifier != null) {
+            val profile = client.getProfileCatching(GetProfileQueryParams(identifier))
+            val error = profile.exceptionOrNull() as? AtRequestException
+            // AppView reports a missing profile as a generic InvalidRequest.
+            if (error?.error != "InvalidRequest" || error.errorMessage != "Profile not found") {
+                return profile.map { listOf(accountAdapter.createSource(it)) }
+            }
+        }
+        return client.searchActorsCatching(
+            SearchActorsQueryParams(q = identifier?.toString() ?: query, limit = 10),
+        ).map { result ->
+            result.actors.map { accountAdapter.createSource(it) }
+        }
     }
 
     private suspend fun getDefaultPlatformLocator(): PlatformLocator {

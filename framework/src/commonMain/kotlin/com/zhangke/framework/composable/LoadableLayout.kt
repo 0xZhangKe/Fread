@@ -7,7 +7,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -85,10 +86,11 @@ fun <T> LoadableLayout(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun BoxScope.DefaultLoading(modifier: Modifier = Modifier) {
     Box(modifier = modifier.fillMaxWidth(0.3F).align(Alignment.Center)) {
-        CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+        LoadingIndicator(modifier = Modifier.align(Alignment.Center))
     }
 }
 

@@ -5,9 +5,9 @@ labels: enhancement
 
 body:
 - type: dropdown
+  id: platform
   attributes:
-    label: "Plugin"
-    description: "Pick the part you want us to add the feature to."
+    label: "Which platform is this feature for?"
     options:
       - Bluesky
       - RSS

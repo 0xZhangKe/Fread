@@ -5,9 +5,9 @@ labels: bug
 
 body:
 - type: dropdown
-  id: plugin
+  id: platform
   attributes:
-    label: "Which plugin did the issue occur in?"
+    label: "Which platform were you using when the issue occurred?"
     options:
       - Bluesky
       - RSS
@@ -55,21 +55,19 @@ body:
     placeholder: "A clear and concise description of what you expected to happen."
 
 - type: dropdown
-  id: platform
+  id: os
   attributes:
-    label: "Which platform did you use?"
-    description: "The operating system in which the bug occured in."
+    label: "Which operating system were you using?"
     options:
       - Android
-      - IOS
+      - iOS
   validations:
     required: true
 
 - type: input
-  id: platform-version
+  id: os-version
   attributes:
-    label: "Platform version"
-    description: "What's the version of your operating system"
+    label: "Operating system version"
     placeholder: "Android 15"
   validations:
     required: false

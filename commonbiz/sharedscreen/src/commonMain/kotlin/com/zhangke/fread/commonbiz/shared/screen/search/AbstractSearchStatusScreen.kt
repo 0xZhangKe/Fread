@@ -64,7 +64,6 @@ fun AbstractSearchStatusScreen(viewModel: AbstractSearchStatusViewModel) {
     ConsumeOpenScreenFlow(viewModel.openScreenFlow)
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SearchStatusContent(
     uiState: SearchStatusUiState,

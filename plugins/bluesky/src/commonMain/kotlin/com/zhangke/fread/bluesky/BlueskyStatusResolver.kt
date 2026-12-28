@@ -69,7 +69,7 @@ class BlueskyStatusResolver(
         val uriInsight = uriTransformer.parse(uri) ?: return null
         val platform = platformRepo.getAllPlatform().first()
         val locator = PlatformLocator(baseUrl = platform.baseUrl)
-        val client = clientManager.getClient(locator)
+        val client = clientManager.getMixedContentClient(locator)
         val account = client.loggedAccountProvider()
         return client.getAuthorFeedCatching(
             GetAuthorFeedQueryParams(

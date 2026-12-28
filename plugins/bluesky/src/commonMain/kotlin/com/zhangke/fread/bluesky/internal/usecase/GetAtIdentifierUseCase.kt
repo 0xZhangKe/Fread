@@ -1,24 +1,23 @@
 package com.zhangke.fread.bluesky.internal.usecase
 
-import com.zhangke.framework.utils.RegexFactory
-import com.zhangke.framework.utils.WebFinger
 import sh.christian.ozone.api.AtIdentifier
 import sh.christian.ozone.api.Did
 import sh.christian.ozone.api.Handle
 
-class GetAtIdentifierUseCase() {
+class GetAtIdentifierUseCase {
+
+    private val profileUrl = Regex(
+        """(?:https?://)?bsky\.app/profile/([^/?#\s]+)/?(?:[?#]\S*)?""",
+        RegexOption.IGNORE_CASE,
+    )
 
     operator fun invoke(text: String): AtIdentifier? {
-        // did, handle, homePageUrl
-        if (RegexFactory.didRegex.matches(text)) return Did(text)
-        val webFinger = WebFinger.create(text)
-        if (webFinger != null) {
-            val handle = webFinger.toString().let { runCatching { Handle(it) } }.getOrNull()
-            if (handle != null) return handle
-        }
-        return text.substringAfterLast("/")
-            .let { WebFinger.create(it) }
-            ?.let { runCatching { Handle(it.toString()) } }
-            ?.getOrNull()
+        val query = text.trim()
+        val actor = profileUrl.matchEntire(query)?.groupValues?.get(1) ?: query
+        if (Did.Regex.matches(actor)) return Did(actor)
+
+        val handle = actor.removePrefix("@")
+        if (handle.length > 253 || !Handle.Regex.matches(handle)) return null
+        return Handle(handle.lowercase())
     }
 }

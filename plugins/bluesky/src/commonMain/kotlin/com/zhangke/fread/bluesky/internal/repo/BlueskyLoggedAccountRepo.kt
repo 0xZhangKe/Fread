@@ -1,18 +1,20 @@
 package com.zhangke.fread.bluesky.internal.repo
 
+import app.bsky.actor.ProfileViewDetailed
+import com.atproto.server.RefreshSessionResponse
 import com.zhangke.fread.bluesky.internal.account.BlueskyLoggedAccount
+import com.zhangke.fread.bluesky.internal.adapter.BlueskyAccountAdapter
 import com.zhangke.fread.bluesky.internal.db.BlueskyLoggedAccountDao
-import com.zhangke.fread.bluesky.internal.db.BlueskyLoggedAccountDatabase
 import com.zhangke.fread.bluesky.internal.db.BlueskyLoggedAccountEntity
 import com.zhangke.fread.common.utils.getCurrentTimeMillis
+import com.zhangke.fread.status.uri.FormalUri
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 class BlueskyLoggedAccountRepo(
-    database: BlueskyLoggedAccountDatabase,
+    private val dao: BlueskyLoggedAccountDao,
+    private val accountAdapter: BlueskyAccountAdapter,
 ) {
-
-    private val dao: BlueskyLoggedAccountDao = database.getDao()
 
     fun queryAllFlow(): Flow<List<BlueskyLoggedAccount>> {
         return dao.queryAllFlow().map { list -> list.map { it.account } }
@@ -37,13 +39,17 @@ class BlueskyLoggedAccountRepo(
         dao.insert(entity)
     }
 
-    suspend fun updateAccount(account: BlueskyLoggedAccount, newAccount: BlueskyLoggedAccount) {
-        if (dao.queryByUri(account.uri.toString()) == null) return
-        if (account.did != newAccount.did) {
-            // maybe did will change?
-            deleteByUri(account.uri.toString())
+    suspend fun updateProfile(uri: FormalUri, profile: ProfileViewDetailed): BlueskyLoggedAccount? {
+        return dao.updateAccount(uri.toString()) { current ->
+            if (current.did != profile.did.did) return@updateAccount null
+            accountAdapter.updateProfile(current, profile)
         }
-        insert(newAccount)
+    }
+
+    suspend fun updateSession(uri: FormalUri, session: RefreshSessionResponse) {
+        dao.updateAccount(uri.toString()) { current ->
+            accountAdapter.updateNewSession(current, session)
+        }
     }
 
     suspend fun deleteByUri(uri: String) {

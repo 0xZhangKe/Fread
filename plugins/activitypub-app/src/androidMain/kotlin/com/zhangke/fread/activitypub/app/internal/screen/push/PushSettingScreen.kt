@@ -25,6 +25,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -78,7 +80,7 @@ fun PushSettingScreen() {
         onDismissRequest = {},
     )
     LaunchedEffect(Unit) {
-        viewModel.onRefresh()
+        viewModel.onRefresh(false)
     }
     Scaffold(
         topBar = {
@@ -91,9 +93,21 @@ fun PushSettingScreen() {
             SnackbarHost(hostState = snackbarHost)
         },
     ) { innerPaddings ->
+        val refreshState = rememberPullToRefreshState()
         PullToRefreshBox(
-            isRefreshing = uiState.pageLoadingState is LoadState.Loading,
-            onRefresh = viewModel::onRefresh,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPaddings),
+            isRefreshing = uiState.showRefreshIndicator,
+            state = refreshState,
+            indicator = {
+                PullToRefreshDefaults.LoadingIndicator(
+                    state = refreshState,
+                    modifier = Modifier.align(Alignment.TopCenter),
+                    isRefreshing = uiState.showRefreshIndicator,
+                )
+            },
+            onRefresh = { viewModel.onRefresh(true) },
         ) {
             if (uiState.accountList.isEmpty()) {
                 Box(
@@ -140,8 +154,7 @@ fun PushSettingScreen() {
             } else {
                 Column(
                     modifier = Modifier
-                        .verticalScroll(rememberScrollState())
-                        .padding(innerPaddings),
+                        .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     PushChannelSelector(
@@ -166,6 +179,7 @@ fun PushSettingScreen() {
                             },
                         )
                     }
+                    Spacer(modifier = Modifier.height(24.dp))
                 }
             }
         }
@@ -227,6 +241,7 @@ private fun PushChannelSelector(
                 options = options,
                 selectedOption = selectedOption,
                 showCheckmark = false,
+                selectedItemWeight = 1.2F,
                 label = { option ->
                     val selected = option == selectedOption
                     Row(
@@ -238,7 +253,7 @@ private fun PushChannelSelector(
                             Icon(
                                 modifier = Modifier
                                     .padding(end = 8.dp)
-                                    .size(16.dp),
+                                    .size(14.dp),
                                 painter = getChannelIcon(options.toType(option)),
                                 contentDescription = null,
                             )
@@ -246,7 +261,7 @@ private fun PushChannelSelector(
                         Text(
                             modifier = Modifier,
                             text = option,
-                            fontSize = 14.sp,
+                            fontSize = 12.sp,
                         )
                     }
                 },
@@ -366,7 +381,7 @@ private fun PushSettingAccountHeader(
 @Composable
 private fun TurnOffSettingContent(modifier: Modifier) {
     Column(
-        modifier = modifier.padding(horizontal = 16.dp, vertical = 16.dp),
+        modifier = modifier.padding(horizontal = 16.dp),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -386,6 +401,7 @@ private fun TurnOffSettingContent(modifier: Modifier) {
             text = stringResource(LocalizedString.setting_push_account_disabled_message),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        Spacer(modifier = Modifier.height(16.dp))
     }
 }
 

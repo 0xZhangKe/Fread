@@ -27,7 +27,7 @@ fun SimpleAccountInfoBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         BlogAuthorAvatar(
-            modifier = Modifier.size(36.dp),
+            modifier = Modifier.size(42.dp),
             imageUrl = account.avatar,
         )
         Column(
@@ -43,7 +43,7 @@ fun SimpleAccountInfoBar(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                modifier = Modifier.padding(top = 4.dp),
+                modifier = Modifier.padding(top = 2.dp),
                 text = account.prettyHandle,
                 fontSize = 14.sp,
                 lineHeight = 14.sp,

@@ -35,7 +35,7 @@ class PushSettingViewModel(
         field = MutableSharedFlow<TextString>()
 
     init {
-        loadAccountPushSettings()
+        loadAccountPushSettings(false)
         launchInViewModel {
             val fcmAvailable = pushManager.isFcmAvailable(appContext)
             uiState.update {
@@ -44,13 +44,18 @@ class PushSettingViewModel(
         }
     }
 
-    fun onRefresh() {
+    fun onRefresh(showRefreshIndicator: Boolean) {
         if (uiState.value.pageLoadingState is LoadState.Loading) return
-        loadAccountPushSettings()
+        loadAccountPushSettings(showRefreshIndicator)
     }
 
-    private fun loadAccountPushSettings() {
-        uiState.update { it.copy(pageLoadingState = LoadState.loading()) }
+    private fun loadAccountPushSettings(showRefreshIndicator: Boolean) {
+        uiState.update {
+            it.copy(
+                pageLoadingState = LoadState.loading(),
+                showRefreshIndicator = showRefreshIndicator,
+            )
+        }
         launchInViewModel {
             val enabled = pushManager.isPushEnabled()
             val channel = pushManager.getCurrentChannel()?.takeIf { enabled }
@@ -63,14 +68,22 @@ class PushSettingViewModel(
                 if (allResults.none { it.isSuccess }) {
                     val message = allResults.first { it.isFailure }.exceptionOrThrow()
                         .message?.let(::textOf)
-                    uiState.update { it.copy(pageLoadingState = LoadState.failed(message)) }
+                    uiState.update {
+                        it.copy(
+                            pageLoadingState = LoadState.failed(message),
+                            showRefreshIndicator = false,
+                        )
+                    }
                     return@launchInViewModel
                 }
                 snackbarMessage.emit(textOf(LocalizedString.accountInfoPartialLoadFailed))
             }
             val allSettings = allResults.mapNotNull { it.getOrNull() }
             uiState.update {
-                it.copy(accountList = allSettings, pageLoadingState = LoadState.idle())
+                it.copy(
+                    accountList = allSettings, pageLoadingState = LoadState.idle(),
+                    showRefreshIndicator = false,
+                )
             }
         }
     }
@@ -86,7 +99,7 @@ class PushSettingViewModel(
                             pageLoadingDialogVisible = false,
                         )
                     }
-                    loadAccountPushSettings()
+                    loadAccountPushSettings(false)
                 }.onFailure { t ->
                     t.message?.let {
                         snackbarMessage.emit(textOf(it))

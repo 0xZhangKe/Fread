@@ -49,7 +49,8 @@ Manually disable Firebase join compilation
 
 [![Star History Chart](https://star-history.dera.page/svg?repos=0xZhangKe/Fread&type=Date)](https://star-history.dera.page/#0xZhangKe/Fread&Date)
 
-## Discussion Group
+## Community
+- [Matrix](https://matrix.to/#/#fread-app:matrix.org)
 - [Telegram](https://t.me/+-SlbKcNbJSphNWI1)
 
 ## Official Account
